@@ -1,5 +1,5 @@
-# 官方标签翻译包
+# Official tag translation packs
 
-在应用的词库管理中按站点安装、更新或移除词包。词包改变标签的显示文字，搜索、屏蔽和保存仍使用原标签。未收录的词可以使用内容翻译。当前提供简体中文词包，各站点的覆盖范围不同。
+Install, update or remove packs by site in the app's dictionary settings. A pack changes tag display. Search, filters and saved data continue to use original tags. Content translation can handle tags that a pack does not cover. Simplified Chinese packs are available, with coverage varying by site.
 
-E-Hentai 译名来自 EhTagTranslation 全体编辑者，采用 [CC BY-NC-SA 3.0 CN](../../docs/licenses/ehtagtranslation.txt)。完整数据来源、格式与重建步骤见[标签词包维护说明](../../docs/TAG_TRANSLATIONS.md)。
+E-Hentai translations are credited to the EhTagTranslation editors under [CC BY-NC-SA 3.0 CN](../../docs/licenses/ehtagtranslation.txt). See the [maintenance guide](../../docs/TAG_TRANSLATIONS.md) for data sources, file formats and rebuild steps.
