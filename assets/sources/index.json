@@ -614,6 +614,17 @@
       "minAppVersion": "0.13.6"
     },
     {
+      "key": "chaturbate",
+      "name": "Chaturbate",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "live",
+      "file": "chaturbate.js",
+      "description": "公开直播间",
+      "language": "en"
+    },
+    {
       "key": "stripchat_asia",
       "name": "Stripchat 亚洲直播",
       "version": "0.0.9",
