@@ -1,4 +1,4 @@
-/* Eporner：公开目录 API 与多清晰度 MP4。 */
+/* Eporner: public catalog API and multi-quality MP4. */
 Park.register({
   i18n: {
     "zh-Hant": {"成人视频目录、搜索与多清晰度 MP4": "成人影片目錄、搜尋與多畫質 MP4"},
@@ -9,7 +9,7 @@ Park.register({
     ru: {"成人视频目录、搜索与多清晰度 MP4": "Каталог видео для взрослых, поиск и MP4 разных качеств"},
     ar: {"成人视频目录、搜索与多清晰度 MP4": "دليل فيديو للبالغين مع البحث وملفات MP4 متعددة الجودة"},
   },
-  key: 'eporner', name: 'Eporner', version: '0.0.12', minAppVersion: '0.13.6', type: 'video', category: 'adult', language: 'en',
+  key: 'eporner', name: 'Eporner', version: '0.0.13', minAppVersion: '0.13.6', type: 'video', category: 'adult', language: 'en',
   color: '#e84b39', homepage: 'https://www.eporner.com/', description: '成人视频目录、搜索与多清晰度 MP4',
   domains: ['eporner.com'], network: {mode: 'native', vpnHint: true},
   media: {mode: 'native', scope: 'session', origin: 'https://www.eporner.com'},
@@ -66,7 +66,7 @@ Park.register({
       const m = u.origin === 'https://www.eporner.com' && /^\/video-([A-Za-z0-9]{1,32})\//.exec(u.pathname), img = a.querySelector('img');
       const cover = img?.getAttribute('data-src') || img?.getAttribute('src'), title = img?.getAttribute('alt');
       if (!m || !title || seen.has(m[1])) continue;
-      // 缩略图 CDN 会更换主机，只要求是公网 HTTPS 地址。
+      // The thumbnail CDN changes hosts, so only require a public HTTPS address.
       const c = ((value, base) => { try { const u = new URL(String(value).trim(), base); return Park.url.parse(u.href, base, [u.hostname]); } catch (_) { return null; } })(cover, u.href);
       seen.add(m[1]); items.push({id: m[1], title, cover: c?.href || '', coverAspect: 16/9, url: u.href});
     }

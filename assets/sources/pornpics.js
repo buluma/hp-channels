@@ -1,4 +1,4 @@
-/* PornPics：公开图集与 JSON 分页，页面脚本不执行。 */
+/* PornPics: public galleries and JSON pagination; page scripts are not executed. */
 Park.register({
   i18n: {
     "zh-Hant": {"国际写真图集，支持评分榜、热门、搜索与整套原图阅读": "國際寫真圖集，支援評分榜、熱門、搜尋與整套原圖閱讀", "图集列表解析失败": "圖集列表解析失敗", "图集地址无效": "圖集位址無效"},
@@ -9,7 +9,7 @@ Park.register({
     "ru": {"国际写真图集，支持评分榜、热门、搜索与整套原图阅读": "Фотогалереи: рейтинг, популярное, поиск и просмотр всех оригиналов", "图集列表解析失败": "Не удалось разобрать список галерей", "图集地址无效": "Недопустимый адрес галереи"},
     "ar": {"国际写真图集，支持评分榜、热门、搜索与整套原图阅读": "معارض صور مع التقييم والشائع والبحث وعرض جميع الصور الأصلية", "图集列表解析失败": "تعذر تحليل قائمة المعارض", "图集地址无效": "عنوان المعرض غير صالح"},
   },
-  key: 'pornpics', name: 'PornPics', version: '0.0.13', minAppVersion: '0.9.2', type: 'comic', category: 'gallery',
+  key: 'pornpics', name: 'PornPics', version: '0.0.14', minAppVersion: '0.9.2', type: 'comic', category: 'gallery',
   language: 'en', color: '#F16E24', homepage: 'https://www.pornpics.com',
   description: '国际写真图集，支持评分榜、热门、搜索与整套原图阅读',
   domains: ['pornpics.com'], network: {mode: 'native', vpnHint: true},
@@ -79,7 +79,7 @@ Park.register({
     return id;
   },
   siteUrl(value) { return Park.url.site(this, value); },
-  // 图片 CDN 会更换主机，只要求是公网 HTTPS 地址；正文图片仍按页面结构选取。
+  // The image CDN changes hosts, so only require a public HTTPS address; body images are still selected by page structure.
   imageUrl(value) { return ((value, base) => { try { const u = new URL(String(value).trim(), base); return Park.url.parse(u.href, base, [u.hostname]); } catch (_) { return null; } })(value, this.BASE)?.href || ''; },
   remember(url) {
     const u = this.siteUrl(url), m = u && /^\/galleries\/([a-z0-9-]+-\d{1,12})\/$/.exec(u.pathname);

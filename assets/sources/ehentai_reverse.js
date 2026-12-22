@@ -29,7 +29,7 @@ Park.register({
       "成人画廊图片反搜；返回匹配画廊与原站标签": "بحث عكسي في معارض البالغين مع المعارض المطابقة والوسوم الأصلية"
     }
   },
-  key: 'ehentai_reverse', name: 'E-Hentai', version: '0.0.5', minAppVersion: '0.9.2', apiVersion: 2,
+  key: 'ehentai_reverse', name: 'E-Hentai', version: '0.0.6', minAppVersion: '0.9.2', apiVersion: 2,
   type: 'comic', category: 'other', reverseSearchCategory: 'gallery',
   homepage: 'https://e-hentai.org/',
   description: '成人画廊图片反搜；返回匹配画廊与原站标签',
@@ -59,7 +59,7 @@ Park.register({
     if (this._searching) throw Park.error('CONFIG', '反搜请求仍在处理中，请稍后重试');
     this._searching = true;
     try {
-      // 原站每三秒允许一次搜索；从上次响应结束计时，避免连续上传触发空响应。
+      // The original site allows one search every three seconds; time from the end of the last response so consecutive uploads do not trigger empty responses.
       const delay = Math.max(0, 3100 - (Date.now() - (this._searchEnded || 0)));
       if (delay) await new Promise(resolve => setTimeout(resolve, delay));
       return await this.searchImage(image);
@@ -73,7 +73,7 @@ Park.register({
       multipart: { fields: { f_sfile: 'File Search', fs_similar: 'on' }, file: { name: 'sfile', filename: 'image.png', mimeType: image.mimeType, base64: image.base64 } },
       timeout: 90000, followRedirects: false,
     });
-    // 上传接口未在 Location 中保留勾选项，结果页须显式带上已验证的相似查找参数。
+    // The upload API does not keep the checked options in Location, so the results page must explicitly carry the verified similarity search parameters.
     if ([302, 303].includes(response.status)) {
       const location = ehUrl(response.headers.location);
       if (!location) throw Park.error('PARSE', '反搜服务返回无效数据');

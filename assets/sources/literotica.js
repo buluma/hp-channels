@@ -132,7 +132,7 @@
         continue;
       }
       const slice = state.slice(state.indexOf('"search":{'));
-      // 站点偶尔返回未执行查询的空初始状态；不能直接当作真实无结果。
+      // The site occasionally returns an empty initial state without running the query; do not treat it as a genuine empty result.
       if (/"query"\s*:\s*""/.test(slice)) continue;
       if (/"(?:total|total_count|submissions_count|count|hits)"\s*:\s*0\b/.test(slice)) break;
     }
@@ -165,7 +165,7 @@
     },
     key: 'literotica',
     name: 'Literotica',
-    version: '0.0.13', minAppVersion: '0.9.2',
+    version: '0.0.14', minAppVersion: '0.9.2',
     type: 'novel',
     category: 'novel',
     language: 'en',
@@ -323,5 +323,5 @@
   });
 })();
 
-// 更新订阅维度由本站插件声明，保留原有浏览入口。
+// This plugin declares its own update subscription dimensions and keeps the existing browse entries.
 Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"}]});

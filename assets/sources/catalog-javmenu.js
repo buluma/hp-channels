@@ -1,5 +1,5 @@
 Park.register({
-  key: 'catalog-javmenu', name: 'JavMenu', version: '0.0.7', minAppVersion: '0.10.8',
+  key: 'catalog-javmenu', name: 'JavMenu', version: '0.0.8', minAppVersion: '0.10.8',
   type: 'video', category: 'jav', metadataOnly: true,
   description: '排行榜与作品资料', homepage: 'https://javmenu.com/',
   domains: ['javmenu.com'], network: { vpnHint: true },
@@ -73,7 +73,7 @@ Park.register({
     url.searchParams.set('page', page);
     for (const key of ['order','sort']) if (req.filters?.[key]) url.searchParams.set(key,req.filters[key]);
     const result=await this.browse(url.href,page);
-    // 原站对无匹配查询返回最新作品；不将这批无关内容当作搜索结果。
+    // The site returns the latest items for queries with no match; do not treat that unrelated batch as search results.
     const words=String(req.keyword||'').normalize('NFKC').toLocaleLowerCase().split(/\s+/).filter(Boolean);
     const matches=result.items.filter(item=>words.every(word=>(item.id+' '+item.title).normalize('NFKC').toLocaleLowerCase().includes(word)));
     return {...result,items:matches,hasNext:matches.length>0 && result.hasNext};
@@ -106,7 +106,7 @@ Park.register({
       if (/age[_-]?(?:check|verify)|年齢認証|年齢確認/i.test(response.url + response.body.slice(0, 20000))) {
         throw Park.error('CONFIRM_REQUIRED', '站点验证暂未完成', { url });
       }
-      // 部分作品地址只显示推荐卡片。仅采用原站编号搜索中唯一匹配的基础资料。
+      // Some item addresses show only recommendation cards. Use basic info only from a unique match in the site's code search.
       const canonical = Park.url.parse(doc.querySelector('link[rel="canonical"]')?.getAttribute('href'), this.homepage, this.domains);
       const expected = this.homepage + 'zh/' + id;
       if (canonical?.href === expected && doc.querySelector('.card .card-text')) {

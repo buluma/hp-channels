@@ -1,4 +1,4 @@
-/* 静态 JSON 提取同站 MP4 元数据，不执行播放器脚本。 */
+/* Extract same-site MP4 metadata from static JSON; the player script is not executed. */
 Park.register({
   i18n: {
     "zh-Hant": {"成人视频，支持热门、搜索和多清晰度 MP4 播放": "成人影片，支援熱門、搜尋與多畫質 MP4 播放"},
@@ -9,7 +9,7 @@ Park.register({
     "ru": {"成人视频，支持热门、搜索和多清晰度 MP4 播放": "Видео для взрослых: популярное, поиск и MP4 в разных качествах"},
     "ar": {"成人视频，支持热门、搜索和多清晰度 MP4 播放": "فيديوهات البالغين مع قوائم شائعة وبحث وتشغيل MP4 بجودات متعددة"},
   },
-  key: 'thumbzilla', name: 'Thumbzilla', version: '0.0.12', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#FF9900',
+  key: 'thumbzilla', name: 'Thumbzilla', version: '0.0.13', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#FF9900',
   description: '成人视频，支持热门、搜索和多清晰度 MP4 播放', homepage: 'https://www.thumbzilla.com',
   domains: ['thumbzilla.com'], language: 'en',
   network: {mode: 'auto', origin: 'https://www.thumbzilla.com', vpnHint: true}, imageHeaders: {Referer: 'https://www.thumbzilla.com/'},
@@ -47,7 +47,7 @@ Park.register({
     }
     return {html: r.body, doc, url: finalUrl.href};
   },
-  // 图片与视频 CDN 会更换主机，只要求是公网 HTTPS 地址，播放按会话授权。
+  // Image and video CDNs change hosts, so only require a public HTTPS address; playback is authorized per session.
   coverUrl(value) { return ((value, base) => { try { const u = new URL(String(value).trim(), base); return Park.url.parse(u.href, base, [u.hostname]); } catch (_) { return null; } })(value, this.BASE)?.href || ''; },
   cards(doc) {
     const items = [], seen = new Set();
@@ -152,5 +152,5 @@ Park.register({
   },
 });
 
-// 更新订阅维度由本站插件声明，保留原有浏览入口。
+// This plugin declares its own update subscription dimensions and keeps the existing browse entries.
 Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"}]});

@@ -8,7 +8,7 @@ Park.register({
     ru: {"官方女优榜": "Официальный рейтинг актрис"},
     ar: {"官方女优榜": "ترتيب الممثلات الرسمي"},
   },
-  key: 'catalog-studios', name: '无码厂商', version: '0.0.13', minAppVersion: '0.13.6',
+  key: 'catalog-studios', name: '无码厂商', version: '0.0.14', minAppVersion: '0.13.6',
   type: 'video', category: 'jav', metadataOnly: true,
   description: '排行榜与作品资料', homepage: 'https://www.1pondo.tv/',
   domains: ['1pondo.tv', '10musume.com', 'pacopacomama.com', 'caribbeancom.com'],
@@ -47,7 +47,7 @@ Park.register({
     return Park.html.parse(new TextDecoder('euc-jp').decode(Uint8Array.from(atob(r.body),c=>c.charCodeAt(0))));
   },
   caribbeanQuery(value) {
-    // 原站搜索表单采用 EUC-JP；URLSearchParams 的 UTF-8 编码会导致日文查询失效。
+    // The original site's search form uses EUC-JP; URLSearchParams' UTF-8 encoding would break Japanese queries.
     if (!this._eucCharacters) {
       const map=new Map(),decoder=new TextDecoder('euc-jp');
       for(let a=0xa1;a<=0xfe;a++)for(let b=0xa1;b<=0xfe;b++) {
@@ -93,7 +93,7 @@ Park.register({
       url:this.origin(site)+'/movies/'+id+'/',authors:row.ActressesJa || [],tags:row.UCNAME || [],uploaded:row.Release || ''};
   },
   async catalogChunk(site,sort,offset) {
-    // 目录分片为原站公开数据；内存缓存避免翻页重复下载，不持久化到账号配置。
+    // Catalog shards are public data from the original site; the in-memory cache avoids re-downloading on paging and is not persisted to account config.
     const cache=this._catalogChunks || (this._catalogChunks=new Map()),key=site+':'+sort+':'+offset;
     let entry=cache.get(key);
     if (!entry || Date.now()-entry.time>600000) {
@@ -122,12 +122,12 @@ Park.register({
     const items=[];
     while (offset<total && items.length<24) {
       const start=Math.floor(offset/size)*size;
-      // 有限并发，按目录顺序消费；所有分片均可到达，不截断搜索范围。
+      // Limited concurrency, consumed in catalog order; every shard is reachable, so the search scope is not truncated.
       const starts=[start,start+size,start+2*size,start+3*size].filter(n=>n<total);
       const chunks=await Promise.all(starts.map(n=>this.catalogChunk(site,sort,n)));
       for (let i=0;i<chunks.length && items.length<24;i++) {
         const chunk=chunks[i];
-        // 缺失分片不能跳过，否则会漏掉作品，末片还可能令 offset 永远不前进。
+        // Missing shards must not be skipped, or works would be missed and the last shard could keep offset from ever advancing.
         if (chunk.SplitSize!==size || chunk.Rows.length!==Math.min(size,total-starts[i])) throw Park.error('PARSE','作品资料无效');
         for (let j=Math.max(0,offset-starts[i]);j<chunk.Rows.length;j++) {
           const row=chunk.Rows[j];offset=starts[i]+j+1;
@@ -236,7 +236,7 @@ Park.register({
       const title = Park.html.text(doc.querySelector('.heading .heading-title, h1[itemprop="name"], #movie-info h1'));
       if (!title) throw Park.error('PARSE', '作品资料无效');
       const text = selector => Park.html.text(doc.querySelector(selector));
-      // 仅读取明确标为公开样张的链接，不包含会员图片或猜测图片地址。
+      // Only read links explicitly marked as public samples; exclude member images and guessed image URLs.
       const publicImage = value => {
         if (!value) return '';
         try {

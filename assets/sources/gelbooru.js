@@ -1,9 +1,9 @@
-/* Gelbooru：HTML 列表与详情，原图取详情页 Original image 链接。 */
+/* Gelbooru: HTML lists and details; the original image comes from the detail page's Original image link. */
 Park.register({
   i18n: {
     "zh-Hant": {"成人美图画廊，支持评分排序、搜索与原图": "成人美圖畫廊，支援評分排序、搜尋與原圖"}, ja: {"成人美图画廊，支持评分排序、搜索与原图": "成人イラストギャラリー。評価順・検索・原寸画像に対応"}, ko: {"成人美图画廊，支持评分排序、搜索与原图": "성인 이미지 갤러리, 점수순 정렬·검색·원본 이미지 지원"}, en: {"成人美图画廊，支持评分排序、搜索与原图": "Adult image gallery with score sorting, search and originals"}, es: {"成人美图画廊，支持评分排序、搜索与原图": "Galería de imágenes para adultos con puntuación, búsqueda y originales"}, ru: {"成人美图画廊，支持评分排序、搜索与原图": "Галерея изображений для взрослых с рейтингом, поиском и оригиналами"}, ar: {"成人美图画廊，支持评分排序、搜索与原图": "معرض صور للبالغين مع الترتيب والبحث والصور الأصلية"},
   },
-  key: 'gelbooru', name: 'Gelbooru', version: '0.0.13', minAppVersion: '0.10.5', type: 'comic', category: 'illustration', language: 'en', color: '#657b83',
+  key: 'gelbooru', name: 'Gelbooru', version: '0.0.14', minAppVersion: '0.10.5', type: 'comic', category: 'illustration', language: 'en', color: '#657b83',
   homepage: 'https://gelbooru.com/', description: '成人美图画廊，支持评分排序、搜索与原图', domains: ['gelbooru.com'], network: {mode: 'native', vpnHint: true},
   imageHeaders: {Referer: 'https://gelbooru.com/'},
   idPattern: '^\\d{1,12}$', defaultFeed: 'popular', feeds: [{key: 'popular', label: '热门', commonFilters: {score: {range: true}}, options: [
@@ -24,7 +24,7 @@ Park.register({
       keyword: (match[1] || '') + match[2] + row.value, label: String(row.label || row.value), subtitle: '',
     }));
   },
-  // 标题是作品全部标签，长图集可超过数千字符；按标签边界截断，完整标签仍在详情说明中。
+  // The title is all of the work's tags, and long galleries can exceed thousands of characters; truncate at a tag boundary, the full tags remain in the detail description.
   title(value, id) { const text = String(value || '').replace(/\s+/g, ' ').trim(); if (!text) return 'Gelbooru #' + id; if (text.length <= 1000) return text; const cut = text.slice(0, 1000), end = cut.lastIndexOf(', '); return (end > 0 ? cut.slice(0, end) : cut) + '…'; },
   validId(v) { const id = String(v || ''); if (!/^\d{1,12}$/.test(id)) throw Park.error('NOT_FOUND', '图片编号无效'); return id; },
   siteUrl(v) { if (typeof v !== 'string' || !v.trim()) return null; try { const u = new URL(String(v), 'https://gelbooru.com/'); return u.protocol === 'https:' && (u.hostname === 'gelbooru.com' || u.hostname.endsWith('.gelbooru.com')) ? u : null; } catch (_) { return null; } },

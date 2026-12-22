@@ -99,7 +99,7 @@ Park.register({
       "直播内容不符合本站点范围": "هذا البث خارج نطاق محتوى المصدر"
     }
   },
-  key: 'soop', name: 'SOOP', version: '0.0.7', minAppVersion: '0.9.2', type: 'video', category: 'live', language: 'ko',
+  key: 'soop', name: 'SOOP', version: '0.0.8', minAppVersion: '0.9.2', type: 'video', category: 'live', language: 'ko',
   color: '#0569FF', description: '韩国性感舞蹈与比基尼直播，按原站标签筛选',
   homepage: 'https://www.sooplive.co.kr/', domains: ['sooplive.co.kr', 'sooplive.com'],
   network: {mode: 'auto', origin: 'https://play.sooplive.co.kr', vpnHint: true},
@@ -127,7 +127,7 @@ Park.register({
     try { return r.json(); } catch (_) { throw Park.error('PARSE', '直播数据无效'); }
   },
   cover(value) {
-    // 直播截图 CDN 会更换主机，只要求是公网 HTTPS 地址。
+    // The live screenshot CDN changes hosts; only require a public HTTPS URL.
     try { const u = new URL(String(value).trim(), this.PLAY); return Park.url.parse(u.href, this.PLAY, [u.hostname])?.href || ''; } catch (_) { return ''; }
   },
   tags(values) {
@@ -136,7 +136,7 @@ Park.register({
     return tags.length ? [{namespace: 'tag', label: '标签', tags}] : [];
   },
   matchesFocus(row) {
-    // 只在真人摄像头、音乐舞蹈类中接受明确标签；年龄级别、泛舞蹈或标题蹭词均不足以入选。
+    // Only accept explicit tags in the real-person webcam and music/dance categories; age ratings, generic dance or keyword-stuffed titles are not enough to qualify.
     const category = Number(row?.broad_cate_no ?? row?.CATE);
     if (![130000, 30001].includes(category)) return false;
     const values = row?.hash_tags ?? row?.HASH_TAGS;
@@ -162,7 +162,7 @@ Park.register({
   },
   list(rows, page, hasNext) {
     if (!Array.isArray(rows)) throw Park.error('PARSE', '直播数据无效');
-    // 筛选后允许空页，仍按原站的 hasNext 翻页，不能把无匹配误报为解析失败。
+    // Empty pages are allowed after filtering; keep paging by the original site's hasNext and do not report no matches as a parse failure.
     if (rows.some(row => !row || typeof row !== 'object' || !row.user_id || !row.broad_no || !row.broad_title)) {
       throw Park.error('PARSE', '直播数据无效');
     }
@@ -221,7 +221,7 @@ Park.register({
     if (Number(channel.GRADE) > 0) throw Park.error('LOGIN_REQUIRED', '直播间需要原站认证或订阅');
     const host = String(channel.CHDOMAIN || '').toLowerCase(), room = String(channel.CHATNO || '');
     const ticket = String(channel.FTK || '');
-    // 原站按房间动态分配节点；授权只覆盖单层子域的固定端口，业务层进一步约束节点名称。
+    // The original site assigns nodes per room dynamically; authorization only covers fixed ports on single-level subdomains, and the business layer further constrains node names.
     if (!/^chat-[0-9a-f]{8}\.sooplive\.com$/.test(host) || Number(channel.CHPT) !== 8040 ||
         !/^[1-9]\d{0,14}$/.test(room) || ticket.length > 16384 || /[\x00-\x1f\x7f]/.test(ticket)) {
       throw Park.error('PARSE', '直播数据无效');
@@ -259,7 +259,7 @@ Park.register({
       out.state.stage = 'connected';
       out.connected = true;
     }
-    // 只接公开聊天消息；加入房间的名单、公告、私聊、礼物和历史通知均不转为弹幕。
+    // Only accept public chat messages; room join lists, announcements, private messages, gifts and history notices are not turned into danmaku.
     if (code !== 5 || state.stage !== 'connected') return out;
     const fields = raw.slice(50).split('\f').slice(1, -1), messageId = raw.slice(14, 50);
     if (fields.length < 7 || ['1', '2'].includes(fields[3]) || !fields[0].trim() ||
@@ -282,7 +282,7 @@ Park.register({
     const assigned = await this.json('https://livestream-manager.sooplive.com/broad_stream_assign.html', {params: {
       return_type: channel.CDN, broad_key: channel.BNO + '-common-master-hls',
     }});
-    // 分配到的直播 CDN 由原站决定，按会话授权，只校验公网 HTTPS 与 HLS 路径。
+    // The assigned live CDN is chosen by the original site; authorize per session and only validate public HTTPS and the HLS path.
     let url = null;
     try { const u = new URL(String(assigned?.view_url || ''), this.PLAY); url = Park.url.parse(u.href, this.PLAY, [u.hostname]); } catch (_) {}
     if (!url || !/\.m3u8$/i.test(url.pathname)) {

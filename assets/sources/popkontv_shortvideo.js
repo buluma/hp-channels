@@ -8,7 +8,7 @@ Park.register({
     ru: {'PopkonTV 短视频': 'PopkonTV Короткие видео', '韩国主播短视频，支持推荐、分页与 MP4 播放': 'Короткие видео корейских авторов: рекомендации, страницы и MP4', '短视频数据无效': 'Некорректные данные короткого видео', '短视频请求失败': 'Ошибка запроса короткого видео', '短视频不存在': 'Короткое видео не найдено', '短视频暂无可用播放地址': 'Нет короткого видео для воспроизведения'},
     ar: {'PopkonTV 短视频': 'PopkonTV مقاطع قصيرة', '韩国主播短视频，支持推荐、分页与 MP4 播放': 'مقاطع قصيرة لمنشئي المحتوى الكوريين مع التوصيات والصفحات وتشغيل MP4', '短视频数据无效': 'بيانات المقطع القصير غير صالحة', '短视频请求失败': 'فشل طلب المقطع القصير', '短视频不存在': 'المقطع القصير غير موجود', '短视频暂无可用播放地址': 'لا يوجد مقطع قصير متاح للتشغيل'},
   },
-  key: 'popkontv_shortvideo', name: 'PopkonTV 短视频', version: '0.0.6', minAppVersion: '0.13.6', type: 'video', category: 'shortvideo',
+  key: 'popkontv_shortvideo', name: 'PopkonTV 短视频', version: '0.0.7', minAppVersion: '0.13.6', type: 'video', category: 'shortvideo',
   color: '#F04A55', description: '韩国主播短视频，支持推荐、分页与 MP4 播放', language: 'ko',
   homepage: 'https://www.popkontv.com/', domains: ['popkontv.com'],
   network: {mode: 'native', origin: 'https://www.popkontv.com', vpnHint: true},
@@ -19,7 +19,7 @@ Park.register({
   BASE: 'https://www.popkontv.com', API: 'https://www.popkontv.com/api/proxy/vod/v1',
   validId(value) { const id = String(value); if (!/^[1-9]\d{0,8}$/.test(id)) throw Park.error('NOT_FOUND', '短视频不存在'); return id; },
   publicUrl(value, base = this.BASE) {
-    // CDN 主机会更换，只要求是公网 HTTPS 地址；作品身份仍按站点域名校验。
+    // CDN hosts change, so only require a public HTTPS URL; work identity is still validated by the site domain.
     try { const url = new URL(String(value).trim(), base); return Park.url.parse(url.href, base, [url.hostname]); } catch (_) { return null; }
   },
   async api(path, body) {
@@ -57,7 +57,7 @@ Park.register({
       if (!state || state.work !== work || state.parent !== parent || state.page !== page || !Array.isArray(state.ids)) throw Park.error('CONFIG', '评论参数无效');
       previous = state.ids;
     }
-    // 回复接口的 ref 是原评论号；列表接口在部分作品忽略页号，按总量及已见 ID 收口。
+    // The reply API's ref is the original comment ID; the list API ignores the page number for some works, so stop based on the total and already-seen IDs.
     const data = await this.api(parent ? '/recomments' : '/comments', {idx: Number(work), pageNum: page, pageSize: 10, ...(parent ? {ref: Number(parent)} : {})});
     const rows = parent ? data : data?.vodCommentList;
     if (!Array.isArray(rows) || (!parent && !Number.isFinite(Number(data.totalCnt)))) throw Park.error('PARSE', '评论数据无效');
@@ -73,7 +73,7 @@ Park.register({
     }
     if (rows.length && !items.length && !rows.every(row => previous.includes(String(row.pkCode)))) throw Park.error('PARSE', '评论数据无效');
     const total = parent ? items.length : Number(data.totalCnt);
-    // 原站回复响应为完整数组，没有经过验证的续页标记。
+    // The original site's reply response is a complete array with no verified continuation marker.
     const hasNext = !parent && items.length > 0 && seen.size < total;
     return {items, page, total, hasNext, cursor: hasNext ? JSON.stringify({work, parent, page: page + 1, ids: [...seen]}) : null};
   },

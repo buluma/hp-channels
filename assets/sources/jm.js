@@ -27,7 +27,7 @@ Park.register({
   },
   key: 'jm',
   name: '禁漫天堂',
-  version: '0.0.18', minAppVersion: '0.9.2',
+  version: '0.0.19', minAppVersion: '0.9.2',
   type: 'comic',
   category: 'doujin',
   color: '#F7841E',
@@ -361,7 +361,7 @@ Park.register({
       const start = Date.now();
       const setting = await this.requestApi(host, '/setting', { app_img_shunt: stream, express: '' });
       const imageHost = this.validImageHost(setting?.img_host) ? setting.img_host : undefined;
-      // 部分响应只提供应用版本与地区。此时用业务结果验证 API 线路。
+      // Some responses only include the app version and region. In that case, verify the API route by the business result.
       const sample = imageHost ? undefined : await this.catalogSample(host);
       return { host, setting, imageHost, sample, ms: Date.now() - start };
     }));
@@ -372,7 +372,7 @@ Park.register({
     });
     const best = candidates[0];
     if (!best) {
-      // 优先保留登录、验证等需要用户处理的失败，其次返回首条线路的真实故障。
+      // Prefer failures that need user action, such as sign-in or verification; otherwise return the first route's actual fault.
       const failures = probes.filter(result => result.status === 'rejected');
       const failure = failures.find(result => !this.canSwitchRoute(result.reason)) || failures[0];
       if (failure) throw failure.reason;
@@ -405,7 +405,7 @@ Park.register({
     const headers = this.headers(ts);
     headers.token = await Park.crypto.md5Hex(`${ts}${this.TOKEN_SECRET}`);
     const res = await this.http.request({ url: `https://${domain}${path}`, method: form ? 'POST' : 'GET', params, form, headers, timeout: 8000, mode: 'native' });
-    // 网关和登录错误可能返回 HTML，先读取状态，不能让 JSON 解析失败覆盖原因。
+    // Gateway and sign-in errors may return HTML, so read the status first; a JSON parse failure must not mask the cause.
     if (res.status === 401) throw Park.error('LOGIN_REQUIRED', '需要登录', { status: 401 });
     if (!res.ok) {
       const code = [408, 504].includes(res.status) ? 'TIMEOUT' : res.status === 429 ? 'RATE_LIMITED' : res.status === 404 ? 'NOT_FOUND' : 'HTTP';
@@ -436,7 +436,7 @@ Park.register({
     return order;
   },
 
-  // 连接、网关或单条线路响应异常可在自动模式切换，登录、验证与限流按原始错误返回。
+  // Connection, gateway or single-route response errors may switch routes in automatic mode; sign-in, verification and rate-limit errors are returned as the original error.
   canSwitchRoute(error) {
     return ['NETWORK', 'TIMEOUT', 'PARSE'].includes(error?.code)
       || (error?.code === 'HTTP' && error.status >= 500);
@@ -475,7 +475,7 @@ Park.register({
           continue;
         }
       }
-      // 线路可能在缓存到期前轮换，全部失败后刷新一次再重试。
+      // Routes may rotate before the cache expires; after all of them fail, refresh once and retry.
       if (refreshed) break;
       refreshed = true;
       const before = this.routes.join('|');
@@ -546,8 +546,8 @@ Park.register({
     const extra = kind === 'cosplay' ? '角色扮演' : kind === '3D' ? '3D' : kind === 'library' ? '禁漫书库' : '';
     if (extra && !tags.includes(extra)) tags.unshift(extra);
     if (!tags.length) return this.filter('0', sort, page);
-    // /categories/filter 的 c 只认站点分类，标签名会被忽略并退回全部最新。
-    // 热门关键词包含作者和作品名，只有这组或特殊类别参与时才使用全字段匹配。
+    // The c parameter of /categories/filter only accepts site categories; tag names are ignored and fall back to all latest.
+    // Popular keywords include author and work names; use all-field matching only when this group or a special category is involved.
     const data = await this.api('/search', {
       search_query: tags.map((name) => '+' + name).join(' '),
       page,
@@ -662,7 +662,7 @@ Park.register({
     const chapters = series.length
       ? series.map((e) => ({ id: String(e.id), title: String(e.name || '').trim() || `第 ${e.sort} 话` }))
       : null;
-    // 站点可能用空字符串占位。跳过空项，保留真实名称和对应的搜索语法。
+    // The site may use empty strings as placeholders. Skip empty entries and keep real names with their search syntax.
     const names = (list) => (list || []).filter((name) => typeof name === 'string' && name.trim());
     const authors = names(d.author);
     const group = (label, list, mainTag) =>
@@ -723,5 +723,5 @@ Park.register({
   },
 });
 
-// 更新订阅维度由本站插件声明，保留原有浏览入口。
+// This plugin declares its own update subscription dimensions and keeps the existing browse entries.
 Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"},{"key":"work","label":"作品连载","hint":"作品编号或详情链接"}],"searchFilters":{"sort":"mr"}});

@@ -1,4 +1,4 @@
-/* xHamster 的页面数据同时覆盖桌面和移动端；播放器地址只做静态解码。 */
+/* xHamster page data covers both desktop and mobile; player URLs are only decoded statically. */
 const xhamsterVideoId = '(?:[A-Za-z0-9][A-Za-z0-9_%.-]*-[A-Za-z0-9]{1,32}|xh[A-Za-z0-9]{5,8}|[0-9]{6,10})';
 const xhamsterIdPattern = new RegExp('^' + xhamsterVideoId + '$');
 Park.register({
@@ -11,7 +11,7 @@ Park.register({
     ru: {'综合成人视频，支持推荐、搜索和多清晰度播放': 'Видео для взрослых с рекомендациями, поиском и выбором качества'},
     ar: {'综合成人视频，支持推荐、搜索和多清晰度播放': 'فيديوهات للبالغين مع توصيات وبحث وخيارات جودة متعددة'},
   },
-  key: 'xhamster', name: 'xHamster', version: '0.0.4', minAppVersion: '0.13.6',
+  key: 'xhamster', name: 'xHamster', version: '0.0.5', minAppVersion: '0.13.6',
   type: 'video', category: 'adult', language: 'en', color: '#F15B2A',
   homepage: 'https://xhamster.com', description: '综合成人视频，支持推荐、搜索和多清晰度播放',
   domains: ['xhamster.com'], network: {mode: 'auto', vpnHint: true},
@@ -155,7 +155,7 @@ Park.register({
       tags: tags.length ? [{namespace: 'tag', label: '标签', tags}] : [], chapters: null, related};
   },
 
-  // 首字节选择站点的字节流算法，随后四字节是小端种子。
+  // The first byte selects the site's byte-stream algorithm, and the next four bytes are a little-endian seed.
   decodeHex(value) {
     if (typeof value !== 'string' || value.length < 12 || value.length > 10000 || value.length % 2 || !/^[0-9a-f]+$/i.test(value)) return '';
     const byte = index => parseInt(value.slice(index * 2, index * 2 + 2), 16);

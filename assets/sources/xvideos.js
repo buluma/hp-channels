@@ -1,4 +1,4 @@
-/* 完整详情路径作为作品 ID；静态提取媒体，不执行远程播放器代码。 */
+/* The full detail path serves as the item ID; media is extracted statically without running remote player code. */
 Park.register({
   i18n: {
     "zh-Hant": {"标清": "標清", "综合成人视频，支持排行、搜索和高清播放": "綜合成人影片，支援排行、搜尋和高清播放", "高清": "高清"},
@@ -9,7 +9,7 @@ Park.register({
     "ru": {"标清": "Стандартное качество", "综合成人视频，支持排行、搜索和高清播放": "Видео для взрослых с рейтингами, поиском и высоким качеством", "高清": "Высокое качество"},
     "ar": {"标清": "جودة قياسية", "综合成人视频，支持排行、搜索和高清播放": "فيديوهات للبالغين مع تصنيفات وبحث وتشغيل بجودة عالية", "高清": "جودة عالية"},
   },
-  key: 'xvideos', name: 'XVideos', version: '0.0.13', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#E31B23',
+  key: 'xvideos', name: 'XVideos', version: '0.0.14', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#E31B23',
   description: '综合成人视频，支持排行、搜索和高清播放', homepage: 'https://www.xvideos.com', domains: ['xvideos.com'], language: 'en',
   network: {mode: 'native', vpnHint: true}, imageHeaders: {Referer: 'https://www.xvideos.com/'},
   media: {mode: 'native', scope: 'session', origin: 'https://www.xvideos.com'},
@@ -216,7 +216,7 @@ Park.register({
       return posts;
     };
     let data = await fetchPage(cursor), reset = false;
-    // 原站返回完整顺序快照，但只填充未载入的正文；顺序改变时重拉首批。
+    // The site returns a full ordering snapshot but only fills in bodies not yet loaded; refetch the first batch when the order changes.
     if (cursor && cursor.loaded.some((id, index) => data.ids[index] !== id)) {
       cursor = null; page = 1; reset = true; data = await fetchPage(null);
     }
@@ -256,5 +256,5 @@ Park.register({
   },
 });
 
-// 更新订阅维度由本站插件声明，保留原有浏览入口。
+// This plugin declares its own update subscription dimensions and keeps the existing browse entries.
 Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"}]});

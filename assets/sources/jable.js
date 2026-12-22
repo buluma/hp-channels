@@ -9,7 +9,7 @@ Park.register({
     "ru": {"JAV 视频，支持热门、搜索与 HLS 播放": "JAV: популярное, поиск и воспроизведение HLS"},
     "ar": {"JAV 视频，支持热门、搜索与 HLS 播放": "فيديوهات JAV مع قوائم شائعة وبحث وتشغيل HLS"},
   },
-  key: 'jable', name: 'JableTV', version: '0.0.12', minAppVersion: '0.13.6', type: 'video', category: 'jav',
+  key: 'jable', name: 'JableTV', version: '0.0.13', minAppVersion: '0.13.6', type: 'video', category: 'jav',
   color: '#14B8A6', description: 'JAV 视频，支持热门、搜索与 HLS 播放',
   homepage: 'https://jable.tv', domains: ['jable.tv'], language: 'zh-Hant',
   network: {mode: 'browser', origin: 'https://jable.tv', vpnHint: true},
@@ -164,7 +164,7 @@ Park.register({
     id = this.validId(id);
     const {html} = await this.getPage('/videos/' + id + '/');
     const match = /\bhlsUrl\s*=\s*['"](https:\/\/[^'"\s]+)['"]/.exec(html);
-    // 清单 CDN 会更换主机，按会话授权，只校验公网 HTTPS 与 HLS 路径。
+    // The playlist CDN changes hosts and is authorized per session; only validate public HTTPS and the HLS path.
     const media = match && ((value, base) => { try { const u = new URL(String(value).trim(), base); return Park.url.parse(u.href, base, [u.hostname]); } catch (_) { return null; } })(match[1], this.BASE);
     if (!media || !/\.m3u8$/i.test(media.pathname)) {
       throw Park.error('UNSUPPORTED', '此影片没有可用的 HLS 清晰度');
@@ -174,5 +174,5 @@ Park.register({
   },
 });
 
-// 更新订阅维度由本站插件声明，保留原有浏览入口。
+// This plugin declares its own update subscription dimensions and keeps the existing browse entries.
 Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"},{"key":"code","label":"完整番号","hint":"请输入完整番号，例如 ABP-123"}]});

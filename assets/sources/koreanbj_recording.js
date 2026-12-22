@@ -36,7 +36,7 @@ Park.register({
       '录播请求失败': 'فشل طلب التسجيل', '录播数据无效': 'بيانات التسجيل غير صالحة', '录播不存在': 'التسجيل غير موجود',
     },
   },
-  key: 'koreanbj_recording', name: 'KoreanBJ.club 录播', version: '0.0.10', minAppVersion: '0.13.6', type: 'video', category: 'recording',
+  key: 'koreanbj_recording', name: 'KoreanBJ.club 录播', version: '0.0.11', minAppVersion: '0.13.6', type: 'video', category: 'recording',
   color: '#8d2738', description: '韩国主播录播，支持热门、分页、搜索与原生播放', language: 'ko',
   homepage: 'https://ww1.koreanbj.club/', domains: ['koreanbj.club'],
   network: {mode: 'auto', vpnHint: true},
@@ -129,7 +129,7 @@ Park.register({
     if (!area) throw Park.error('PARSE', '评论数据无效');
     const items = [], map = new Map();
     for (const row of area.querySelectorAll('li.comment[id]')) {
-      // 只取当前 article，不能读取包含 children 的 li.textContent。
+      // Take only the current article; do not read li.textContent, which includes children.
       const id = /^comment-(\d+)$/.exec(row.id)?.[1], article = [...row.children].find(n => n.tagName === 'ARTICLE');
       const body = Park.comments.html(article?.querySelector('.comment-content')?.innerHTML || '', url);
       if (!id || !body.length || map.has(id)) continue;
@@ -170,7 +170,7 @@ Park.register({
     const id = this.validId(value);
     const detailUrl = this.BASE + '/video/' + id + '/';
     const detail = this.document(await this.text('/video/' + id + '/'));
-    // 部分录播直接嵌入 MP4 播放器。
+    // Some recordings embed an MP4 player directly.
     for (const source of detail.querySelectorAll('video#player source[src]')) {
       let media;
       try { media = new URL(source.getAttribute('src')); } catch (_) { continue; }
@@ -180,7 +180,7 @@ Park.register({
       }
     }
     let embed;
-    // 播放器 iframe 可能在点击后才由脚本插入，此时地址只出现在结构化数据中。
+    // The player iframe may be inserted by script only after a click; in that case the URL appears only in the structured data.
     const embeds = [
       ...[...detail.querySelectorAll('iframe[src]')].map(node => node.getAttribute('src')),
       ...[...detail.querySelectorAll('meta[itemprop="contentURL"]')].map(node => node.getAttribute('content')),
@@ -197,7 +197,7 @@ Park.register({
     }
     if (!embed) {
       for (const script of detail.querySelectorAll('script:not([src])')) {
-        // 只读取站点点击处理器声明的地址，不执行页面脚本。
+        // Only read the URL declared by the site's click handler; do not execute page scripts.
         const match = String(script.textContent || '').match(/\.setAttribute\(\s*['"]src['"]\s*,\s*['"](https:\/\/io12379storege\.xyz\/e\/[a-z0-9]+\/)['"]\s*\)/);
         if (match) { embed = new URL(match[1]); break; }
       }
@@ -244,7 +244,7 @@ Park.register({
     if (media.protocol !== 'https:' || media.username || media.password || media.port || media.hash) {
       throw Park.error('UNSUPPORTED', '录播暂无可用播放地址');
     }
-    // 直链与清单 CDN 会更换主机，按会话授权，只按路径识别。
+    // Direct-link and manifest CDNs change hosts, so authorize per session and identify them by path only.
     if (/^\/self\/data\/[A-Za-z0-9_-]+\.mp4$/i.test(media.pathname)) {
       return [{url: media.href, format: 'mp4', label: '原画', preferred: true,
         headers: {Referer: detailUrl}}];
@@ -252,7 +252,7 @@ Park.register({
     if (!/\.(?:m3u8|txt)$/i.test(media.pathname)) {
       throw Park.error('UNSUPPORTED', '录播暂无可用播放地址');
     }
-    // CDN 主机会轮换；清单与伪装扩展名的 TS 分片按本次会话授权，不扩大站点 Cookie 权限。
+    // CDN hosts rotate; the manifest and TS segments with disguised extensions are authorized for this session only, without widening the site's cookie permissions.
     return [{url: media.href, format: 'hls', label: '原画', preferred: true,
       headers: {Referer: detailUrl}}];
   },

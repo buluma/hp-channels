@@ -44,7 +44,7 @@
       ru: {...words.ru, '英语原创音声与有声故事，支持排行和搜索': 'Оригинальные английские аудио и рассказы с рейтингами и поиском', '评分最高': 'По рейтингу', '播放最多': 'По прослушиваниям'},
       ar: {...words.ar, '英语原创音声与有声故事，支持排行和搜索': 'صوتيات وقصص إنجليزية أصلية مع ترتيب وبحث', '评分最高': 'الأعلى تقييمًا', '播放最多': 'الأكثر تشغيلًا'},
     },
-    key: 'literotica_audio', name: 'Literotica Audio', version: '0.0.4', minAppVersion: '0.13.6',
+    key: 'literotica_audio', name: 'Literotica Audio', version: '0.0.5', minAppVersion: '0.13.6',
     type: 'voice', category: 'asmr', color: '#AE3942',
     description: '英语原创音声与有声故事，支持排行和搜索',
     homepage: HOME + '/c/audio-sex-stories', domains: ['literotica.com'],
@@ -122,7 +122,7 @@
           const state = [...candidate.querySelectorAll('script')].map(script => script.textContent || '')
             .find(text => text.includes('"search":{'));
           const search = state?.slice(state.indexOf('"search":{')) || '';
-          // 站点偶尔返回未执行筛选的空初始状态；不能当作真实无结果。
+          // The site occasionally returns an empty initial state with no filter applied; it must not be treated as a real empty result.
           if (!/"filters"\s*:\s*\{[^{}]*"categories"\s*:\s*\[\s*39\s*\]/.test(search)) continue;
         }
         doc = candidate;

@@ -1,4 +1,4 @@
-/* 聚合索引：已验证的上游使用原生媒体，其余保留隔离网页播放。 */
+/* Aggregator index: verified upstreams use native media; the rest keep isolated web playback. */
 Park.register({
   i18n: {
     "zh-Hant": {"综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放": "綜合成人影片搜尋，常見來源優先原生播放，其他來源使用網頁播放", "高清": "高清", "标清": "標清"},
@@ -9,7 +9,7 @@ Park.register({
     "ru": {"综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放": "Поиск видео для взрослых: нативное воспроизведение популярных поддерживаемых источников, веб-плеер для остальных", "高清": "Высокое качество", "标清": "Стандартное качество"},
     "ar": {"综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放": "بحث فيديوهات للبالغين؛ تشغيل أصلي للمصادر الشائعة المدعومة وتشغيل ويب للمصادر الأخرى", "高清": "جودة عالية", "标清": "جودة قياسية"},
   },
-  key: 'tubesafari', name: 'TubeSafari', version: '0.0.12', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#21B7B5',
+  key: 'tubesafari', name: 'TubeSafari', version: '0.0.13', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#21B7B5',
   description: '综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放', homepage: 'https://tubesafari.com', language: 'en',
   domains: ['tubesafari.com', 'xhcdn.com', 'nv7s.com', 'others-cdn.com', 'txxx.tube', 'phncdn.com'],
   network: {mode: 'native', vpnHint: true}, imageHeaders: {Referer: 'https://tubesafari.com/'},
@@ -26,7 +26,7 @@ Park.register({
   },
   coverUrl(value) { return !!this.mediaLink(value); },
   cookieCheck(body) {
-    // 新版 Chrome UA 先收到只写入 hc=1 后刷新的 Cookie 检测页，不含验证或年龄确认。
+    // A current Chrome UA first gets a cookie check page that only sets hc=1 and reloads; it has no challenge or age confirmation.
     return typeof body === 'string' && body.length < 1024 &&
       /document\.cookie\s*=\s*"hc=1;/.test(body) && /location\.reload\(\)/.test(body);
   },
@@ -112,13 +112,13 @@ Park.register({
     id = this.validId(id);
     const url = this.BASE + '/video?id=' + encodeURIComponent(id);
     const item = preview && preview.id === id ? preview : {};
-    // 保留列表元数据；播放时重新解析，不用源凭据请求上游。
+    // Keep the list metadata; re-resolve at playback time and never send source credentials to upstreams.
     const title = typeof item.title === 'string' && item.title ? item.title : id;
     return {id, url, title, cover: this.coverUrl(item.cover) ? item.cover : '', coverAspect: 16/9,
       duration: typeof item.duration === 'string' ? item.duration : '', tags: [], authors: []};
   },
   mediaLink(value, base) {
-    // 上游站点的视频与图片 CDN 会更换主机，只要求是公网 HTTPS 地址，播放按会话授权。
+    // Upstream video and image CDNs change hosts, so only require a public HTTPS address; playback is authorized per session.
     if (typeof value !== 'string' || value.length > 16384) return null;
     try { const u = new URL(value.trim(), base); return Park.url.parse(u.href, base, [u.hostname])?.href || null; } catch (_) { return null; }
   },
@@ -153,7 +153,7 @@ Park.register({
     }
     throw Park.error('BLOCKED', '播放器地址无效');
   },
-  // 仅 HEAD 解析媒体跳转，避免把整部影片读进插件；每一跳都重新校验。
+  // Resolve media redirects with HEAD only so the plugin never reads the whole video; every hop is revalidated.
   async resolveUpstreamMedia(value, headers) {
     let url = this.upstreamUrl(value, null), seen = new Set();
     if (!url) return null;
@@ -162,7 +162,7 @@ Park.register({
       seen.add(url);
       const r = await this.http.request({url, method: 'HEAD', headers, mode: 'native', followRedirects: false, timeout: 20000});
       if ([301, 302, 303, 307, 308].includes(r.status)) {
-        // 已验证的 CDN 可能返回 HTTP Location；只访问其 HTTPS 端点。
+        // Verified CDNs may return an HTTP Location; only visit its HTTPS endpoint.
         url = this.upstreamUrl(this.responseHeader(r, 'location'), null, url, true);
         if (!url) throw Park.error('BLOCKED', '播放器地址无效');
         continue;
@@ -171,7 +171,7 @@ Park.register({
       const type = this.responseHeader(r, 'content-type').split(';')[0].trim().toLowerCase();
       if (['application/vnd.apple.mpegurl', 'application/x-mpegurl', 'audio/mpegurl', 'audio/x-mpegurl'].includes(type)) return {url, format: 'hls'};
       if (type === 'video/mp4') return {url, format: 'mp4'};
-      // 登录页、广告页、预览图片不能作为正片媒体。
+      // Login pages, ad pages and preview images cannot count as the main video media.
       return null;
     }
     throw Park.error('BLOCKED', '播放器地址无效');
@@ -179,7 +179,7 @@ Park.register({
   async upstreamVariants(candidates, headers) {
     const out = [], seen = new Set();
     let failure;
-    // 不同清晰度可能跳到同一个 HLS 主清单，按最终地址去重。
+    // Different qualities may redirect to the same HLS master playlist, so deduplicate by final address.
     for (const entry of candidates.slice(0, 8)) {
       if (seen.has(entry.url)) continue;
       seen.add(entry.url);
@@ -233,7 +233,7 @@ Park.register({
       const url = this.mediaLink(this.decodeVideoFile(entry?.video_url), base);
       const format = Array.isArray(entry?.format) ? entry.format[0] : entry?.format;
       if (!url || !['.mp4', '_hq.mp4', '_sd.mp4', '_lq.mp4'].includes(format)) continue;
-      // 接口的 hq/sd/lq 是档位名，不代表经过验证的像素高度。
+      // The API's hq/sd/lq are tier names, not verified pixel heights.
       const rank = format === '_hq.mp4' ? 3 : format === '.mp4' ? 2 : 1;
       candidates.push({url, quality: 0, rank, label: format === '_hq.mp4' ? '高清' : format === '.mp4' ? 'MP4' : '标清'});
     }
@@ -268,7 +268,7 @@ Park.register({
       return out;
     };
     if (/^[a-f0-9]+$/i.test(value)) return decode(value);
-    // 部分播放器将密文放在 URL 的首个路径段。
+    // Some players put the ciphertext in the first path segment of the URL.
     try {
       const u = new URL(value), parts = u.pathname.split('/');
       if (/^[a-f0-9]{12,}$/i.test(parts[1])) {
@@ -282,7 +282,7 @@ Park.register({
   async xhVariants(page, pageDomains) {
     let data = this.jsonObject(page.body, /window\.initials\s*=\s*(?=\{)/);
     if (!data?.xplayerSettings?.sources) {
-      // Embed 页面可能只声明规范详情页；只允许同家族详情路径，最多补一次。
+      // An embed page may only declare the canonical detail page; allow only same-family detail paths and follow at most once.
       const canonical = this.upstreamUrl(data?.sharingComponent?.shareLink, pageDomains);
       if (canonical && /^\/videos\/[^/]+$/.test(new URL(canonical).pathname)) {
         page = await this.upstreamPage(canonical, pageDomains);
@@ -294,7 +294,7 @@ Park.register({
       const url = this.mediaLink(this.decipherXh(value));
       if (url && !out.some(x => x.url === url)) out.push({url, quality, format, label: quality ? quality + 'P' : format.toUpperCase()});
     };
-    // 优先通用 H.264，避免设备不支持 AV1 时无法播放。
+    // Prefer widely supported H.264 so playback still works on devices without AV1 support.
     for (const entry of Array.isArray(sources?.standard?.h264) ? sources.standard.h264 : []) {
       const quality = parseInt(entry.quality, 10) || 0;
       add(entry.url, quality, /\.m3u8(?:[/?]|$)/.test(this.decipherXh(entry.url)) ? 'hls' : 'mp4');
@@ -346,7 +346,7 @@ Park.register({
     const xvideos = /^(?:www\.)?xvideos\.com$/.test(u.hostname) && /^\/embedframe\/[a-z0-9]+$/.test(u.pathname);
     const pornhub = /^(?:www\.)?pornhub\.com$/.test(u.hostname) && /^\/embed\/[a-z0-9]+$/.test(u.pathname);
     if (!xvideos && !pornhub) throw Park.error('UNSUPPORTED', '此影片暂无可用播放地址');
-    // 外站不使用索引站浏览器会话，也不跟随未声明的播放器重定向。
+    // External sites do not use the index site's browser session or follow undeclared player redirects.
     const response = await this.http.get(u.href, {mode: 'native', followRedirects: false, timeout: 30000});
     if (response.status === 404) throw Park.error('NOT_FOUND', '影片不存在');
     if (!response.ok) throw Park.error('HTTP', '成人视频请求失败', {status: response.status});
@@ -395,7 +395,7 @@ Park.register({
         throw new Error('unsafe');
       }
     } catch (_) { throw Park.error('PARSE', '播放器地址无效'); }
-    // 实测的播放器跨域跳转；不扩大源 HTTP 或 Cookie 权限。
+    // Cross-origin player redirects observed in testing; this does not widen the source's HTTP or cookie permissions.
     const redirects = {
       'xh.partners': ['xhamster.com', 'xhsocial.com'],
       'xh.video': ['xhamster.com', 'xhsocial.com'],
@@ -407,5 +407,5 @@ Park.register({
   },
 });
 
-// 更新订阅维度由本站插件声明，保留原有浏览入口。
+// This plugin declares its own update subscription dimensions and keeps the existing browse entries.
 Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"}]});

@@ -1,4 +1,4 @@
-/* 聚合索引与已验证上游的原生媒体；不执行外站脚本。 */
+/* Native media from the aggregator index and verified upstreams; no third-party scripts are executed. */
 Park.register({
   previewContent: true,
   i18n: {
@@ -10,7 +10,7 @@ Park.register({
     "ru": {"站点年龄确认未自动完成，请重试":"Автоматическое подтверждение возраста не завершено. Повторите попытку.","演员":"Исполнители","综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放":"Поиск видео для взрослых: нативное воспроизведение популярных поддерживаемых источников, веб-плеер для остальных","站点搜索表单无效":"Форма поиска на сайте недействительна","高清":"Высокое качество","标清":"Стандартное качество"},
     "ar": {"站点年龄确认未自动完成，请重试":"لم يكتمل تأكيد العمر تلقائيًا. يرجى إعادة المحاولة.","演员":"المؤدون","综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放":"بحث فيديوهات للبالغين؛ تشغيل أصلي للمصادر الشائعة المدعومة وتشغيل ويب للمصادر الأخرى","站点搜索表单无效":"نموذج البحث في الموقع غير صالح","高清":"جودة عالية","标清":"جودة قياسية"},
   },
-  key: 'ixxx', name: 'iXXX', version: '0.0.22', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#F97316',
+  key: 'ixxx', name: 'iXXX', version: '0.0.23', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#F97316',
   description: '综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放',
   homepage: 'https://www.ixxx.com', domains: ['ixxx.com'], language: 'en',
   media: {mode: 'native', scope: 'session', origin: 'https://www.ixxx.com', referrerDomains: ['abxxx.com', 'xmilf.com', 'txxx.me', 'pornl.com', 'porntop.com', 'xozilla.xxx', 'pornid.xxx', 'theyarehuge.com', 'inxxx.com', 'dafreeporn.com', 'xhand.net', 'amateur8.com', 'maturetubehere.com', 'sortporn.com', 'lesbian8.com', 'ok.xxx']},
@@ -206,7 +206,7 @@ Park.register({
       tags: authors.length ? [{namespace: 'actor', label: '演员', tags: authors.map(name => ({name, keyword: name}))}] : []};
   },
   mediaLink(value, base) {
-    // 上游站点的视频与图片 CDN 会更换主机，只要求是公网 HTTPS 地址，播放按会话授权。
+    // Upstream video and image CDNs change hosts, so only require a public HTTPS address; playback is authorized per session.
     if (typeof value !== 'string' || value.length > 16384) return null;
     try { const u = new URL(value.trim(), base); return Park.url.parse(u.href, base, [u.hostname])?.href || null; } catch (_) { return null; }
   },
@@ -241,7 +241,7 @@ Park.register({
     }
     throw Park.error('BLOCKED', '播放器地址无效');
   },
-  // 仅 HEAD 解析媒体跳转，避免把整部影片读进插件；每一跳都重新校验。
+  // Resolve media redirects with HEAD only so the plugin never reads the whole video; revalidate every hop.
   async resolveUpstreamMedia(value, headers) {
     let url = this.upstreamUrl(value, null), seen = new Set();
     if (!url) return null;
@@ -250,7 +250,7 @@ Park.register({
       seen.add(url);
       const r = await this.http.request({url, method: 'HEAD', headers, mode: 'native', followRedirects: false, timeout: 20000});
       if ([301, 302, 303, 307, 308].includes(r.status)) {
-        // 已验证的 CDN 可能返回 HTTP Location；只访问其 HTTPS 端点。
+        // Verified CDNs may return an HTTP Location; only visit their HTTPS endpoint.
         url = this.upstreamUrl(this.responseHeader(r, 'location'), null, url, true);
         if (!url) throw Park.error('BLOCKED', '播放器地址无效');
         continue;
@@ -259,7 +259,7 @@ Park.register({
       const type = this.responseHeader(r, 'content-type').split(';')[0].trim().toLowerCase();
       if (['application/vnd.apple.mpegurl', 'application/x-mpegurl', 'audio/mpegurl', 'audio/x-mpegurl'].includes(type)) return {url, format: 'hls'};
       if (type === 'video/mp4') return {url, format: 'mp4'};
-      // 登录页、广告页、预览图片不能作为正片媒体。
+      // Login pages, ad pages and preview images cannot count as the main video.
       return null;
     }
     throw Park.error('BLOCKED', '播放器地址无效');
@@ -267,7 +267,7 @@ Park.register({
   async upstreamVariants(candidates, headers) {
     const out = [], seen = new Set();
     let failure;
-    // 不同清晰度可能跳到同一个 HLS 主清单，按最终地址去重。
+    // Different qualities may redirect to the same HLS master playlist, so deduplicate by final URL.
     for (const entry of candidates.slice(0, 8)) {
       if (seen.has(entry.url)) continue;
       seen.add(entry.url);
@@ -321,7 +321,7 @@ Park.register({
       const url = this.mediaLink(this.decodeVideoFile(entry?.video_url), base);
       const format = Array.isArray(entry?.format) ? entry.format[0] : entry?.format;
       if (!url || !['.mp4', '_hq.mp4', '_sd.mp4', '_lq.mp4'].includes(format)) continue;
-      // 接口的 hq/sd/lq 是档位名，不代表经过验证的像素高度。
+      // The API's hq/sd/lq are tier names, not verified pixel heights.
       const rank = format === '_hq.mp4' ? 3 : format === '.mp4' ? 2 : 1;
       candidates.push({url, quality: 0, rank, label: format === '_hq.mp4' ? '高清' : format === '.mp4' ? 'MP4' : '标清'});
     }
@@ -356,7 +356,7 @@ Park.register({
       return out;
     };
     if (/^[a-f0-9]+$/i.test(value)) return decode(value);
-    // 部分播放器将密文放在 URL 的首个路径段。
+    // Some players put the ciphertext in the first path segment of the URL.
     try {
       const u = new URL(value), parts = u.pathname.split('/');
       if (/^[a-f0-9]{12,}$/i.test(parts[1])) {
@@ -370,7 +370,7 @@ Park.register({
   async xhVariants(page, pageDomains) {
     let data = this.jsonObject(page.body, /window\.initials\s*=\s*(?=\{)/);
     if (!data?.xplayerSettings?.sources) {
-      // Embed 页面可能只声明规范详情页；只允许同家族详情路径，最多补一次。
+      // Embed pages may only declare the canonical detail page; allow only detail paths of the same family, and follow at most once.
       const canonical = this.upstreamUrl(data?.sharingComponent?.shareLink, pageDomains);
       if (canonical && /^\/videos\/[^/]+$/.test(new URL(canonical).pathname)) {
         page = await this.upstreamPage(canonical, pageDomains);
@@ -382,7 +382,7 @@ Park.register({
       const url = this.mediaLink(this.decipherXh(value));
       if (url && !out.some(x => x.url === url)) out.push({url, quality, format, label: quality ? quality + 'P' : format.toUpperCase()});
     };
-    // 优先通用 H.264，避免设备不支持 AV1 时无法播放。
+    // Prefer generic H.264 so playback still works on devices without AV1 support.
     for (const entry of Array.isArray(sources?.standard?.h264) ? sources.standard.h264 : []) {
       const quality = parseInt(entry.quality, 10) || 0;
       add(entry.url, quality, /\.m3u8(?:[/?]|$)/.test(this.decipherXh(entry.url)) ? 'hls' : 'mp4');
@@ -410,7 +410,7 @@ Park.register({
     ];
     return profiles.find(p => p.pages.some(d => host === d || host.endsWith('.' + d)));
   },
-  // 只读取对象顶层的字符串属性；不 eval、不执行函数或外站脚本。
+  // Only read top-level string properties of the object; no eval, and no functions or third-party scripts are executed.
   literalFields(block) {
     const fields = {};
     let depth = 0;
@@ -466,7 +466,7 @@ Park.register({
           const media = this.upstreamUrl(fields[key], profile.pages, page.url);
           if (!media || !new URL(media).pathname.startsWith('/get_file/')) continue;
           const quality = parseInt(fields[key + '_text'], 10) || 0;
-          // 后出现的播放器配置可修正相同地址的清晰度标签。
+          // A later player config may correct the quality label for the same URL.
           const old = candidates.find(x => x.url === media);
           if (old) { old.quality = quality || old.quality; old.label = old.quality ? old.quality + 'P' : 'MP4'; }
           else candidates.push({url: media, quality, label: quality ? quality + 'P' : 'MP4'});
@@ -510,7 +510,7 @@ Park.register({
     const video = data?.video || data;
     let hash = String(video?.hash || '');
     if (!/^[a-f0-9]{32}$/i.test(hash)) {
-      // API 返回的规范详情地址包含标题；无标题路径会 301，不能放开外站重定向。
+      // The canonical detail URL returned by the API includes the title; untitled paths 301, and cross-site redirects must not be allowed.
       let pageUrl = u.href;
       try {
         const canonical = new URL(video?.url);
@@ -543,7 +543,7 @@ Park.register({
   async webVideo(id) {
     let url = this.externalUrl(id);
     if (!url || url !== id) throw Park.error('NOT_FOUND', '影片编号无效');
-    // 索引中的历史 HTTP 链接仍保持作品 ID；播放器只使用 HTTPS。
+    // Legacy HTTP links in the index still carry the work ID; the player only uses HTTPS.
     const target = new URL(url);
     target.protocol = 'https:';
     url = target.href;
@@ -552,5 +552,5 @@ Park.register({
   },
 });
 
-// 更新订阅维度由本站插件声明，保留原有浏览入口。
+// This plugin declares its own update subscription dimensions and keeps the existing browse entries.
 Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"}]});

@@ -8,7 +8,7 @@ Park.register({
     ru: {'PopkonTV 录播': 'PopkonTV Записи', '韩国主播录播，支持推荐、分页与 MP4 播放': 'Записи корейских авторов: рекомендации, страницы и воспроизведение MP4', '录播数据无效': 'Некорректные данные записи', '录播请求失败': 'Ошибка запроса записи', '录播不存在': 'Запись не найдена', '录播暂无可用播放地址': 'Нет доступной записи для воспроизведения'},
     ar: {'PopkonTV 录播': 'PopkonTV تسجيلات', '韩国主播录播，支持推荐、分页与 MP4 播放': 'تسجيلات منشئي المحتوى الكوريين مع التوصيات والصفحات وتشغيل MP4', '录播数据无效': 'بيانات التسجيل غير صالحة', '录播请求失败': 'فشل طلب التسجيل', '录播不存在': 'التسجيل غير موجود', '录播暂无可用播放地址': 'لا يوجد تسجيل متاح للتشغيل'},
   },
-  key: 'popkontv_recording', name: 'PopkonTV 录播', version: '0.0.6', minAppVersion: '0.13.6', type: 'video', category: 'recording',
+  key: 'popkontv_recording', name: 'PopkonTV 录播', version: '0.0.7', minAppVersion: '0.13.6', type: 'video', category: 'recording',
   color: '#F04A55', description: '韩国主播录播，支持推荐、分页与 MP4 播放', language: 'ko',
   homepage: 'https://www.popkontv.com/vod', domains: ['popkontv.com'],
   network: {mode: 'native', origin: 'https://www.popkontv.com', vpnHint: true},
@@ -19,7 +19,7 @@ Park.register({
   BASE: 'https://www.popkontv.com', API: 'https://www.popkontv.com/api/proxy/vod/v1',
   validId(value) { const id = String(value); if (!/^[1-9]\d{0,8}$/.test(id)) throw Park.error('NOT_FOUND', '录播不存在'); return id; },
   publicUrl(value, base = this.BASE) {
-    // CDN 主机会更换，只要求是公网 HTTPS 地址；作品身份仍按站点域名校验。
+    // CDN hosts change, so only require a public HTTPS address; work identity is still validated by the site domain.
     try { const url = new URL(String(value).trim(), base); return Park.url.parse(url.href, base, [url.hostname]); } catch (_) { return null; }
   },
   async api(path, body) {
@@ -57,7 +57,7 @@ Park.register({
       if (!state || state.work !== work || state.parent !== parent || state.page !== page || !Array.isArray(state.ids)) throw Park.error('CONFIG', '评论参数无效');
       previous = state.ids;
     }
-    // 回复接口的 ref 是原评论号；列表接口在部分作品忽略页号，按总量及已见 ID 收口。
+    // The ref in the reply API is the original comment ID; the list API ignores the page number for some works, so stop based on the total count and IDs already seen.
     const data = await this.api(parent ? '/recomments' : '/comments', {idx: Number(work), pageNum: page, pageSize: 10, ...(parent ? {ref: Number(parent)} : {})});
     const rows = parent ? data : data?.vodCommentList;
     if (!Array.isArray(rows) || (!parent && !Number.isFinite(Number(data.totalCnt)))) throw Park.error('PARSE', '评论数据无效');
@@ -73,7 +73,7 @@ Park.register({
     }
     if (rows.length && !items.length && !rows.every(row => previous.includes(String(row.pkCode)))) throw Park.error('PARSE', '评论数据无效');
     const total = parent ? items.length : Number(data.totalCnt);
-    // 原站回复响应为完整数组，没有经过验证的续页标记。
+    // The original site's reply response is a complete array with no verified continuation marker.
     const hasNext = !parent && items.length > 0 && seen.size < total;
     return {items, page, total, hasNext, cursor: hasNext ? JSON.stringify({work, parent, page: page + 1, ids: [...seen]}) : null};
   },

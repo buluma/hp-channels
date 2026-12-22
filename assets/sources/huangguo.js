@@ -1,7 +1,7 @@
 /*
- * 黄果短剧：列表采用站点当前分类 API 与服务端渲染页面。
- * 分集目录来自真实的 data-ep-id 链接；epPlaySrcs 只预载邻集，不是完整目录。
- * 播放地址带时效签名，每次播放重新读取指定分集页面，不缓存媒体地址。
+ * 黄果短剧: listings use the site's current category API and server-rendered pages.
+ * The episode list comes from real data-ep-id links; epPlaySrcs only preloads adjacent episodes and is not the full list.
+ * Playback URLs carry time-limited signatures; each playback re-reads the given episode page and media URLs are not cached.
  */
 Park.register({
   i18n: {
@@ -15,7 +15,7 @@ Park.register({
   },
   key: 'huangguo',
   name: '黄果短剧',
-  version: '0.0.16', minAppVersion: '0.13.6',
+  version: '0.0.17', minAppVersion: '0.13.6',
   type: 'video',
   category: 'aiDrama',
   color: '#F2AD24',
@@ -139,7 +139,7 @@ Park.register({
   },
 
   parseList(doc, page, ranking = false) {
-    // 页头的搜索建议也有卡片，必须限定到主内容，空搜索才不会返回推荐作品。
+    // The header's search suggestions also contain cards; scope to the main content so an empty search does not return recommended works.
     const main = doc.querySelector('main');
     if (!main || !main.querySelector('.hg-list-page, .hg-card-grid, .hg-rank-list')) {
       throw Park.error('PARSE', '黄果短剧列表解析失败');
@@ -196,7 +196,7 @@ Park.register({
     const options = req.options || {};
     if (key === 'category') return this.categoryPage(options.category || 'ai-duanju', page);
     if (key === 'ranking') {
-      // 当前站点榜单为固定条目，没有下一页；不能反复把第一页当作下一页返回。
+      // The site's current rankings are a fixed set with no next page; do not keep returning the first page as the next page.
       if (page > 1) return { items: [], page, totalPages: 1, hasNext: false };
       const ranking = options.ranking || 'hot';
       if (!['hot', 'recommend', 'potential'].includes(ranking)) throw Park.error('CONFIG', '黄果短剧榜单无效');
@@ -327,5 +327,5 @@ Park.register({
   },
 });
 
-// 更新订阅维度由本站插件声明，保留原有浏览入口。
+// This plugin declares its own update subscription dimensions and keeps the existing browse entries.
 Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"},{"key":"work","label":"作品连载","hint":"作品编号或详情链接"}]});

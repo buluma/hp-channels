@@ -1,4 +1,4 @@
-/* 静态解码已验证的媒体元素百分号字符串，不执行远程脚本。 */
+/* Statically decode the verified percent-encoded string of the media element; no remote scripts are executed. */
 Park.register({
   i18n: {
     "zh-Hant": {"91视频":"91視頻","成人视频社区，支持推荐、搜索和原画播放": "成人影片社群，支援推薦、搜尋和原畫播放"},
@@ -9,7 +9,7 @@ Park.register({
     "ru": {"91视频":"91porn","成人视频社区，支持推荐、搜索和原画播放": "Сообщество видео для взрослых с рекомендациями, поиском и оригинальным качеством"},
     "ar": {"91视频":"91porn","成人视频社区，支持推荐、搜索和原画播放": "مجتمع فيديوهات للبالغين مع توصيات وبحث وتشغيل بالجودة الأصلية"},
   },
-  key: 'porn91', name: '91视频', version: '0.0.16', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#D81B60',
+  key: 'porn91', name: '91视频', version: '0.0.17', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#D81B60',
   description: '成人视频社区，支持推荐、搜索和原画播放', homepage: 'https://91porn.com', domains: ['91porn.com'], language: 'zh',
   network: {mode: 'auto', vpnHint: true}, imageHeaders: {Referer: 'https://91porn.com/'},
   media: {mode: 'native', scope: 'session', origin: 'https://91porn.com'},
@@ -41,7 +41,7 @@ Park.register({
   },
   mediaUrl(value) {
     try {
-      // 视频 CDN 会更换主机，按会话授权，只校验公网 HTTPS 与 MP4 路径。
+      // The video CDN changes hosts and is authorized per session; only validate public HTTPS and the MP4 path.
       const u = new URL(String(value).trim());
       return u.protocol === 'https:' && Park.url.parse(u.href, u.href, [u.hostname]) && /\.mp4$/i.test(u.pathname) ? u.href : null;
     } catch (_) { return null; }
@@ -62,7 +62,7 @@ Park.register({
       const a = c.querySelector('a[href*="view_video.php"]'), img = c.querySelector('img');
       const m = a && /(?:\?|&)viewkey=([a-zA-Z0-9]{5,64})(?:&|$)/.exec(a.getAttribute('href') || '');
       const title = Park.html.text(c.querySelector('.video-title')) || img?.getAttribute('title') || img?.getAttribute('alt') || Park.html.text(a), cover = img && (img.getAttribute('data-src') || img.getAttribute('src'));
-      // 插入的推广卡会复用真实影片链接，但封面属于另一影片；必须在去重前排除。
+      // Inserted promo cards reuse real video links but their covers belong to another video; they must be excluded before deduplication.
       const videoId = /playvthumb_(\d+)/.exec(c.querySelector('[id^="playvthumb_"]')?.getAttribute('id') || '')?.[1];
       const coverId = /\/thumb\/(\d+)\./.exec(cover || '')?.[1];
       if (videoId && coverId && videoId !== coverId) continue;
@@ -115,7 +115,7 @@ Park.register({
       if (!id || seen.has(id)) continue;
       const copy = content.cloneNode(true), quotes = [];
       for (const quote of copy.querySelectorAll('.comment_quote')) {quotes.push({type: 'quote', text: Park.html.text(quote)}); quote.remove();}
-      // 原站把举报、回复操作放在正文末尾，不能展示成用户发表的链接。
+      // The site puts report and reply actions at the end of the body; they must not be shown as links posted by the user.
       for (const a of copy.querySelectorAll('a[href]')) {
         const href = a.getAttribute('href') || '';
         const target = Park.comments.url(href, url);
@@ -170,5 +170,5 @@ Park.register({
   },
 });
 
-// 更新订阅维度由本站插件声明，保留原有浏览入口。
+// This plugin declares its own update subscription dimensions and keeps the existing browse entries.
 Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"}]});

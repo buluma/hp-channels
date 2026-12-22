@@ -1,4 +1,4 @@
-/* SpankBang：浏览器同源取页面，静态提取公开 MP4；不执行播放器。 */
+/* SpankBang: fetch pages same-origin in the browser and statically extract public MP4s; the player is not executed. */
 Park.register({
   i18n: {
     "zh-Hant": {"站点年龄确认未自动完成，请重试": "網站年齡確認未自動完成，請重試", "综合成人视频，支持推荐、搜索与多清晰度MP4；站点验证在后台处理": "綜合成人影片，支援推薦、搜尋與多畫質MP4；網站驗證在背景處理"},
@@ -9,7 +9,7 @@ Park.register({
     "ru": {"站点年龄确认未自动完成，请重试": "Автоматическое подтверждение возраста не завершено. Повторите попытку.", "综合成人视频，支持推荐、搜索与多清晰度MP4；站点验证在后台处理": "Видео для взрослых: рекомендации, поиск и MP4 разного качества; проверка сайта в фоне"},
     "ar": {"站点年龄确认未自动完成，请重试": "لم يكتمل تأكيد العمر تلقائيًا. يرجى إعادة المحاولة.", "综合成人视频，支持推荐、搜索与多清晰度MP4；站点验证在后台处理": "فيديو للبالغين مع التوصيات والبحث وجودات MP4 متعددة؛ التحقق من الموقع في الخلفية"},
   },
-  key: 'spankbang', name: 'SpankBang', version: '0.0.16', minAppVersion: '0.13.6', type: 'video', category: 'adult',
+  key: 'spankbang', name: 'SpankBang', version: '0.0.17', minAppVersion: '0.13.6', type: 'video', category: 'adult',
   language: 'en', color: '#F99B1C', homepage: 'https://spankbang.com',
   description: '综合成人视频，支持推荐、搜索与多清晰度MP4；站点验证在后台处理',
   domains: ['spankbang.com'], network: {mode: 'browser', origin: 'https://spankbang.com', vpnHint: true, confirmation: {
@@ -85,12 +85,12 @@ Park.register({
     return id;
   },
   siteUrl(value) { return Park.url.site(this, value); },
-  // 图片与视频 CDN 会更换主机，只要求是公网 HTTPS 地址，播放按会话授权。
+  // Image and video CDNs change hosts, so only require a public HTTPS address; playback is authorized per session.
   mediaUrl(value) { return ((value, base) => { try { const u = new URL(String(value).trim(), base); return Park.url.parse(u.href, base, [u.hostname]); } catch (_) { return null; } })(value, this.BASE)?.href || ''; },
   coverUrl(value) { return this.mediaUrl(value); },
   async page(url) {
     if (!this.siteUrl(url)) throw Park.error('CONFIG', '视频列表地址无效');
-    // 列表、详情和播放信息都来自同源 HTML 主文档。
+    // List, detail and playback data all come from the same-origin main HTML document.
     const r = this.http.ensureOk(await this.http.get(url, {document: true}));
     const finalUrl = Park.url.response(this, r, url);
     const doc = Park.html.parse(r.body);
@@ -168,7 +168,7 @@ Park.register({
     const id = this.idValue(value), page = Math.max(1, Math.floor(Number(req.page) || 1));
     if (req.parentId || req.sort && req.sort !== 'default') throw Park.error('UNSUPPORTED', '评论暂不支持此操作');
     if (!Number.isSafeInteger(page) || req.cursor != null) throw Park.error('CONFIG', '评论参数无效');
-    // 只返回详情页提供的公开评论和回复，未验证独立翻页或排序。
+    // Return only the public comments and replies on the detail page; separate paging or sorting has not been verified.
     if (page > 1) return {items: [], page, hasNext: false};
     const url = this.workUrl(id), {doc} = await this.page(url), area = doc.querySelector('#comment_box_anchor');
     const count = /\(([\d,]+)\)/.exec(Park.html.text(area?.querySelector('h2')))?.[1];

@@ -48,7 +48,7 @@ Park.register({
   },
   key: 'hanime1',
   name: 'Hanime1',
-  version: '0.0.13', minAppVersion: '0.13.6',
+  version: '0.0.14', minAppVersion: '0.13.6',
   type: 'video',
   category: 'anime',
   color: '#E5355F',
@@ -197,7 +197,7 @@ Park.register({
 
   mediaUrl(value) {
     try {
-      // 视频 CDN 会更换主机，按会话授权，只校验公网 HTTPS 与 MP4 路径。
+      // The video CDN changes hosts, so authorize per session and only validate public HTTPS and the MP4 path.
       const url = new URL(String(value).trim(), this.BASE);
       return Park.url.parse(url.href, this.BASE, [url.hostname]) && /\.mp4$/i.test(url.pathname) ? url.href : null;
     } catch (_) { return null; }
@@ -233,7 +233,7 @@ Park.register({
       if (!/^\d+$/.test(foreign || '') || !/^[a-zA-Z]+$/.test(type || '')) throw Park.error('PARSE', '评论数据无效');
       path = '/loadComment'; params = {id: foreign, type, content: 'comment-tablink'};
     }
-    // 同源公开评论沿用清单声明的浏览器读取，自定义请求头会使 Windows 切回原生传输。
+    // Same-origin public comments keep the browser reads declared in the manifest; custom request headers would make Windows fall back to native transport.
     const response = this.http.ensureOk(await this.http.get(this.BASE + path, {params}));
     let data; try { data = response.json(); } catch (_) { throw Park.error('PARSE', '评论数据无效'); }
     const html = parent ? data.replies : data.comments;
@@ -342,5 +342,5 @@ Park.register({
 
 })();
 
-// 更新订阅维度由本站插件声明，保留原有浏览入口。
+// This plugin declares its own update subscription dimensions and keeps the existing browse entries.
 Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"}],"searchFilters":{"sort":"最新上市"}});

@@ -1,4 +1,4 @@
-/* 从页面 JSON 与官方 MP4 元数据提取播放地址。 */
+/* Extract playback URLs from page JSON and official MP4 metadata. */
 Park.register({
   i18n: {
     "zh-Hant": {"成人视频播放数据解析失败": "成人影片播放資料解析失敗", "综合成人视频，支持推荐、搜索和多清晰度播放": "綜合成人影片，支援推薦、搜尋和多畫質播放"},
@@ -9,7 +9,7 @@ Park.register({
     "ru": {"成人视频播放数据解析失败": "Не удалось разобрать данные воспроизведения видео для взрослых", "综合成人视频，支持推荐、搜索和多清晰度播放": "Видео для взрослых с рекомендациями, поиском и выбором качества"},
     "ar": {"成人视频播放数据解析失败": "تعذر تحليل بيانات تشغيل الفيديو للبالغين", "综合成人视频，支持推荐、搜索和多清晰度播放": "فيديوهات للبالغين مع توصيات وبحث وخيارات جودة متعددة"},
   },
-  key: 'pornhub', name: 'Pornhub', version: '0.0.16', minAppVersion: '0.13.6', type: 'video', category: 'adult',
+  key: 'pornhub', name: 'Pornhub', version: '0.0.17', minAppVersion: '0.13.6', type: 'video', category: 'adult',
   color: '#FF9900', description: '综合成人视频，支持推荐、搜索和多清晰度播放',
   homepage: 'https://www.pornhub.com', domains: ['pornhub.com'], language: 'en',
   network: {mode: 'auto', origin: 'https://www.pornhub.com', vpnHint: true},
@@ -121,12 +121,12 @@ Park.register({
     const sorts = [{value: 'newest', label: '最新'}, {value: 'popular', label: '热门'}];
     if (page > 1) return {items: [], page, hasNext: false, sorts};
     const url = this.BASE + '/view_video.php?viewkey=' + work, detail = await this.getPage(url);
-    // 桌面版详情已内嵌评论，独立接口可能返回同一详情页，无法确认排序。
+    // Desktop details already embed comments; the standalone API may return the same detail page, so the sort order cannot be confirmed.
     const desktop = detail.doc.querySelector('#cmtContent');
     let area = desktop;
     if (desktop) {
       if (sort !== 'default') throw Park.error('UNSUPPORTED', '评论暂不支持此操作');
-      // 桌面页标题明确标零且容器为空时，才能确认没有评论。
+      // Only when the desktop page title explicitly shows zero and the container is empty can we confirm there are no comments.
       if (!desktop.firstElementChild && !Park.html.text(desktop) &&
           Park.html.text(detail.doc.querySelector('.cmtHeader h2 > span')) === '(0)') {
         return {items: [], page, hasNext: false, sorts: []};
@@ -258,5 +258,5 @@ Park.register({
   },
 });
 
-// 更新订阅维度由本站插件声明，保留原有浏览入口。
+// This plugin declares its own update subscription dimensions and keeps the existing browse entries.
 Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"}]});

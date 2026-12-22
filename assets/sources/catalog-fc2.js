@@ -8,7 +8,7 @@ Park.register({
     ru: {"上月": "Прошлый месяц", "官方卖家榜": "Официальный рейтинг продавцов"},
     ar: {"上月": "الشهر الماضي", "官方卖家榜": "ترتيب البائعين الرسمي"},
   },
-  key: 'catalog-fc2', name: 'FC2', version: '0.0.14', minAppVersion: '0.11.0',
+  key: 'catalog-fc2', name: 'FC2', version: '0.0.15', minAppVersion: '0.11.0',
   type: 'video', category: 'jav', metadataOnly: true,
   description: '排行榜与作品资料', homepage: 'https://adult.contents.fc2.com/',
   domains: ['fc2.com'],
@@ -57,7 +57,7 @@ Park.register({
     return {...page,items:page.items.map(item=>({...item,workCode:item.keyword}))};
   },
   async contentPage(url) {
-    // 搜索、详情和评论可能先跳到账号入口。直接识别跳转，避免打开后续登录流程。
+    // Search, detail and comments may redirect to the account entry first. Detect the redirect directly to avoid opening the subsequent sign-in flow.
     let current=url;
     for (let hop=0;hop<=5;hop++) {
       const response=await this.http.get(current,{mode:'native',followRedirects:false});

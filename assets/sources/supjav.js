@@ -9,11 +9,11 @@ Park.register({
     "ru": {"JAV 视频，支持热门、搜索与多线路播放": "JAV: популярное, поиск и воспроизведение с нескольких серверов", "中文字幕": "Китайские субтитры", "无码": "Без цензуры", "此影片没有可解析的播放线路": "Для этого видео нет доступного сервера", "播放线路暂不可用": "Серверы воспроизведения временно недоступны"},
     "ar": {"JAV 视频，支持热门、搜索与多线路播放": "فيديوهات JAV مع قوائم شائعة وبحث وتشغيل من عدة خوادم", "中文字幕": "ترجمة صينية", "无码": "غير خاضع للرقابة", "此影片没有可解析的播放线路": "لا يوجد خادم تشغيل متاح لهذا الفيديو", "播放线路暂不可用": "خوادم التشغيل غير متاحة مؤقتًا"},
   },
-  key: 'supjav', name: 'SupJav', version: '0.0.14', minAppVersion: '0.9.2', type: 'video', category: 'jav', color: '#F59E0B',
+  key: 'supjav', name: 'SupJav', version: '0.0.15', minAppVersion: '0.9.2', type: 'video', category: 'jav', color: '#F59E0B',
   description: 'JAV 视频，支持热门、搜索与多线路播放',
   homepage: 'https://supjav.com', domains: ['supjav.com', 'lk1.supremejav.com'], language: 'zh',
   network: {mode: 'browser', origin: 'https://supjav.com', vpnHint: true},
-  // 各线路的播放页与 CDN 都会更换主机，媒体按本次解析结果授权。
+  // Each line's player pages and CDNs change hosts; media is authorized per resolution result.
   media: {mode: 'native', scope: 'session', origin: 'https://supjav.com'},
   imageHeaders: {Referer: 'https://supjav.com/'},
   linkPatterns: ['supjav\\.com/(?:(?:zh|en|ja)/)?([0-9]{1,12})\\.html(?:[?#]|$)'],
@@ -93,7 +93,7 @@ Park.register({
     if (!response.ok) throw Park.error('HTTP', 'SupJav HTTP {value0}', { params: {value0: response.status},status: response.status});
     if (response.body.length > 4 * 1024 * 1024) throw Park.error('PARSE', '影片页面过大');
     const doc = Park.html.parse(response.body);
-    // 站点可能以 HTTP 200 返回 404 模板，不能将其当作空列表。
+    // The site may return a 404 template with HTTP 200; do not treat it as an empty list.
     if (doc.querySelector('.e404')) throw Park.error('NOT_FOUND', '影片不存在');
     return {html: response.body, doc};
   },
@@ -172,7 +172,7 @@ Park.register({
       if (!tags.some(t => t.filters.category === m[1])) tags.push({name, keyword: '', filters: {category: m[1]}});
     }
     const editionTags = [...doc.querySelectorAll('.post-meta .cats a[href]')].map(a => a.getAttribute('href') || '').join(' ');
-    // 分段影片按 CD 顺序给出各自的线路组。
+    // Multi-part videos provide a separate line group for each CD, in CD order.
     const parts = doc.querySelectorAll('.cd-server').length;
     const chapters = parts > 1 ? Array.from({length: Math.min(parts, 99)}, (_, i) => ({id: String(i + 1), title: 'CD ' + (i + 1)})) : null;
     return {id, title, cover: img ? img.getAttribute('src') : '', coverAspect: 16/9, url: this.BASE + '/zh/' + id + '.html', authors, chapters,
@@ -194,9 +194,9 @@ Park.register({
     }
     return out;
   },
-  // 依次为按实测可用性排序的线路；ST 的直链令牌需执行页面脚本拼接，不解析。
+  // Lines in order of measured availability; ST's direct-link token is assembled by page script, so it is not resolved.
   LINES: ['VAS', 'EVS', 'FST', 'LUC', 'VOE'],
-  // 各线路的播放页与 CDN 主机会轮换，只校验公网 HTTPS 与路径形态。
+  // Each line's player page and CDN hosts rotate; only validate public HTTPS and path shape.
   publicUrl(value, base, path) {
     let url;
     try { url = new URL(String(value || '').trim(), base); } catch (_) { return null; }
@@ -209,7 +209,7 @@ Park.register({
     if (response.body.length > 4 * 1024 * 1024) throw Park.error('UNSUPPORTED', '播放线路暂不可用');
     return response;
   },
-  // 跳转页声明 OLID 并以其倒序请求 ?c=，原站据此 302 到线路播放页。
+  // The redirect page declares an OLID and requests ?c= with it reversed; the original site then 302s to the line's player page.
   async embed(token) {
     const resolver = 'https://lk1.supremejav.com/supjav.php?l=' + token;
     const {body} = await this.linePage(resolver, {headers: {Referer: this.BASE + '/'}});
@@ -222,7 +222,7 @@ Park.register({
     if (!target) throw Park.error('UNSUPPORTED', '播放线路暂不可用');
     return target;
   },
-  // VOE 播放页把配置 JSON 编码在 application/json 数据块中，只做固定的文本变换后解析。
+  // The VOE player page encodes its config JSON in an application/json data block; apply only the fixed text transform before parsing.
   voeConfig(html) {
     const m = /<script type="application\/json">\s*(\["[^"<]{16,1048576}"\])\s*<\/script>/.exec(html);
     if (!m) return null;
@@ -236,23 +236,23 @@ Park.register({
       return JSON.parse(atob(value));
     } catch (_) { return null; }
   },
-  // 返回该线路声明的 HLS 清单地址。
+  // Return the HLS manifest URL declared by this line.
   async line(name, token) {
     const embed = await this.embed(token), m3u8 = /\.m3u8$/;
     const headers = {Referer: 'https://lk1.supremejav.com/'};
     if (name === 'VAS') {
-      // 播放页脚本以文件编号向同源 /api/stream 查询播放地址。
+      // The player page script queries the same-origin /api/stream for the playback URL by file ID.
       const response = await this.linePage(embed.origin + '/api/stream', {method: 'POST', readOnly: true, headers: {Referer: embed.href},
         json: {filecode: embed.pathname.split('/')[2], device: 'android', codecs: []}});
       let data = null;
-      try { data = JSON.parse(response.body); } catch (_) { /* 结构变化按线路不可用处理。 */ }
+      try { data = JSON.parse(response.body); } catch (_) { /* Treat structure changes as the line being unavailable. */ }
       return [this.publicUrl(data && data.streaming_url, embed.href, m3u8)];
     }
     let page = await this.linePage(embed.href, {headers});
     if (name === 'VOE') {
       let config = this.voeConfig(page.body);
       if (!config) {
-        // 入口页只声明跳转到当前播放域名的地址。
+        // The entry page only declares the URL that redirects to the current player domain.
         const next = [...page.body.matchAll(/window\.location\.href\s*=\s*'([^'\s]{1,512})'/g)]
           .map(m => this.publicUrl(m[1], page.url, /^\/e\/[a-zA-Z0-9]{6,64}\/?$/)).find(Boolean);
         if (!next) return [];
@@ -261,7 +261,7 @@ Park.register({
       }
       return [this.publicUrl(config && config.source, page.url, m3u8)];
     }
-    // FST、EVS、LUC 的播放器配置以 packer 字典压缩，只做字典替换后读取绝对清单地址。
+    // FST, EVS and LUC player configs are packer dictionary-compressed; only substitute the dictionary, then read the absolute manifest URL.
     const urls = [];
     for (const payload of this.packedMedia(page.body)) {
       for (const m of payload.matchAll(/https:\/\/[^'"\s\\]+?\.m3u8(?:\?[^'"\s\\]*)?/g)) urls.push(this.publicUrl(m[0], page.url, m3u8));
@@ -287,7 +287,7 @@ Park.register({
   },
   async videos(id, episodeId = '_') {
     const {doc} = await this.getPage('/zh/' + this.validId(id) + '.html');
-    // 分段影片的每个 .cd-server 是一组线路，与详情中的 CD 序号对应。
+    // For multi-part videos each .cd-server is one line group, matching the CD number in the details.
     const parts = [...doc.querySelectorAll('.cd-server')];
     const part = episodeId === '_' ? 1 : /^[1-9][0-9]?$/.test(String(episodeId)) ? Number(episodeId) : 0;
     const scope = parts.length ? parts[part - 1] : part === 1 ? doc : null;
@@ -298,8 +298,8 @@ Park.register({
       if (this.LINES.includes(name) && /^[a-zA-Z0-9]{32,512}$/.test(token) && !tokens.has(name)) tokens.set(name, token);
     }
     if (!tokens.size) throw Park.error('UNSUPPORTED', '此影片没有可解析的播放线路');
-    // 并行解析各线路并确认清单可读；可用的线路按顺序作为同一线路的镜像返回，首选失败时应用自动切换。
-    // 最多等待 12 秒收集结果，避免个别线路拖慢播放；届时仍无可用线路才等待全部完成。
+    // Resolve lines in parallel and confirm the manifest is readable; usable lines are returned in order as mirrors of the same line, so the app switches automatically when the first choice fails.
+    // Wait at most 12 seconds to collect results so a single line cannot slow playback; only wait for all to finish if no line is usable by then.
     const names = this.LINES.filter(name => tokens.has(name)), found = names.map(() => []);
     const failures = names.map(() => []);
     const tasks = names.map(async (name, i) => {
@@ -325,5 +325,5 @@ Park.register({
   },
 });
 
-// 更新订阅维度由本站插件声明，保留原有浏览入口。
+// This plugin declares its own update subscription dimensions and keeps the existing browse entries.
 Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"},{"key":"code","label":"完整番号","hint":"请输入完整番号，例如 ABP-123"}]});

@@ -1,4 +1,4 @@
-/* 黄豆短剧：仅解析当前站点公开页面；播放时重新读取指定集的签名地址。 */
+/* 黄豆短剧: only parse the site's current public pages; on playback, re-read the signed URL for the given episode. */
 Park.register({
   i18n: {
     "zh-Hant": {"高分推荐": "高分推薦", "黄豆短剧": "黃豆短劇"},
@@ -9,7 +9,7 @@ Park.register({
     "ru": {"高分推荐": "С высоким рейтингом", "黄豆短剧": "Короткие сериалы Huangdou"},
     "ar": {"高分推荐": "الأعلى تقييمًا", "黄豆短剧": "مسلسلات Huangdou القصيرة"},
   },
-  key: 'huangdou', name: '黄豆短剧', version: '0.0.13', minAppVersion: '0.13.6',
+  key: 'huangdou', name: '黄豆短剧', version: '0.0.14', minAppVersion: '0.13.6',
   type: 'video', category: 'aiDrama', color: '#FFC857',
   description: 'AI短剧与漫剧，支持分类、排行、搜索和分集播放',
   homepage: 'https://aihuangdou.com', domains: ['aihuangdou.com'], language: 'zh',
@@ -205,5 +205,5 @@ Park.register({
   },
 });
 
-// 更新订阅维度由本站插件声明，保留原有浏览入口。
+// This plugin declares its own update subscription dimensions and keeps the existing browse entries.
 Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"},{"key":"work","label":"作品连载","hint":"作品编号或详情链接"}]});

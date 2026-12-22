@@ -102,7 +102,7 @@ Park.register({
   "key": "soop_recording",
   "name": "SOOP 录播",
   "description": "韩国性感舞蹈与比基尼录播，按原站标签筛选",
-  version: '0.0.9', minAppVersion: '0.13.6',
+  version: '0.0.10', minAppVersion: '0.13.6',
   "type": "video",
   "category": "recording",
   "FILE_TYPE": "REVIEW"
@@ -128,7 +128,7 @@ Park.register({
     try { return response.json(); } catch (_) { throw Park.error('PARSE', '视频数据无效'); }
   },
   matchesFocus(row) {
-    // 使用原站作品类型与标签，不用年龄等级或搜索标题替代内容判定。
+    // Use the site's own work type and tags; do not substitute the age rating or search title for content classification.
     if (row?.file_type !== this.FILE_TYPE || String(row?.vod_category) !== '00130000') return false;
     const tags = (Array.isArray(row.hash_tags) ? row.hash_tags : []).filter(x => typeof x === 'string').map(x => x.trim());
     const has = pattern => tags.some(tag => pattern.test(tag));
@@ -136,7 +136,7 @@ Park.register({
       (has(/^(?:여캠|남캠|신입여캠|신입남캠)$/) && has(/^섹시$/) && has(/^댄스$/));
   },
   cover(value) {
-    // 原站历史数据仍给 HTTP 图片，统一升级 HTTPS；图片 CDN 会更换主机，只要求是公网地址。
+    // The site's legacy data still serves HTTP images, so upgrade them all to HTTPS; the image CDN changes hosts, so only require a public address.
     let image;
     try { image = new URL(value); } catch (_) { return ''; }
     if (!['http:', 'https:'].includes(image.protocol)) return '';
@@ -167,7 +167,7 @@ Park.register({
   async feed(key, req = {}) {
     const queries = {sexyDance: '섹시댄스', bikini: '비키니', lingerie: '란제리'};
     if (!Object.prototype.hasOwnProperty.call(queries, key)) throw Park.error('CONFIG', '未知视频列表');
-    // 主题栏目使用原站标签搜索，避免关键词命中标题却没有对应标签。
+    // Topic sections use the site's tag search, so a keyword cannot match a title that lacks the corresponding tag.
     return this.vodList({...req, keyword: queries[key]}, true);
   },
   async search(req = {}) {
@@ -185,7 +185,7 @@ Park.register({
         data.DATA.some(row => !row || !row.title_no || !row.title || typeof row.file_type !== 'string')) {
       throw Park.error('PARSE', '视频数据无效');
     }
-    // 空筛选页仍保留原站分页状态，不回退到无关娱乐视频。
+    // An empty filter page still keeps the site's pagination state instead of falling back to unrelated entertainment videos.
     return {items: data.DATA.map(row => this.item(row)).filter(Boolean), page, hasNext: data.HAS_MORE_LIST};
   },
   async metadata(value) {
@@ -250,7 +250,7 @@ Park.register({
   async detail(value) {
     const id = this.validId(value), data = await this.metadata(id), parts = this.parts(data);
     const cover = this.cover(data.thumb);
-    // 详情 thumb 是横向封面，不用视频分辨率推测封面比例。
+    // The detail thumb is a landscape cover; do not infer the cover aspect ratio from the video resolution.
     return {id, title: String(data.title), cover, coverAspect: 16 / 9,
       url: this.VOD + id, mediaKind: 'video', authors: data.writer_nick ? [String(data.writer_nick)] : [],
       tags: this.tags(data.hash_tags), duration: this.duration(data), views: Number(data.view_cnt) || 0, uploaded: data.write_tm || undefined,
@@ -258,11 +258,11 @@ Park.register({
       singleChapterId: parts.length === 1 ? parts[0].id : undefined};
   },
   async videos(value, episodeId = '_') {
-    // 每次播放重新获取媒体；详情和播放都校验类型及内容范围，preview 不能绕过。
+    // Fetch media again on every playback; both details and playback validate type and content scope, and preview cannot bypass this.
     const data = await this.metadata(value), parts = this.parts(data);
     const part = episodeId === '_' && parts.length === 1 ? parts[0] : parts.find(x => x.id === episodeId);
     if (!part) throw Park.error('NOT_FOUND', '视频不存在');
-    // 点播 CDN 由原站决定，按会话授权，只校验公网 HTTPS 与 HLS 路径。
+    // The VOD CDN is chosen by the site and authorized per session; only validate public HTTPS and the HLS path.
     let url = null;
     try { const u = new URL(String(part.file.file || ''), this.VOD); url = Park.url.parse(u.href, this.VOD, [u.hostname]); } catch (_) {}
     if (!url || !/\.m3u8$/i.test(url.pathname)) throw Park.error('UNSUPPORTED', '视频暂不可播放');

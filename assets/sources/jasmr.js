@@ -21,7 +21,7 @@ Park.register({
     ru: {'日语同人音声与视频，外挂字幕暂不可用': 'Японские аудио и видео; внешние субтитры недоступны', '分级':'Возрастной рейтинг', '全年龄':'Для всех возрастов', '发布时间':'Дата публикации', '近一年':'За год', '最短时长（分钟）':'Минимальная длительность (мин)', '最长时长（分钟）':'Максимальная длительность (мин)', '搜索曲目名称':'Искать названия дорожек'},
     ar: {'日语同人音声与视频，外挂字幕暂不可用': 'أعمال صوتية وفيديو يابانية؛ الترجمات الخارجية غير متاحة حاليًا', '分级':'التصنيف العمري', '全年龄':'جميع الأعمار', '发布时间':'تاريخ النشر', '近一年':'العام الماضي', '最短时长（分钟）':'الحد الأدنى للمدة (دقائق)', '最长时长（分钟）':'الحد الأقصى للمدة (دقائق)', '搜索曲目名称':'البحث في أسماء المقاطع'},
   },
-  key: 'jasmr', name: 'JASMR', version: '0.0.4', minAppVersion: '0.13.6',
+  key: 'jasmr', name: 'JASMR', version: '0.0.5', minAppVersion: '0.13.6',
   type: 'voice', category: 'asmr', color: '#675B83',
   description: '日语同人音声与视频，外挂字幕暂不可用',
   homepage: 'https://www.jasmr.net', domains: ['jasmr.net'],
@@ -66,7 +66,7 @@ Park.register({
     const language = {JP: 'ja', CN: 'zh', EN: 'en', KO: 'ko', ES: 'es'}[value.language] || '';
     const voiceLanguageStatus = value.language === 'CN' ? 'chineseSpoken'
       : language && value.subtitled === false ? 'foreignOriginal' : 'unknown';
-    // 搜索结果不提供媒体地址；详情页可依据实际文件扩展名区分音频和视频。
+    // Search results do not provide media URLs; the details page can tell audio from video by the actual file extension.
     const source = this.publicUrl(value.source);
     const ext = source ? new URL(source).pathname.split('.').pop().toLowerCase() : '';
     const form = ['mp3', 'm4a', 'wav', 'flac'].includes(ext) ? 'audioOnly'

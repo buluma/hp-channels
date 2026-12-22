@@ -64,7 +64,7 @@ Park.register({
     "未知直播列表": "قائمة بث غير معروفة"
   }
 },
-  key: 'cam4', name: 'CAM4', version: '0.0.10', minAppVersion: '0.13.6', type: 'video', category: 'live', language: 'en',
+  key: 'cam4', name: 'CAM4', version: '0.0.11', minAppVersion: '0.13.6', type: 'video', category: 'live', language: 'en',
   chat: {domains: ['identitytoolkit.googleapis.com', 'cam4.firebaseio.com', ...Array.from({length: 10}, (_, i) => 'cam4-' + (i + 1) + '.firebaseio.com')]},
   color: '#ff5a5f', description: '公开直播间', homepage: 'https://www.cam4.com/',
   domains: ['cam4.com'], network: {mode: 'auto', origin: 'https://www.cam4.com', vpnHint: true},
@@ -100,7 +100,7 @@ Park.register({
   },
   async feed(key, req = {}) { if (key !== 'popular') throw Park.error('CONFIG', '未知直播列表'); return this.list(Math.max(1, Math.floor(Number(req.page) || 1)), String(req.options?.gender || 'female')); },
   publicUrl(value, base = this.BASE) {
-    // CDN 主机会更换，只要求是公网 HTTPS 地址；作品身份仍按站点域名校验。
+    // CDN hosts change, so only require a public HTTPS address; work identity is still validated by the site domain.
     try { const url = new URL(String(value).trim(), base); return Park.url.parse(url.href, base, [url.hostname]); } catch (_) { return null; }
   },
   async detail(value) {
@@ -146,7 +146,7 @@ Park.register({
     // p identifies actual light chat messages; notices and gifts have separate payloads.
     if (typeof current.m !== 'string' || !current.m.trim() || typeof current.p !== 'string' || current.gid) return out;
     if (current.m === previous.m && current.p === previous.p) return out;
-    // Firebase 可分开更新正文和压缩作者；凑齐同一更新后再展示，避免套用上一条作者。
+    // Firebase may update the body and the compressed author separately; wait until both parts of the same update arrive before showing it, to avoid attaching the previous author.
     if (!pending.m || !pending.p) return out;
     out.state.pending = {};
     const parts = current.p.split('$');

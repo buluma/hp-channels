@@ -1,4 +1,4 @@
-/* 读取站点页面提供的推荐数据，媒体走原生传输。 */
+/* Read the recommendation data provided by the site's pages; media uses native transport. */
 Park.register({
   i18n: {
     "zh-Hant": {"竖屏短视频推荐，支持连续播放和搜索": "直式短影片推薦，支援連續播放和搜尋"},
@@ -9,7 +9,7 @@ Park.register({
     "ru": {"竖屏短视频推荐，支持连续播放和搜索": "Рекомендации вертикальных видео с непрерывным просмотром и поиском"},
     "ar": {"竖屏短视频推荐，支持连续播放和搜索": "اقتراحات مقاطع عمودية تدعم التشغيل المتواصل والبحث"},
   },
-  key: 'tikporn', name: 'Tik.porn', version: '0.0.12', minAppVersion: '0.13.6', type: 'video', category: 'shortvideo',
+  key: 'tikporn', name: 'Tik.porn', version: '0.0.13', minAppVersion: '0.13.6', type: 'video', category: 'shortvideo',
   color: '#FF427B', description: '竖屏短视频推荐，支持连续播放和搜索', language: 'en',
   homepage: 'https://tik.porn/', domains: ['tik.porn'],
   network: {mode: 'browser', origin: 'https://tik.porn', vpnHint: true},
@@ -75,10 +75,10 @@ Park.register({
   async search(req = {}) {
     const keyword = String(req.keyword || '').trim(), page = Math.max(1, Math.floor(Number(req.page) || 1));
     if (!keyword) return {items: [], page: 1, hasNext: false};
-    // 首页加载后会移除 page=1，直接使用规范地址，避免宿主等待已被改写的导航地址。
+    // The home page removes page=1 after loading, so use the canonical address directly to keep the host from waiting on a rewritten navigation address.
     const path = '/?s=' + encodeURIComponent(keyword) + (page > 1 ? '&page=' + page : '');
     let data = (await this.page(path)).initialVideoResults;
-    // 服务端渲染偶尔返回 null。仅重读一次同一公开搜索页，空数组是有效结果。
+    // Server-side rendering occasionally returns null. Reload the same public search page only once; an empty array is a valid result.
     if (data === null) data = (await this.page(path)).initialVideoResults;
     if (!data || !Array.isArray(data.data) || !data.pagination || Number(data.pagination.page) !== page) throw Park.error('PARSE', '短视频数据解析失败');
     return {items: data.data.map(v => this.item(v)).filter(Boolean), page,
@@ -122,7 +122,7 @@ Park.register({
     return {...this.item(video), tags: tags.length ? [{namespace: 'tag', label: '标签', tags}] : [], chapters: null};
   },
   publicUrl(value, base = this.BASE) {
-    // CDN 主机会更换，只要求是公网 HTTPS 地址；作品身份仍按站点域名校验。
+    // CDN hosts change, so only require a public HTTPS address; item identity is still validated against the site domain.
     try { const url = new URL(String(value).trim(), base); return Park.url.parse(url.href, base, [url.hostname]); } catch (_) { return null; }
   },
   mediaUrl(value) {
@@ -143,5 +143,5 @@ Park.register({
   },
 });
 
-// 更新订阅维度由本站插件声明，保留原有浏览入口。
+// This plugin declares its own update subscription dimensions and keeps the existing browse entries.
 Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"}]});

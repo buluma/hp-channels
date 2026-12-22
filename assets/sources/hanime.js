@@ -1,4 +1,4 @@
-/* Hanime.tv：公开目录检索与应用内 HLS 播放。 */
+/* Hanime.tv: public catalog search and in-app HLS playback. */
 Park.register({
   i18n: {
     "zh-Hant": {"已编辑": "已編輯", "已删除": "已刪除", "影片列表解析失败":"影片列表解析失敗","里番目录、排行与搜索；支持应用内多清晰度播放":"裏番目錄、排行與搜尋；支援應用內多畫質播放","视频解析失败":"影片解析失敗"},
@@ -9,7 +9,7 @@ Park.register({
     "ru": {"已编辑": "Изменено", "已删除": "Удалено", "影片列表解析失败":"Не удалось разобрать список видео","里番目录、排行与搜索；支持应用内多清晰度播放":"Каталог аниме, рейтинг и поиск; воспроизведение в приложении с выбором качества","视频解析失败":"Не удалось получить видео"},
     "ar": {"已编辑": "معدّل", "已删除": "محذوف", "影片列表解析失败":"تعذر تحليل قائمة الفيديو","里番目录、排行与搜索；支持应用内多清晰度播放":"دليل الأنمي والترتيب والبحث؛ تشغيل داخل التطبيق بجودات متعددة","视频解析失败":"تعذر تحليل الفيديو"},
   },
-  key: 'hanime', name: 'Hanime.tv', version: '0.0.11', minAppVersion: '0.13.6', type: 'video', category: 'anime',
+  key: 'hanime', name: 'Hanime.tv', version: '0.0.12', minAppVersion: '0.13.6', type: 'video', category: 'anime',
   language: 'en', color: '#EC407A', homepage: 'https://hanime.tv',
   description: '里番目录、排行与搜索；支持应用内多清晰度播放',
   domains: ['hanime.tv', 'hanime-cdn.com', 'guest.freeanimehentai.net'],
@@ -31,7 +31,7 @@ Park.register({
     return String(value);
   },
   cover(value) {
-    // 封面 CDN 会更换主机，只要求是公网 HTTPS 地址。
+    // The cover CDN changes hosts, so only require a public HTTPS address.
     try { const u = new URL(String(value).trim(), this.BASE); return Park.url.parse(u.href, this.BASE, [u.hostname])?.href || ''; }
     catch (_) { return ''; }
   },
@@ -120,7 +120,7 @@ Park.register({
     if (row.is_deleted) badges.push('已删除');
     else if (row.is_edited) badges.push('已编辑');
     const time = Number(row.created_at_unix);
-    // 主楼、回复和楼中楼分别编号，不能仅用数值 ID 去重。
+    // Top-level comments, replies and nested replies are numbered separately, so the numeric ID alone cannot deduplicate them.
     return {id: type + ':' + row.id, parentId, body,
       author: {name: String(author.name || ''), avatar: Park.comments.url(author.avatar_url, this.BASE),
         url: Park.comments.url(author.channel_url, this.BASE), badges},
@@ -195,7 +195,7 @@ Park.register({
     const id = this.idValue(value);
     const url = this.BASE + '/videos/hentai/' + id;
     await this.page('/videos/hentai/' + id);
-    // 公开播放器协议的密钥与附加认证数据，不读取或持久化账号凭据。
+    // Key and additional authenticated data of the public player protocol; account credentials are never read or persisted.
     const key = await Park.crypto.sha256Hex('htv-insecure-handshake-v1');
     const aad = this.hex(Array.from('htv-insecure-v1', c => c.charCodeAt(0)));
     let response;
@@ -226,7 +226,7 @@ Park.register({
     } catch (_) { throw Park.error('PARSE', '视频解析失败'); }
     const streams = [], seen = new Set();
     for (const source of Array.isArray(data.sources) ? data.sources : []) {
-      // promotion 为会员升级入口，不能当作可播放的清晰度。
+      // promotion is a membership upgrade entry and cannot be treated as a playable quality.
       if (source?.kind !== 'normal' || typeof source.src !== 'string' ||
           !/^\/hls\/\d+\/[A-Za-z0-9]{1,1024}$/.test(source.src) || seen.has(source.src)) continue;
       const quality = Number(source.height);

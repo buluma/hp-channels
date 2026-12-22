@@ -78,7 +78,7 @@ Park.register({
     "直播分页参数无效": "معلمات صفحات البث غير صالحة"
   }
 },
-  key: 'xlovecam', name: 'XloveCam', version: '0.0.9', minAppVersion: '0.13.6', type: 'video', category: 'live', language: 'en',
+  key: 'xlovecam', name: 'XloveCam', version: '0.0.10', minAppVersion: '0.13.6', type: 'video', category: 'live', language: 'en',
   chat: {domains: ['spg1-eu-nl.wlresources.com']},
   color: '#990000', description: '公开直播间', homepage: 'https://www.xlovecam.com/en/', domains: ['xlovecam.com'],
   network: {mode: 'native', origin: 'https://www.xlovecam.com', vpnHint: true},
@@ -163,7 +163,7 @@ Park.register({
     return out;
   },
   publicUrl(value, base = this.BASE) {
-    // CDN 主机会更换，只要求是公网 HTTPS 地址；作品身份仍按站点域名校验。
+    // CDN hosts change, so only require a public HTTPS address; work identity is still validated by the site domain.
     try { const url = new URL(String(value).trim(), base); return Park.url.parse(url.href, base, [url.hostname]); } catch (_) { return null; }
   },
   async videos(value) { const id = String(value || ''); if (!/^[A-Za-z0-9_-]{2,80}$/.test(id)) throw Park.error('NOT_FOUND', '直播间不存在'); const data = await this.page('/en/model/' + encodeURIComponent(id.toLowerCase()) + '/'); const x = this.performer(data, id); const url = this.publicUrl(x?.hlsPlaylist, 'https://www.xlovecam.com')?.href; if (!url || x.showType !== 1 || !(x.online === 1 || x.online === true)) throw Park.error('UNSUPPORTED', '直播间暂无可用播放地址'); return [{url, format: 'hls', label: '直播', preferred: true, headers: {Referer: 'https://www.xlovecam.com/en/'}}]; },

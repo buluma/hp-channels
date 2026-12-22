@@ -9,7 +9,7 @@
     if (!currentId.test(id) && !/^[a-z0-9]{8}$/.test(id)) throw fail();
     return id;
   };
-  // Nuxt 页面以索引引用字段。只读取指定字段，避免递归展开整页状态。
+  // Nuxt pages reference fields by index. Only read the specified fields to avoid recursively expanding the whole page state.
   function pageData(html) {
     const script = Park.html.parse(html).querySelector('script[data-nuxt-data]');
     if (!script) throw fail();
@@ -103,7 +103,7 @@
         parentId: row.parentId == null ? undefined : workId + '/' + row.parentId,
         replyCount: 0, repliesAvailable: false, replies: []});
     }
-    // 原站 children 同时包含直接回复和扁平孙楼，必须按 parentId 还原层级。
+    // The site's children contain both direct replies and flattened grandchild replies, so the hierarchy must be rebuilt by parentId.
     const items = [];
     for (const [id, node] of nodes) {
       const parent = nodes.get(raw.get(id).parentId);
@@ -233,7 +233,7 @@
       "ru": {"GalgameX 账号": "Аккаунт GalgameX", "无法获取游戏资源，请在原站检查权限": "Недействительный ресурс или ответ загрузки. Проверьте доступ на сайте и повторите.", "游戏目录、版本资源与直链和网盘渠道": "Каталог игр, версии, прямые и облачные загрузки", "该游戏需要登录，请在应用内登录 GalgameX 后重试": "Для этой игры нужен вход. Войдите в GalgameX через приложение и повторите попытку", "部分游戏需要登录；打开网页后点击右上角账号按钮登录，完成后返回重试。Cookie 仅保存在本机。": "Некоторые игры требуют входа. Нажмите кнопку аккаунта справа вверху страницы, войдите и повторите попытку. Cookie хранятся только на устройстве."},
       "ar": {"GalgameX 账号": "حساب GalgameX", "无法获取游戏资源，请在原站检查权限": "مورد أو استجابة تنزيل غير صالحة. تحقق من صلاحيات الموقع وأعد المحاولة.", "游戏目录、版本资源与直链和网盘渠道": "دليل ألعاب وإصدارات وتنزيلات مباشرة وسحابية", "该游戏需要登录，请在应用内登录 GalgameX 后重试": "تتطلب هذه اللعبة تسجيل الدخول. سجّل الدخول إلى GalgameX داخل التطبيق ثم أعد المحاولة", "部分游戏需要登录；打开网页后点击右上角账号按钮登录，完成后返回重试。Cookie 仅保存在本机。": "تتطلب بعض الألعاب تسجيل الدخول. افتح الصفحة واستخدم زر الحساب أعلى اليمين ثم عد وأعد المحاولة. تُحفظ ملفات تعريف الارتباط على هذا الجهاز فقط."},
     },
-    key: 'galgamex', name: 'GalgameX', version: '0.0.17', minAppVersion: '0.13.6', type: 'game', category: 'game', color: '#E984AE',
+    key: 'galgamex', name: 'GalgameX', version: '0.0.18', minAppVersion: '0.13.6', type: 'game', category: 'game', color: '#E984AE',
     description: '游戏目录、版本资源与直链和网盘渠道', homepage: BASE, language: 'chinese',
     domains: ['galgamex.net'],
     imageHeaders: {Referer: BASE + '/'},
@@ -467,7 +467,7 @@
         if (parts.length !== 2 || parts[0] !== id || !/^[1-9][0-9]{0,14}$/.test(parts[1])) throw Park.error('CONFIG', '分页参数无效');
         targetId = Number(parts[1]);
       }
-      // 每次重新检查详情权限，不能因上次缓存了 gameId 而越过本次登录要求。
+      // Recheck detail permissions every time; a gameId cached last time must not bypass this login requirement.
       const detail = await this.detail(id);
       const gameId = this.gameIds.get(id), path = '/game/' + id;
       if (currentId.test(new URL(detail.url).pathname.split('/').filter(Boolean).pop())) {
@@ -504,7 +504,7 @@
           !Number.isSafeInteger(data.totalRootComments) || data.totalRootComments < 0) throw fail();
       const items = commentItems(data.comments, gameId, id, targetId);
       const hasNext = !targetId && data.hasMore && data.comments.length > 0;
-      // total 仅为这页根楼和回复数量；全局分页数量应取 totalRootComments。
+      // total only counts root comments and replies on this page; global pagination should use totalRootComments.
       return {items, page, hasNext, cursor: hasNext ? String(page + 1) : undefined,
         total: targetId ? items.length : data.totalRootComments};
     },
@@ -602,5 +602,5 @@
   });
 })();
 
-// 更新订阅维度由本站插件声明，保留原有浏览入口。
+// This plugin declares its own update subscription dimensions and keeps the existing browse entries.
 Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"}]});

@@ -8,7 +8,7 @@ Park.register({
     ru: {"已购买": "Куплено", "分类累计排序（非周期榜）": "Накопительный рейтинг по жанру (без периода)", "月度女优榜": "Ежемесячный рейтинг актрис", "累计人气": "Популярность за всё время", "累计销量": "Продажи за всё время", "评价排序": "По оценкам"},
     ar: {"已购买": "تم الشراء", "分类累计排序（非周期榜）": "ترتيب تراكمي حسب النوع (غير دوري)", "月度女优榜": "ترتيب الممثلات الشهري", "累计人气": "الشعبية الإجمالية", "累计销量": "المبيعات الإجمالية", "评价排序": "حسب التقييم"},
   },
-  key: 'catalog-fanza', name: 'FANZA', version: '0.0.12', minAppVersion: '0.11.0',
+  key: 'catalog-fanza', name: 'FANZA', version: '0.0.13', minAppVersion: '0.11.0',
   type: 'video', category: 'jav', metadataOnly: true,
   description: '排行榜与作品资料', homepage: 'https://video.dmm.co.jp/',
   domains: ['dmm.co.jp'], network: { vpnHint: true },
@@ -29,7 +29,7 @@ Park.register({
     ]},
   ],
   workCode(value) {
-    // 内容 ID 的数字段左侧为填充位，保留至少三位及所有四位以上实际编号。
+    // The numeric part of a content ID is left-padded; keep at least three digits and all real numbers of four or more digits.
     const match = String(value || '').match(/^(?:h_\d+|\d+)?([a-z]{2,10})0*(\d{2,})([a-z]?)$/i);
     return match ? match[1].toUpperCase() + '-' + match[2].padStart(3, '0') + match[3].toUpperCase() : String(value || '');
   },

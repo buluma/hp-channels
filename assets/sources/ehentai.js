@@ -58,7 +58,7 @@ const browseFilters = [
       { value: '11', label: '总榜' },
     ],
   };
-  // 热门和榜单只能筛选原栏目已返回的作品；搜索专用排除开关不冒充栏目能力。
+  // Popular and toplists can only filter works the original section already returned; search-only exclusion toggles must not pose as section capabilities.
   const columnFilters = browseFilters.filter(f => !['expunged', 'disableLanguage', 'disableUploader', 'disableTags'].includes(f.key));
   function minimumRating(filters) {
     const rating = Number(filters?.minRating || 0);
@@ -90,7 +90,7 @@ Park.register({
   },
   key: 'ehentai',
   name: 'E-Hentai',
-  version: '0.0.26', minAppVersion: '0.13.6',
+  version: '0.0.27', minAppVersion: '0.13.6',
   type: 'comic',
   category: 'doujin',
   color: '#9C2A2A',
@@ -202,7 +202,7 @@ Park.register({
       const label = link && Park.html.text(link);
       return [...(label ? [{type: 'favorite', value: !/^Add to Favorites$/i.test(label)}] : []), {type: 'rating', value: personalRating}];
     };
-    // display_rating 也可能是平均分，不能把它显示为用户的评分。
+    // display_rating may also be the average score; do not show it as the user's rating.
     if (req.value === undefined) return states();
     if (req.type === 'favorite') {
       if (typeof req.value !== 'boolean') throw Park.error('CONFIG', '原站互动数据无效');
@@ -543,7 +543,7 @@ Park.register({
     const text = token[1].replace(/^-/, '').replace(/["$]/g, '');
     const dictionary = Array.isArray(context.dictionary) ? context.dictionary : [];
     const local = dictionary.map(t => ({appendable: true, keyword: keyword.slice(0, start) + (negative ? '-' : '') + (t.namespace ? t.namespace + ':' : '') + '"' + t.name + '"$', label: (t.namespace ? t.namespace + ':' : '') + t.name, subtitle: t.translation || ''}));
-    // 原站联想不检索本地译名；本地命中无需等待网络或登录验证。
+    // The original site's suggestions do not search local translated names; local hits need not wait for the network or login verification.
     if (local.length) return local;
     await this.wait();
     const response = await this.http.post(this.apiUrl, {
@@ -708,7 +708,7 @@ Park.register({
         await this.ensureNoWarning(base);
         const html = await this.page(`${base}/g/${gid}/${token}/`, p ? { p: String(p) } : null);
         const parsed = this.parseGalleryPage(html, gid);
-        // HTTP 成功不代表画廊有效；不能把拦截页缓存为已完成，导致继续下载永远复用坏状态。
+        // HTTP success does not mean the gallery is valid; do not cache a block page as completed, or resumed downloads would keep reusing the bad state.
         if (!parsed.entries.length) throw Park.error('PARSE', '媒体数据无效');
         for (const e of parsed.entries) {
           state.links.set(e.index, e.link);
@@ -779,7 +779,7 @@ Park.register({
   async chapter(id) {
     const [gid, token, base] = this.splitId(id);
     const state = await this.galleryPage(gid, token, 0, base);
-    // 下载只需要画廊页数，不再依赖额外的元数据 API；恢复时同样复用缩略图状态。
+    // Downloads only need the gallery page count and no longer depend on the extra metadata API; resuming likewise reuses the thumbnail state.
     const lengthRow = [...state.doc.querySelectorAll('#gdd tr')].find(row =>
       /^Length:\s*$/.test(row.querySelector('.gdt1')?.textContent.trim() || ''));
     if (!lengthRow) throw Park.error('PARSE', '媒体数据无效');
@@ -817,7 +817,7 @@ Park.register({
     const galleryKey = `${base}/${gid}/${token}`, nlKey = `${galleryKey}-${index}`;
     const pageHeaders = { Referer: `${base}/g/${gid}/${token}/` };
     let result;
-    // 首批并发页共享一次 showkey 初始化，后续直接使用 showpage API。
+    // The first batch of concurrent pages shares one showkey initialization; later pages use the showpage API directly.
     if (!this.showkeys.has(galleryKey) && !(req.retry > 0)) {
       if (!this.showkeyRequests.has(galleryKey)) {
         this.showkeyRequests.set(galleryKey, (async () => {
@@ -853,7 +853,7 @@ Park.register({
         if (parsed.url) result = Object.assign(parsed, { width: Number(data.x) || null, height: Number(data.y) || null });
       }
       if (!result) {
-        // showkey 随会话失效；重新读取原图片页并更新 key，避免继续下载反复复用旧 key。
+        // showkey expires with the session; re-read the original image page and update the key so resumed downloads do not keep reusing a stale key.
         this.showkeys.delete(galleryKey);
         result = this.parseSinglePage(await this.page(link, null, pageHeaders));
       }
@@ -878,5 +878,5 @@ Park.register({
 
 })();
 
-// 更新订阅维度由本站插件声明，保留原有浏览入口。
+// This plugin declares its own update subscription dimensions and keeps the existing browse entries.
 Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"}]});

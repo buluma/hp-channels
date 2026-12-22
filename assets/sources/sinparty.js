@@ -71,7 +71,7 @@ Park.register({
     "未知直播列表": "قائمة بث غير معروفة"
   }
 },
-  key: 'sinparty', name: 'SinParty', version: '0.0.7', minAppVersion: '0.13.6', type: 'video', category: 'live', language: 'en',
+  key: 'sinparty', name: 'SinParty', version: '0.0.8', minAppVersion: '0.13.6', type: 'video', category: 'live', language: 'en',
   color: '#e83e8c', description: '自营公开直播间', homepage: 'https://sinparty.com/', domains: ['sinparty.com'],
   network: {mode: 'native', origin: 'https://sinparty.com', vpnHint: true},
   media: {mode: 'native', scope: 'session', origin: 'https://sinparty.com'},
@@ -85,7 +85,7 @@ Park.register({
     const data = await this.api('', {params: {page: 1}});
     if (!Array.isArray(data?.items)) throw Park.error('PARSE', '直播数据无效');
     const candidates = data.items.map(x => this.item(x)).filter(Boolean), items = [];
-    // 推荐索引可能滞后，展示前核对房间状态；限制并发并保留推荐顺序。
+    // The recommendation index may lag; check room status before display, limit concurrency and keep the recommended order.
     for (let offset = 0; offset < candidates.length; offset += 4) {
       const batch = await Promise.all(candidates.slice(offset, offset + 4).map(async item => {
         const room = await this.api('/' + encodeURIComponent(item.id));
@@ -98,7 +98,7 @@ Park.register({
     return {items, page, hasNext: false};
   },
   publicUrl(value, base = this.BASE) {
-    // CDN 主机会更换，只要求是公网 HTTPS 地址；作品身份仍按站点域名校验。
+    // CDN hosts change, so only require a public HTTPS URL; work identity is still validated by the site domain.
     try { const url = new URL(String(value).trim(), base); return Park.url.parse(url.href, base, [url.hostname]); } catch (_) { return null; }
   },
   async detail(value) { const id = String(value || ''); if (!/^user[0-9a-f]{8,64}$/.test(id)) throw Park.error('NOT_FOUND', '直播间不存在'); const d = await this.api('/' + encodeURIComponent(id)); if (d?.user_hash !== id || !d.isLive || d.type !== 'public') throw Park.error('NOT_FOUND', '直播间不存在或已下线'); const path = String(d.live_url || ''); return {id, title: path.split('/').filter(Boolean).pop() || id, cover: String(d.thumbnail_url || d.snapshot || ''), coverAspect: 16 / 9, url: Park.url.parse(path, 'https://sinparty.com', this.domains)?.href || '', mediaKind: 'video', chapters: null, description: String(d.details || ''), tags: []}; },

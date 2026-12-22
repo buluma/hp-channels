@@ -8,7 +8,7 @@ Park.register({
     ru: {'Stripchat 亚洲直播': 'Stripchat Азиатские эфиры', '中国与亚洲公开直播间': 'Открытые эфиры из Китая и Азии', '未知直播列表': 'Неизвестная лента эфиров', '直播请求失败': 'Ошибка запроса эфира', '直播数据无效': 'Некорректные данные эфира', '直播间不存在': 'Эфир не найден', '直播间暂不可用': 'Эфир сейчас недоступен', '直播间编号无效': 'Неверный ID эфира'},
     ar: {'Stripchat 亚洲直播': 'Stripchat بث آسيوي', '中国与亚洲公开直播间': 'غرف بث عامة من الصين وآسيا', '未知直播列表': 'قائمة بث غير معروفة', '直播请求失败': 'فشل طلب البث', '直播数据无效': 'بيانات البث غير صالحة', '直播间不存在': 'غرفة البث غير موجودة', '直播间暂不可用': 'البث غير متاح حالياً', '直播间编号无效': 'معرّف البث غير صالح'}
   },
-  key: 'stripchat_asia', name: 'Stripchat 亚洲直播', version: '0.0.9', minAppVersion: '0.13.6', type: 'video', category: 'live',
+  key: 'stripchat_asia', name: 'Stripchat 亚洲直播', version: '0.0.10', minAppVersion: '0.13.6', type: 'video', category: 'live',
   color: '#ff4d7d', description: '中国与亚洲公开直播间', language: 'en', homepage: 'https://zh.stripchat.com/',
   domains: ['stripchat.com'], network: {mode: 'auto', origin: 'https://zh.stripchat.com', vpnHint: true},
   imageHeaders: {Referer: 'https://zh.stripchat.com/'},
@@ -37,7 +37,7 @@ Park.register({
     return /(?:chinese|japanese|korean|taiwan|asian|hong[ -]?kong|singapore|malaysia|中国|中文|日本|韩国|台湾|亞洲|亚洲)/i.test(tags);
   },
   cover(value) {
-    // 预览图 CDN 会更换主机，只要求是公网 HTTPS 地址。
+    // The preview image CDN changes hosts, so only require a public HTTPS address.
     try {
       const base = 'https://static-proxy.strpst.com';
       const url = new URL(String(value).trim(), base);
@@ -69,7 +69,7 @@ Park.register({
     this.remember(entries.map(entry => entry.row).filter(row => unique.has(String(row?.id||''))));
     return {items:[...unique.values()],page,hasNext:responses.some(({data}) => data.models.length === 20)};
   },
-  // 单间接口常被 Cloudflare 挑战；列表接口已给出流名称和原站当前的播放主机，短时缓存后直接使用。
+  // The single-room API is often hit by Cloudflare challenges; the list API already gives the stream name and the site's current playback host, so cache them briefly and use them directly.
   remember(rows) {
     const saved = this.store.get('rooms') || {};
     for (const row of rows) {
@@ -91,7 +91,7 @@ Park.register({
     const id = this.validId(value), data = await this.json('/api/front/v2/models/' + id + '/cam');
     const profile = data?.user, user = profile?.user, cam = data?.cam;
     if (!user || String(user.id) !== id || user.isDeleted === true) throw Park.error('NOT_FOUND', '直播间不存在');
-    // 亚洲范围由列表的语言标签决定；单间数据常缺国家和标签，不能再次判定，否则列表中的房间无法打开。
+    // The Asia scope is decided by the list's language tags; single-room data often lacks country and tags, so do not re-check it, or rooms from the list could not be opened.
     if (user.status !== 'public' || user.isLive !== true || cam?.isCamAvailable !== true) {
       throw Park.error('UNSUPPORTED', '直播间暂不可用');
     }
@@ -99,7 +99,7 @@ Park.register({
   },
   async detail(value, preview) {
     const id = this.validId(value);
-    // Web 端仅传房间编号，复用公开列表中已校验的预览；单间接口常被原站防火墙拒绝。
+    // The web client passes only the room ID and reuses the validated preview from the public list; the single-room API is often blocked by the site's firewall.
     const cached = this.cachedRoom(id);
     if (cached && cached.title && !preview) preview = {id, title: cached.title, cover: cached.cover};
     if (preview?.id === id && preview.title && cached) {
@@ -109,7 +109,7 @@ Park.register({
     return {id,title:String(user.username||user.name||id),cover:this.cover(user.previewUrlThumbBig||user.previewUrlThumbSmall),coverAspect:16/9,url:this.BASE+'/'+encodeURIComponent(user.username||id),description:String(user.description||''),authors:[],tags:[],chapters:null,mediaKind:'video'};
   },
   async liveChat(value) {
-    // 聊天每次重新核对公开房间，不使用播放缓存代替当前权限。
+    // Chat rechecks the public room every time instead of substituting the playback cache for current access.
     const {id, user} = await this.room(value);
     const config = await this.json('/api/front/v3/config/initial-dynamic?requestPath=' + encodeURIComponent('/' + user.username));
     const auth = config?.initialDynamic?.websocket;
@@ -119,7 +119,7 @@ Park.register({
         typeof auth?.token !== 'string' || !auth.token || auth.token.length > 16384) throw Park.error('PARSE', '直播数据无效');
     const history = await this.json('/api/front/v2/models/' + id + '/chat');
     if (!Array.isArray(history?.messages)) throw Park.error('PARSE', '直播数据无效');
-    // 只保留历史身份，既不重放进房历史，也不把正文放入协议状态。
+    // Keep only history identities; neither replay room-entry history nor put message bodies into protocol state.
     const seen = [...new Set(history.messages.slice(-100).filter(m => String(m?.modelId) === id)
       .map(m => String(m?.id || '')).filter(x => x && x.length <= 256))];
     return {transport: 'websocket', url: target.href, state: {roomId: id, channel: 'newChatMessage@' + id, token: auth.token, seen, stage: 'initial'}};
@@ -161,7 +161,7 @@ Park.register({
     return out;
   },
   async hlsDomains() {
-    // 原站配置给出 HLS 备用域，与原站播放器一样在主域不可用时切换。
+    // The site config provides HLS fallback domains; switch to them when the primary domain is unavailable, like the site's own player.
     const cached = this.store.get('hlsDomains');
     if (cached && Date.now() - cached.at < 6 * 3600 * 1000) return cached.domains;
     let fallback = [];
@@ -178,11 +178,11 @@ Park.register({
     const id = this.validId(value), cached = this.cachedRoom(id);
     const stream = cached ? cached.stream : String((await this.room(value)).cam.streamName || id);
     if(!/^\d{6,12}$/.test(stream)) throw Park.error('PARSE','直播数据无效');
-    // 原站列表给出的播放主机优先，其次是原站配置的备用域。
+    // Prefer the playback host from the site's list, then the fallback domains from the site config.
     let current = '';
     try { const u = new URL(cached?.hls || ''); if (u.protocol === 'https:' && /^[a-z0-9.-]+$/i.test(u.hostname)) current = u.hostname; } catch (_) {}
     const hosts = [...new Set([current, ...(await this.hlsDomains()).map(domain => 'edge-hls.' + domain)].filter(Boolean))];
-    // 原站原生播放器的公开协议参数；主清单会将它传给各清晰度。同名线路是镜像，应用按顺序取第一个可用的。
+    // Public protocol parameter of the site's native player; the master playlist passes it on to each quality. Same-named variants are mirrors, and the app takes the first available one in order.
     return hosts.map((host, index) => ({
       url:'https://'+host+'/hls/'+stream+'/master/'+stream+'_auto.m3u8?pkey=B0p93vi8Uj6AYyZb',
       format:'hls',label:'直播',preferred:index===0,headers:{Referer:this.BASE+'/'},

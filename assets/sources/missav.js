@@ -11,7 +11,7 @@ Park.register({
   },
   key: 'missav',
   name: 'MissAV',
-  version: '0.0.17', minAppVersion: '0.13.6',
+  version: '0.0.18', minAppVersion: '0.13.6',
   type: 'video',
   category: 'jav',
   color: '#EF4444',
@@ -200,7 +200,7 @@ Park.register({
       const cover = img.getAttribute('data-src') || img.getAttribute('src') || '';
       if (!title || !/^https:\/\//.test(cover)) continue;
       const duration = (Park.html.text(card).match(/\b(?:\d+:)?\d{1,2}:\d{2}\b/) || [''])[0];
-      // 推荐模板会保留隐藏的字幕角标，不能把未显示的标记当成版本信息。
+      // The recommendation template keeps hidden subtitle badges; do not treat undisplayed markers as version info.
       const labels = card.cloneNode(true);
       for (const node of labels.querySelectorAll('[hidden], [style], script, template')) {
         if (node.hasAttribute('hidden') || /display\s*:\s*none/i.test(node.getAttribute('style') || '') || /^(SCRIPT|TEMPLATE)$/.test(node.nodeName)) node.remove();
@@ -386,5 +386,5 @@ Park.register({
   },
 });
 
-// 更新订阅维度由本站插件声明，保留原有浏览入口。
+// This plugin declares its own update subscription dimensions and keeps the existing browse entries.
 Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"},{"key":"code","label":"完整番号","hint":"请输入完整番号，例如 ABP-123"},{"key":"series","label":"站点系列","hint":"请使用详情页的系列链接"}],"seriesPattern":"^/(?:dm\\d*/)?cn/series/[^?#]+$","searchFilters":{"sort":"published_at"}});

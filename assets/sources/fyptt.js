@@ -1,4 +1,4 @@
-/* WordPress 编号入口解析当前页面，播放签名每次重新获取。 */
+/* The WordPress ID entry parses the current page; the playback signature is re-fetched every time. */
 Park.register({
   i18n: {
     "zh-Hant": {"竖屏短视频，支持连续播放和搜索": "直式短影片，支援連續播放和搜尋"},
@@ -9,7 +9,7 @@ Park.register({
     "ru": {"竖屏短视频，支持连续播放和搜索": "Вертикальные видео с непрерывным просмотром и поиском"},
     "ar": {"竖屏短视频，支持连续播放和搜索": "مقاطع عمودية تدعم التشغيل المتواصل والبحث"},
   },
-  key: 'fyptt', name: 'Fyptt', version: '0.0.8', minAppVersion: '0.13.6', type: 'video', category: 'shortvideo',
+  key: 'fyptt', name: 'Fyptt', version: '0.0.9', minAppVersion: '0.13.6', type: 'video', category: 'shortvideo',
   color: '#F34468', description: '竖屏短视频，支持连续播放和搜索', language: 'en',
   homepage: 'https://fyptt.to/', domains: ['fyptt.to'], network: {mode: 'native', vpnHint: true},
   imageHeaders: {Referer: 'https://fyptt.to/'},
@@ -103,7 +103,7 @@ Park.register({
   },
   mediaUrl(value) {
     try {
-      // 视频 CDN 会更换主机，按会话授权，只校验公网 HTTPS 与媒体路径。
+      // The video CDN changes hosts; authorize per session and only validate public HTTPS and the media path.
       const u = new URL(String(value).trim());
       return Park.url.parse(u.href, u.href, [u.hostname]) && /\.(mp4|m3u8)$/i.test(u.pathname) ? u.href : null;
     } catch (_) { return null; }
@@ -128,5 +128,5 @@ Park.register({
   },
 });
 
-// 更新订阅维度由本站插件声明，保留原有浏览入口。
+// This plugin declares its own update subscription dimensions and keeps the existing browse entries.
 Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"}]});

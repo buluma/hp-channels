@@ -43,7 +43,7 @@
     ['该资源不属于游戏资源区', '該資源不屬於遊戲資源區', 'このリソースはゲームではありません', '이 자료는 게임 자료가 아닙니다', 'This resource is not a game', 'Este recurso no es un juego', 'Этот ресурс не является игрой', 'هذا المورد ليس لعبة'],
   ];
   Park.register({
-    key: 'shuishi', name: '睡时游戏站', version: '0.0.2', minAppVersion: '0.13.6',
+    key: 'shuishi', name: '睡时游戏站', version: '0.0.3', minAppVersion: '0.13.6',
     type: 'game', category: 'game', color: '#527966', language: 'chinese',
     description: '游戏资源推荐、更新与搜索；下载需在原站完成验证',
     homepage: BASE, domains: ['shuangkan.top'],
@@ -70,7 +70,7 @@
     async list(page, keyword, category, cursor) {
       page = pageOf(page);
       if (typeof keyword !== 'string' || keyword.length > 120 || typeof category !== 'string' || category.length > 120) throw Park.error('CONFIG', '筛选参数无效');
-      // 跳过整页视频，游标保留下一次请求的原站页号。限制单次连续翻页数。
+      // Skip pages made up entirely of videos; the cursor keeps the original site's page number for the next request. Limit consecutive page turns per call.
       const start = cursor ? pageOf(Number(cursor)) : page;
       for (let current = start; current < start + 3; current++) {
         const data = await this.http.json(BASE + '/api/games', {params: {page: current, limit: 24, q: keyword, category}});

@@ -1,4 +1,4 @@
-/* 69story：只读取同站小说，正文与广告分离。 */
+/* 69story: only read same-site novels, with body text separated from ads. */
 Park.register({
   i18n: {
     "zh-Hant": {"69成人小说网":"69成人小說網","中文短篇小说，支持最新与分类阅读；站点无有效搜索": "中文短篇小說，支援最新與分類閱讀；站點無有效搜尋", "都市生活": "都市生活"},
@@ -9,7 +9,7 @@ Park.register({
     "ru": {"69成人小说网":"69story","中文短篇小说，支持最新与分类阅读；站点无有效搜索": "Короткие рассказы на китайском: новинки и категории; поиск на сайте недоступен", "都市生活": "Городская жизнь"},
     "ar": {"69成人小说网":"69story","中文短篇小说，支持最新与分类阅读；站点无有效搜索": "قصص صينية قصيرة حسب الأحدث والفئات؛ لا يتوفر بحث فعال", "都市生活": "الحياة في المدينة"},
   },
-  key: 'story69', name: '69成人小说网', version: '0.0.9', minAppVersion: '0.9.2', type: 'novel', category: 'novel',
+  key: 'story69', name: '69成人小说网', version: '0.0.10', minAppVersion: '0.9.2', type: 'novel', category: 'novel',
   language: 'zh-Hant', color: '#D56A74', homepage: 'https://69story.com',
   description: '中文短篇小说，支持最新与分类阅读；站点无有效搜索',
   domains: ['69story.com'], network: {mode: 'native', vpnHint: true},

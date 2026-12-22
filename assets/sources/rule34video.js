@@ -1,4 +1,4 @@
-/* Rule34Video：静态 KVS 数据，拒绝执行播放器脚本。 */
+/* Rule34Video: static KVS data; player scripts are never executed. */
 Park.register({
   i18n: {
     "zh-Hant": {"同人动画与游戏角色短片，支持评分榜、搜索和多清晰度 MP4": "同人動畫與遊戲角色短片，支援評分榜、搜尋和多畫質 MP4"},
@@ -9,7 +9,7 @@ Park.register({
     "ru": {"同人动画与游戏角色短片，支持评分榜、搜索和多清晰度 MP4": "Фанатская анимация и ролики с игровыми персонажами: рейтинг, поиск и MP4 разного качества"},
     "ar": {"同人动画与游戏角色短片，支持评分榜、搜索和多清晰度 MP4": "رسوم المعجبين ومقاطع شخصيات الألعاب مع التقييم والبحث وجودات MP4 متعددة"},
   },
-  key: 'rule34video', name: 'Rule34Video', version: '0.0.12', minAppVersion: '0.13.6', type: 'video', category: 'anime',
+  key: 'rule34video', name: 'Rule34Video', version: '0.0.13', minAppVersion: '0.13.6', type: 'video', category: 'anime',
   language: 'en', color: '#88AA44', homepage: 'https://rule34video.com',
   description: '同人动画与游戏角色短片，支持评分榜、搜索和多清晰度 MP4',
   domains: ['rule34video.com'], network: {mode: 'native', vpnHint: true},
@@ -46,7 +46,7 @@ Park.register({
     return String(value);
   },
   siteUrl(value) { return Park.url.site(this, value); },
-  // 图片与视频 CDN 会更换主机，只要求是公网 HTTPS 地址，播放按会话授权。
+  // Image and video CDNs change hosts, so only require a public HTTPS address; playback is authorized per session.
   publicUrl(value) { return ((value, base) => { try { const u = new URL(String(value).trim(), base); return Park.url.parse(u.href, base, [u.hostname]); } catch (_) { return null; } })(value, this.BASE); },
   async page(url) {
     if (!this.siteUrl(url)) throw Park.error('CONFIG', '视频列表地址无效');

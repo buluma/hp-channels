@@ -1,4 +1,4 @@
-/* 只解析 Shorties 的 JSON；请求令牌仅保存在源实例内存。 */
+/* Parse only Shorties JSON; request tokens are kept only in the source instance's memory. */
 Park.register({
   i18n: {
     "zh-Hant": {"竖屏短视频推荐，上下滑动连续播放": "直式短影片推薦，上下滑動連續播放", "请刷新短视频列表": "請重新整理短影片清單"},
@@ -9,11 +9,11 @@ Park.register({
     "ru": {"竖屏短视频推荐，上下滑动连续播放": "Рекомендации вертикальных видео с непрерывным просмотром свайпами", "请刷新短视频列表": "Обновите ленту коротких видео"},
     "ar": {"竖屏短视频推荐，上下滑动连续播放": "اقتراحات مقاطع عمودية مع تشغيل متواصل بالسحب لأعلى وأسفل", "请刷新短视频列表": "حدّث قائمة المقاطع القصيرة"},
   },
-  key: 'shorties', name: 'Pornhub Shorties', version: '0.0.10', minAppVersion: '0.13.6', type: 'video', category: 'shortvideo',
+  key: 'shorties', name: 'Pornhub Shorties', version: '0.0.11', minAppVersion: '0.13.6', type: 'video', category: 'shortvideo',
   color: '#FF9900', description: '竖屏短视频推荐，上下滑动连续播放', language: 'en',
   homepage: 'https://www.pornhub.com/shorties', domains: ['pornhub.com'],
   network: {mode: 'auto', origin: 'https://www.pornhub.com', vpnHint: true},
-  // CDN 按 Accept 返回 AVIF；显式请求已在 Android 解码验证的 JPEG。
+  // The CDN returns AVIF based on Accept; explicitly request JPEG, whose decoding is verified on Android.
   imageHeaders: {Referer: 'https://www.pornhub.com/', Accept: 'image/jpeg'},
   media: {mode: 'native', scope: 'session', origin: 'https://www.pornhub.com'},
   linkPatterns: ['pornhub\\.com/shorties/([a-z0-9]{5,64})(?:[/?#]|$)'],
@@ -61,7 +61,7 @@ Park.register({
     if (!Number.isSafeInteger(seed) || seed < 0 || !Number.isSafeInteger(offset) || offset < 0
       || !Number.isSafeInteger(session) || session < 1
       || !Number.isSafeInteger(batch) || batch < 1) throw Park.error('PARSE', '短视频分页数据无效');
-    // 推荐流会在同一 seed/offset 下返回不同批次，批次号标识应用中的分页进度。
+    // The recommendation feed returns different batches for the same seed/offset, so the batch number tracks paging progress in the app.
     return JSON.stringify({seed, offset, session, batch});
   },
   async feed(key, req = {}) {
@@ -113,7 +113,7 @@ Park.register({
     if (!video) throw Park.error('NOT_FOUND', '影片不存在');
     const token = doc.querySelector('.slider-container')?.getAttribute('data-token') || doc.querySelector('#shorties')?.getAttribute('data-token');
     if (!Number.isSafeInteger(video.videoId) || video.videoId <= 0 || !token) throw Park.error('PARSE', '评论数据无效');
-    // 只使用当前 Shorties 页的作品身份与临时读取令牌，不借用普通视频页面。
+    // Use only the current Shorties page's item identity and temporary read token; do not borrow regular video pages.
     const response = this.http.ensureOk(await this.http.get(this.BASE + '/comment/get_comments', {
       params: {id: video.videoId, token, what: 'video', popular: sort === 'popular' ? 1 : 0, page, isSortCommentsAjax: 1},
       headers: {Referer: url, 'Content-Type': 'application/json'},
@@ -136,7 +136,7 @@ Park.register({
         body, date: String(row.date_created_ago || row.date_created || ''), likes: Math.max(0, Number(row.thumbs_up_number) || 0), repliesAvailable: false});
     }
     const all = [...parsed.values()], items = all.filter(row => !row.parentId);
-    // 原站每页五个主楼，响应也可能重复携带其他页的回复，只挂载本页父楼。
+    // The site shows five top-level comments per page, and responses may also repeat replies from other pages, so only attach replies to this page's parent comments.
     for (const item of items) { item.replies = all.filter(row => row.parentId === item.id); item.replyCount = item.replies.length; }
     return {items, page, hasNext: items.length === 5, sorts: [{value: 'popular', label: '热门'}, {value: 'newest', label: '最新'}]};
   },
@@ -156,5 +156,5 @@ Park.register({
   },
 });
 
-// 更新订阅维度由本站插件声明，保留原有浏览入口。
+// This plugin declares its own update subscription dimensions and keeps the existing browse entries.
 Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"}]});

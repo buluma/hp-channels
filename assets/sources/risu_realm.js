@@ -58,7 +58,7 @@
     if (url.hostname !== 'realm.risuai.net') return null;
     const match = /^\/character\/([A-Fa-f0-9-]{16,100})\/?$/.exec(url.pathname);
     if (!match) return null;
-    // 新版把整卡链接放在标题和封面旁边。只接受一条链接对应一个标题的父节点。
+    // The new layout puts the whole-card link beside the title and cover. Accept only parent nodes with one link per title.
     let card = link;
     if (!link.querySelector('h2')) {
       card = link.parentElement;
@@ -217,7 +217,7 @@
     },
     key: 'risu_realm',
     name: 'RisuRealm',
-    version: '0.0.7',
+    version: '0.0.8',
     minAppVersion: '0.14.0',
     type: 'tavern',
     category: 'tavern',

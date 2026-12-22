@@ -106,7 +106,7 @@ Park.register({
       "此视频需要在 Fansly 订阅或购买后才能观看": "اشترك أو اشترِ على Fansly لمشاهدة هذا الفيديو"
     }
   },
-  key: 'fansly', name: 'Fansly', version: '0.0.17', minAppVersion: '0.13.6', type: 'video', category: 'shortvideo',
+  key: 'fansly', name: 'Fansly', version: '0.0.18', minAppVersion: '0.13.6', type: 'video', category: 'shortvideo',
   color: '#00AFF0', description: '匿名可看公开短视频；敏感内容需登录', language: 'en',
   homepage: 'https://fansly.com/explore/foryou', domains: ['fansly.com'],
   network: {mode: 'native', vpnHint: true},
@@ -136,8 +136,8 @@ Park.register({
     return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
   },
   clientTimestamp() {
-    // 网页最终由 deviceService/sessionService.getNowTs 覆盖初步随机时间戳；
-    // 匿名请求编码设备 ID，登录后改为编码会话 ID。
+    // The web app ultimately replaces the initial random timestamp with deviceService/sessionService.getNowTs;
+    // anonymous requests encode the device ID, and signed-in requests encode the session ID instead.
     const identity = String((this.store.get('fanslyToken') && this.store.get('fanslySessionId')) || this.store.get('fanslyClientId') || '');
     if (!/^[0-9]{15,21}$/.test(identity)) throw Park.error('PARSE', 'Fansly 返回的数据无效');
     const prefix = String(Date.now() + (this.serverTimeOffset_ || 0)).slice(0, -4);
@@ -202,7 +202,7 @@ Park.register({
     return id;
   },
   cleanUrl(value) {
-    // 媒体 CDN 会更换主机，只要求是公网 HTTPS 地址，播放按会话授权。
+    // The media CDN changes hosts, so only require a public HTTPS address; playback is authorized per session.
     try {
       const url = new URL(String(value).trim(), 'https://cdn3.fansly.com');
       return Park.url.parse(url.href, 'https://cdn3.fansly.com', [url.hostname])?.href || '';
@@ -227,7 +227,7 @@ Park.register({
     const loggedIn = this.store.get('fanslyLoggedIn') === true;
     const variants = Array.isArray(raw.variants) ? raw.variants : [];
     const location = this.cleanUrl(raw.locations?.[0]?.location || '');
-    // access 为 false 表示需要订阅或购买，登录本身无法解锁；匿名时敏感视频不返回播放地址。
+    // access false means a subscription or purchase is required, which signing in alone cannot unlock; anonymous requests get no playback URL for sensitive videos.
     const paid = media.access !== true;
     const access = !paid && media.deleted !== true &&
       (!sensitive || loggedIn) && !!location && /^video\/(?:mp4|quicktime)$/.test(raw.mimetype);
@@ -235,7 +235,7 @@ Park.register({
     const preview = variants.find(v => v.type === 3) || variants.find(v => v.type === 1) || variants.find(v => v.type === 4);
     const cover = this.cleanUrl(preview?.locations?.[0]?.location || '');
     const account = data?.accounts?.find(x => String(x.id) === String(media.accountId));
-    // 标题为单行文本；帖子正文的换行保留在 description。
+    // The title is single-line text; line breaks in the post body are kept in description.
     const title = String(post?.content || account?.displayName || account?.username || 'Fansly 视频').replace(/\s+/g, ' ').trim().slice(0, 160).replace(/[\uD800-\uDBFF]$/, '');
     const tags = (suggestion.postTags || []).map(x => x?.tag).filter(x => typeof x === 'string' && x.length < 80);
     const entry = {id: offer, accountId: String(media.accountId || ''), access, paid, needsLogin, sensitive, fetchedAt: Date.now(),
@@ -264,14 +264,14 @@ Park.register({
       return {items: [], hasNext: false};
     }
     if (!Array.isArray(response.aggregationData?.accountMedia)) throw Park.error('PARSE', 'Fansly 返回的数据无效');
-    // 推荐只保留可播放或登录后可播放的视频；付费锁定内容无法在应用内观看。
+    // Recommendations keep only videos that are playable, or playable after sign-in; paywalled content cannot be watched in the app.
     const items = response.mediaOfferSuggestions.map(s => this.work(s, response.aggregationData))
       .filter(x => x && (x.entry.access || x.entry.needsLogin));
     if (!items.length) this.log({action, reason: 'NO_VIDEO'});
     this.remember(items.map(x => x.entry));
     const cursor = String(response.mediaOfferSuggestions[response.mediaOfferSuggestions.length - 1]?.id || '');
     if (!/^[0-9]{15,21}$/.test(cursor)) throw Park.error('PARSE', 'Fansly 返回的数据无效');
-    // 推荐接口按游标继续请求，短页并不代表结束；图片帖也必须推进游标。
+    // The recommendation API pages by cursor, so a short page does not mean the end; image posts must also advance the cursor.
     return {items, hasNext: true, cursor};
   },
   async feed(key, req = {}) {
@@ -347,7 +347,7 @@ Park.register({
         contextPost = /^\/post\/([0-9]{15,21})\/?$/.exec(url.pathname)?.[1] || '';
       } catch (_) { throw Park.error('CONFIG', '视频编号无效'); }
     }
-    // 推荐响应已用帖子附件确认媒体归属。上下文缺失、不符或过期时仍需向原站核实。
+    // The recommendation response already confirms media ownership through post attachments. When that context is missing, mismatched or expired, still verify with the original site.
     const cached = (this.store.get('media') || {})[mediaId];
     let postId = contextPost;
     const age = Date.now() - cached?.fetchedAt;
@@ -373,7 +373,7 @@ Park.register({
         throw Park.error('NOT_FOUND', '视频不存在或已被删除');
       }
     }
-    // 官网一次返回该父楼的全部回复，界面的“更多”只增加本地显示数量。
+    // The official site returns all replies to the parent comment at once; the UI's "More" only raises the local display count.
     if (page > 1) return {items: [], page, hasNext: false};
     const data = await this.api('/post/' + targetId + '/replies');
     if (!Array.isArray(data?.posts) || !Array.isArray(data.accounts)) throw Park.error('PARSE', 'Fansly 返回的数据无效');
@@ -386,7 +386,7 @@ Park.register({
       seen.add(id);
       const body = Park.comments.text(row.content);
       for (const attachment of row.attachments) {
-        // 只展示接口已授权的图片；付费或不支持的附件保留原评论入口。
+        // Only show images the API has authorized; paid or unsupported attachments keep the link to the original comment.
         const media = data.accountMedia?.find(item => item.id === attachment.contentId && item.access === true && !item.deleted);
         if (attachment.contentType !== 2001 || media?.media?.type !== 1 || !/^image\//.test(media.media.mimetype || '')) continue;
         const url = Park.comments.url(media.media.locations?.[0]?.location || media.media.location);

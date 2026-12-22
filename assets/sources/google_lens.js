@@ -1,5 +1,5 @@
 Park.register({
-  key: 'google_lens', name: '谷歌智能镜头', version: '0.0.13', minAppVersion: '0.9.2', apiVersion: 2,
+  key: 'google_lens', name: '谷歌智能镜头', version: '0.0.14', minAppVersion: '0.9.2', apiVersion: 2,
   type: 'comic', category: 'other', reverseSearchCategory: 'general', homepage: 'https://lens.google.com/',
   description: '综合图片反搜；在应用内浏览器上传并查找完全匹配出处',
   domains: ['google.com'], network: { vpnHint: true },
@@ -27,7 +27,7 @@ Park.register({
   },
   async reverseSearchResult(page) {
     const parsed = Park.html.parse(page.html);
-    // HTML 含不可见的脚本和 noscript 文案，不能据此判定正常结果页失效。
+    // The HTML contains invisible scripts and noscript text, which must not be used to judge a normal results page as broken.
     for (const node of parsed.querySelectorAll('script, style, noscript, template')) node.remove();
     const text = Park.html.text(parsed.querySelector('body') || parsed.documentElement);
     if (!/^https:\/\/www\.google\.com\/search\?/.test(page.url) || !/[?&]vsrid=/.test(page.url)) {
@@ -80,7 +80,7 @@ Park.register({
     }
     const { candidates, matches } = continuation;
     if (!options.batchSize) return this.resolveCandidates(candidates, matches);
-    // 原生宿主逐次执行跳转请求。每批限制网络等待，直接链接可一起解析。
+    // The native host runs redirect requests one at a time. Limit network waits per batch; direct links can be resolved together.
     const limit = Math.min(20, Math.max(1, Math.floor(options.batchSize)));
     let requests = 0, size = 0;
     for (const candidate of candidates) {
@@ -95,7 +95,7 @@ Park.register({
   async resolveCandidates(candidates, previous = []) {
     const resolved = new Array(candidates.length);
     let next = 0, failure;
-    // 仅识别服务给出的 HTTP 跳转。返回脚本页时保留原始结果链接，不执行脚本。
+    // Only recognize HTTP redirects issued by the service. When a script page is returned, keep the original result link and do not execute the script.
     await Promise.all(Array.from({ length: Math.min(4, candidates.length) }, async () => {
       while (next < candidates.length) {
         const index = next++, candidate = candidates[index];

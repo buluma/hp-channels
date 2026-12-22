@@ -1,5 +1,5 @@
 Park.register({
-  key: 'metadata-javdb', name: 'JavDB', version: '0.0.7', minAppVersion: '0.11.0',
+  key: 'metadata-javdb', name: 'JavDB', version: '0.0.8', minAppVersion: '0.11.0',
   type: 'video', category: 'jav', metadataOnly: true,
   description: '作品资料与磁链', homepage: 'https://javdb.com/',
   domains: ['javdb.com'],
@@ -43,7 +43,7 @@ Park.register({
       const value = params.toString();
       values.set(value, {value, label: label.slice(0, 256)});
     }
-    // 不用空选项伪装成已支持原站筛选；验证或结构变化直接报错。
+    // Do not fake support for the original site's filters with empty options; verification or structure changes raise an error directly.
     if (values.size < 2) throw Park.error('PARSE', '动态筛选选项无效');
     return [...values.values()].slice(0, 500);
   },
@@ -112,7 +112,7 @@ Park.register({
     if (doc.querySelector('.over18-modal.is-active')) {
       throw Park.error('CONFIRM_REQUIRED', '站点年龄确认未自动完成，请重试', { url: response.url || url });
     }
-    // 部分栏目只返回打开登录弹窗的指令。仅识别完整响应，不执行站点脚本。
+    // Some sections only return an instruction to open the login dialog. Only recognize complete responses and do not run site scripts.
     if (/^\s*(?:window\.openAuthModal\s*\?\s*window\.openAuthModal\(\s*['"]signin['"]\s*\)\s*:\s*)?window\.location\.href\s*=\s*['"]\/login['"];?\s*$/.test(response.body)) {
       throw Park.error('LOGIN_REQUIRED', '需要登录', {url: new URL('/login', this.homepage).href});
     }
@@ -154,7 +154,7 @@ Park.register({
       releaseDate: fields['日期'] || fields['ReleasedDate'] || '', duration: fields['時長'] || fields['时长'] || fields.Duration || '',
       director: fields['導演'] || fields['导演'] || fields.Director || '', studio: fields['片商'] || fields.Maker || '',
       publisher: fields['發行商'] || fields['发行商'] || fields.Publisher || '', series: fields['系列'] || fields.Series || '',
-      // 原站显示“4.6分, 由10人評價”，只保留分值。
+      // The original site shows “4.6分, 由10人評價”; keep only the score.
       rating: /^\s*(\d+(?:\.\d+)?)/.exec(fields['評分'] || fields['评分'] || fields.Rating || '')?.[1] || '',
       actors: names('.movie-panel-info a[href^="/actors/"]'),
       tags: names('.movie-panel-info a[href^="/tags"]'),
@@ -177,7 +177,7 @@ Park.register({
         date: Park.html.text(row.querySelector('.date .time')),
         tags: [...row.querySelectorAll('.tag')].map(Park.html.text).filter(Boolean) });
     }
-    // 登录限制与空磁链应分别呈现，不能用空数组掩盖页面结构变化。
+    // Login restrictions and empty magnet lists must be shown separately; do not mask page structure changes with an empty array.
     const restricted = !doc.querySelector('#magnets-content') &&
       [...doc.querySelectorAll('a[href="/login"]')].some(row => row.closest('#magnets, #magnetTab, .magnet-tab'));
     this.details ??= new Map();

@@ -17,7 +17,7 @@ Park.register({
   },
   key: 'pica',
   name: '哔咔漫画',
-  version: '0.0.16', minAppVersion: '0.9.2',
+  version: '0.0.17', minAppVersion: '0.9.2',
   type: 'comic',
   category: 'doujin',
   color: '#EC97B6',
@@ -66,7 +66,7 @@ Park.register({
     },
   ],
 
-  // credentials 的空对象只用于兼容旧版手动账号判断，身份信息不落盘。
+  // The empty credentials object only keeps the legacy manual-account check working; identity data is never written to disk.
   async init() {
     const legacy = this.store.get('credentials');
     if (legacy && (legacy.password !== undefined || legacy.email !== undefined || this.store.get('name') != null)) {
@@ -224,7 +224,7 @@ Park.register({
   },
 
   async probeRoutes() {
-    // 启动配置仅作为 TCP 地址提示；凭据始终发往原 HTTPS 主机并校验证书。
+    // The startup config is only a TCP address hint; credentials always go to the original HTTPS host with certificate verification.
     let addresses = ['104.19.53.76'];
     try {
       const response = await this.http.get('http://68.183.234.72/init', { mode: 'native', timeout: 4000, followRedirects: false });
@@ -380,7 +380,7 @@ Park.register({
   },
 
   async loginSession() {
-    // 仅显式启用的专用账号可以注册或自动续登。
+    // Only explicitly enabled dedicated accounts may register or sign in again automatically.
     if (!this.config.managedAccount || this.store.get('credentials')) throw Park.error('LOGIN_REQUIRED', '哔咔需要登录后才能使用');
     let account = this.store.get('managedAccount');
     if (!account) {
@@ -671,5 +671,5 @@ Park.register({
   },
 });
 
-// 更新订阅维度由本站插件声明，保留原有浏览入口。
+// This plugin declares its own update subscription dimensions and keeps the existing browse entries.
 Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"},{"key":"work","label":"作品连载","hint":"作品编号或详情链接"}],"searchFilters":{"sort":"dd"}});

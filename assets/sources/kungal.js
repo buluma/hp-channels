@@ -36,7 +36,7 @@
       "ru": {"鲲 Galgame":"KUN Galgame","游戏排行、搜索及社区分享资源": "Рейтинги игр, поиск и ресурсы сообщества"},
       "ar": {"鲲 Galgame":"KUN Galgame","游戏排行、搜索及社区分享资源": "تصنيفات ألعاب وبحث وموارد المجتمع"},
     },
-    key: 'kungal', name: '鲲 Galgame', version: '0.0.11', minAppVersion: '0.9.2', type: 'game', category: 'game', color: '#6FA7DF',
+    key: 'kungal', name: '鲲 Galgame', version: '0.0.12', minAppVersion: '0.9.2', type: 'game', category: 'game', color: '#6FA7DF',
     description: '游戏排行、搜索及社区分享资源', homepage: BASE, language: 'multi',
     domains: ['kungal.com', 'image.kungal.iloveren.link'], network: { mode: 'native', vpnHint: true },
     linkPatterns: ['https?://(?:www\\.)?kungal\\.com/(?:galgame|works)/(\\d+)'], idPattern: '^(\\d+)$', idExample: '1408',
@@ -141,5 +141,5 @@
   });
 })();
 
-// 更新订阅维度由本站插件声明，保留原有浏览入口。
+// This plugin declares its own update subscription dimensions and keeps the existing browse entries.
 Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"}]});

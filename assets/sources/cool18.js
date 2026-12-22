@@ -25,7 +25,7 @@
       episode = new RegExp(
         '^第?' + range + '[章节節回集篇部卷]?(?:完[结結本]?|全)?(?:[+＋]番外)?$',
       );
-    // 只收紧明确的集数；书名、英文分词和普通说明中的空格保留。
+    // Only tighten explicit episode numbers; keep spaces in titles, English words and ordinary notes.
     title = title
       .replace(
         /\s*([(（\[【])([^()（）\[\]【】]+)([)）\]】])/g,
@@ -96,7 +96,7 @@
         /下一页/.test(Park.html.text(a)),
       );
     const search = params.act === 'threadsearch';
-    // 搜索结果耗尽后仍有“下一页”。按原始列表判断，保留只有短帖或回复的中间页。
+    // A "下一页" link remains after search results run out. Decide from the raw list, keeping intermediate pages that contain only short posts or replies.
     if (search && !d.querySelector('.thread-list')) throw Park.error('PARSE', '站点返回了无效结果');
     const hasRows = !search || !!d.querySelector('.thread-list a[href*="threadview"]');
     return { items: entries(d, search), page, hasNext: hasRows && !!next };
@@ -113,7 +113,7 @@
     },
     key: 'cool18',
     name: '禁忌书屋',
-    version: '0.0.12', minAppVersion: '0.9.2',
+    version: '0.0.13', minAppVersion: '0.9.2',
     type: 'novel',
     category: 'novel',
     language: 'zh',
@@ -264,5 +264,5 @@
   });
 })();
 
-// 更新订阅维度由本站插件声明，保留原有浏览入口。
+// This plugin declares its own update subscription dimensions and keeps the existing browse entries.
 Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"}]});

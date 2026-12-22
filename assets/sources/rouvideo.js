@@ -1,4 +1,4 @@
-/* rou.video 成人视频源：视频库、分类、搜索与原生 PNG-HLS 播放。 */
+/* rou.video adult video source: video library, categories, search and native PNG-HLS playback. */
 Park.register({
   i18n: {
     "zh-Hant": {
@@ -93,7 +93,7 @@ Park.register({
       "熟女": "ناضجات"
     }
   },
-  key: 'rouvideo', name: '肉视频', version: '0.0.3', minAppVersion: '0.9.2', type: 'video', category: 'adult', color: '#E85D75',
+  key: 'rouvideo', name: '肉视频', version: '0.0.4', minAppVersion: '0.9.2', type: 'video', category: 'adult', color: '#E85D75',
   description: '成人视频库，支持分类、搜索与原生 HLS 播放', homepage: 'https://rou.video', domains: ['rou.video'], language: 'zh',
   linkPatterns: ['rou\\.video/v/([a-z0-9]+)(?:[/?#]|$)'], idPattern: '^[a-z0-9]{10,40}$',
   imageNetwork: {mode: 'browser', origin: 'https://rou.video', domains: ['v.rn252.xyz']},
@@ -110,7 +110,7 @@ Park.register({
   BASE: 'https://rou.video',
   id(value) { const id = String(value || ''); if (!/^[a-z0-9]{10,40}$/.test(id)) throw Park.error('NOT_FOUND', '影片编号无效'); return id; },
   page(value) { const page = value == null ? 1 : Number(value); if (!Number.isSafeInteger(page) || page < 1 || page > 100000) throw Park.error('CONFIG', '视频列表地址无效'); return page; },
-  // 图片 CDN 会更换主机，只要求是公网 HTTPS 地址。
+  // The image CDN changes hosts, so only require a public HTTPS address.
   absolute(value) { if (typeof value !== 'string' || !value) return ''; try { const u = new URL(value.trim(), this.BASE); return Park.url.parse(u.href, this.BASE, [u.hostname])?.href || ''; } catch (_) { return ''; } },
   async doc(path, params) {
     const r = await this.http.get(this.BASE + path, {params, headers: {Referer: this.BASE + '/'}});

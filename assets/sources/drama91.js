@@ -1,4 +1,4 @@
-/* 91 短剧：稳定编号为 分类/作品编号，详情页提供当前规范链接与完整选集。 */
+/* 91 短剧: the stable ID is category/work ID; the detail page provides the current canonical link and the full episode list. */
 Park.register({
   i18n: {
     "zh-Hant": {"91短剧": "91短劇", "AI短剧、漫剧与视频，支持推荐、分类、搜索和分集播放": "AI短劇、漫劇與影片，支援推薦、分類、搜尋和分集播放", "成人漫剧": "成人漫劇", "成人短剧": "成人短劇", "真人剧": "真人劇"},
@@ -9,7 +9,7 @@ Park.register({
     "ru": {"91短剧": "Короткие сериалы 91", "AI短剧、漫剧与视频，支持推荐、分类、搜索和分集播放": "ИИ-мини-драмы, анимированные комиксы и видео с рекомендациями, категориями, поиском и просмотром по сериям", "成人漫剧": "Анимированные комиксы для взрослых", "成人短剧": "Короткие сериалы для взрослых", "真人剧": "Игровые сериалы"},
     "ar": {"91短剧": "مسلسلات 91 القصيرة", "AI短剧、漫剧与视频，支持推荐、分类、搜索和分集播放": "دراما قصيرة بالذكاء الاصطناعي وقصص مصورة متحركة وفيديوهات، مع توصيات وتصنيفات وبحث وتشغيل الحلقات", "成人漫剧": "قصص مصورة متحركة للبالغين", "成人短剧": "مسلسلات قصيرة للبالغين", "真人剧": "مسلسلات تمثيلية"},
   },
-  key: 'drama91', name: '91短剧', version: '0.0.13', minAppVersion: '0.13.6',
+  key: 'drama91', name: '91短剧', version: '0.0.14', minAppVersion: '0.13.6',
   type: 'video', category: 'aiDrama', color: '#E6C87A',
   description: 'AI短剧、漫剧与视频，支持推荐、分类、搜索和分集播放',
   homepage: 'https://91crdjai.com', domains: ['91crdjai.com'], language: 'zh',
@@ -92,7 +92,7 @@ Park.register({
     const current = pager && (pager.getAttribute('data-page') || this.text(pager.querySelector('.pg.cur')));
     if (current && Number(current) !== page) throw Park.error('PARSE', 'AI短剧列表解析失败');
     const items = this.cards(body);
-    // 搜索/榜单混有漫画、小说和其他视频；整页被排除时用游标保持下一页可达。
+    // Search and rankings mix in comics, novels and other videos; when a whole page is excluded, use a cursor to keep the next page reachable.
     return { items, page, totalPages, hasNext: page < totalPages,
       ...(page < totalPages ? { cursor: String(page + 1) } : {}),
     };
@@ -184,5 +184,5 @@ Park.register({
   },
 });
 
-// 更新订阅维度由本站插件声明，保留原有浏览入口。
+// This plugin declares its own update subscription dimensions and keeps the existing browse entries.
 Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"},{"key":"work","label":"作品连载","hint":"作品编号或详情链接"}]});

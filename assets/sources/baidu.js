@@ -7,7 +7,7 @@ const baiduUrl = (value, base = 'https://graph.baidu.com/') => {
 const serviceUrl = value => { const url = baiduUrl(value); return /^https:\/\/graph\.baidu\.com\//.test(url) ? url : ''; };
 const thumbnailUrl = value => {
   const url = baiduUrl(value, 'https://www.baidu.com/');
-  // 百度图片 CDN 的接口仍返回 HTTP；使用其 HTTPS 地址，避免明文链路被拦截。
+  // Baidu's image CDN API still returns HTTP; use its HTTPS URL so the plaintext link cannot be intercepted.
   return /^http:\/\/(?:[^/]+\.)?baidu\.com\//i.test(url) ? url.replace(/^http:/i, 'https:') : url;
 };
 const baiduCards = (doc) => {
@@ -70,7 +70,7 @@ Park.register({
       "百度识图拒绝了图片上传，请稍后重试或更换图片": "رفض Baidu رفع الصورة. أعد المحاولة لاحقًا أو اختر صورة أخرى"
     }
   },
-  key: 'baidu', name: '百度', version: '0.0.9', minAppVersion: '0.9.2', apiVersion: 2,
+  key: 'baidu', name: '百度', version: '0.0.10', minAppVersion: '0.9.2', apiVersion: 2,
   type: 'comic', category: 'other', reverseSearchCategory: 'general',
   homepage: 'https://graph.baidu.com/',
   description: '通用图片反搜；结果覆盖取决于百度识图索引',
@@ -91,7 +91,7 @@ Park.register({
       if (!item || typeof item !== 'object') throw Park.error('PARSE', '反搜服务返回无效数据');
       if (item.title != null && typeof item.title !== 'string' && !(Array.isArray(item.title) && item.title.every(value => typeof value === 'string'))) throw Park.error('PARSE', '反搜服务返回无效数据');
       const url = baiduUrl(item.url || item.fromUrl, 'https://www.baidu.com/');
-      // 当前相似图接口不再返回网页标题，直接显示真实出处 URL，不推断作品名。
+      // The current similar-image API no longer returns page titles; show the real source URL directly and do not infer the work name.
       const title = Park.html.strip(Array.isArray(item.title) ? String(item.title[0] || '') : String(item.title || '')) || url;
       if (!url) throw Park.error('PARSE', '反搜服务返回无效数据');
       const thumbnail = thumbnailUrl(item.image_src) || thumbnailUrl(item.thumbUrl);
