@@ -1,8 +1,8 @@
 Park.register({
-  key: 'catalog-toranoana', name: '虎之穴', version: '0.0.6', minAppVersion: '0.10.8',
+  key: 'catalog-toranoana', name: '虎之穴', version: '0.0.7', minAppVersion: '0.10.8',
   type: 'comic', category: 'doujin', metadataOnly: true,
   description: '排行榜与作品资料', homepage: 'https://ec.toranoana.jp/',
-  domains: ['toranoana.jp'], network: { vpnHint: true },
+  domains: ['toranoana.jp'], network: { vpnHint: true, headers: { 'Accept-Encoding': 'gzip' } },
   imageHeaders: { Referer: 'https://ec.toranoana.jp/' },
   defaultFeed: 'catalog',
   feeds: [{key: 'catalog', label: '全部', options: [
@@ -13,8 +13,13 @@ Park.register({
     {key: 'category', label: '分类', dynamic: true, default: ''},
     {key: 'sort', label: '排序', dynamic: true, default: '1'},
   ],
+  // The list page writes one empty placeholder per result page, over 66,000 for the full catalog.
+  // Nothing reads them, and parsing them alone can use up the feed's time budget.
+  listDocument(body) {
+    return Park.html.parse(body.replace(/<div class="pageList" data-pageNo="\d+"><\/div>\s*/g, ''));
+  },
   async filterOptions(req) {
-    const doc = Park.html.parse(await this.http.text(`${this.homepage}tora_r/ec/app/catalog/list`));
+    const doc = this.listDocument(await this.http.text(`${this.homepage}tora_r/ec/app/catalog/list`));
     if (req.filter === 'sort') {
       const values = [...doc.querySelectorAll('#catalogListSortTypePc option[value]')]
         .map(el => ({value: el.getAttribute('value'), label: Park.html.text(el)}));
@@ -42,7 +47,7 @@ Park.register({
       if (!['searchDisplay', 'searchCategoryCode', 'searchChildrenCategoryCode'].includes(key)) throw Park.error('CONFIG', '筛选参数无效');
       url.searchParams.set(key, value);
     }
-    const response = await this.http.get(url.href), doc = Park.html.parse(response.body);
+    const response = await this.http.get(url.href), doc = this.listDocument(response.body);
     if (response.status === 404 && Park.html.text(doc.querySelector('.errorMessage')) === '条件に一致する商品は見つかりませんでした。') return {items: [], page, hasNext: false};
     this.http.ensureOk(response);
     const seen = new Set();

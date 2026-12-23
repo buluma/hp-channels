@@ -24,12 +24,15 @@
   const cache = new Map();
 
   Park.register({
-    i18n: copy, key: 'asmrhoney', name: 'ASMRHoney', version: '0.0.5', minAppVersion: '0.13.6',
+    i18n: copy, key: 'asmrhoney', name: 'ASMRHoney', version: '0.0.6', minAppVersion: '0.13.6',
     type: 'voice', category: 'asmr', color: '#9A6572',
     description: '中文与多语 ASMR 音视频，支持创作者和标签筛选',
     homepage: BASE, domains: ['asmrhoney.com'], network: {mode: 'auto', vpnHint: true},
     media: {mode: 'native', scope: 'session', origin: BASE},
     imageHeaders: {Referer: BASE + '/'},
+    // Only videos carry play counts, so audio has no chart. The sort is left out because the feed already defaults to views.
+    rankings: [{key: 'videos', label: '视频', category: 'asmr', metric: '播放量', feed: 'videos',
+      options: filters.filter(option => option.key === 'region').map(option => ({...option, default: 'all'}))}],
     defaultFeed: 'videos', feeds: [
       {key: 'videos', label: '视频', options: filters},
       {key: 'audio', label: '音频', options: filters.filter(option => option.key !== 'tag').map(option =>

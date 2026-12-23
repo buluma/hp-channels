@@ -9,11 +9,12 @@ Park.register({
     "ru": {"标清": "Стандартное качество", "综合成人视频，支持排行、搜索和高清播放": "Видео для взрослых с рейтингами, поиском и высоким качеством", "高清": "Высокое качество"},
     "ar": {"标清": "جودة قياسية", "综合成人视频，支持排行、搜索和高清播放": "فيديوهات للبالغين مع تصنيفات وبحث وتشغيل بجودة عالية", "高清": "جودة عالية"},
   },
-  key: 'xvideos', name: 'XVideos', version: '0.0.14', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#E31B23',
+  key: 'xvideos', name: 'XVideos', version: '0.0.16', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#E31B23',
   description: '综合成人视频，支持排行、搜索和高清播放', homepage: 'https://www.xvideos.com', domains: ['xvideos.com'], language: 'en',
   network: {mode: 'native', vpnHint: true}, imageHeaders: {Referer: 'https://www.xvideos.com/'},
   media: {mode: 'native', scope: 'session', origin: 'https://www.xvideos.com'},
   linkPatterns: ['xvideos\\.com/(video\\.[a-z0-9]+/[^?#\\s]+)(?:[?#]|$)'],
+  rankings: [{key: 'ranking', label: '排行榜', category: 'adult', metric: '站内热门', feed: 'ranking'}],
   defaultFeed: 'ranking', feeds: [{key: 'ranking', label: '排行榜'}, {key: 'categories', label: '标签', options: [
     {key: 'tagGroup', label: '索引', type: 'select', default: 'popular', values: [
       {value: 'popular', label: '热门'}, {value: '09', label: '0–9'},
@@ -53,8 +54,12 @@ Park.register({
       try { const u = new URL(href, this.BASE); if (!this.siteUrl(u)) continue; id = this.validId(u.pathname.slice(1)); } catch (_) { continue; }
       const encoded = /^video\.([^/]+)/.exec(id)[1];
       if (seen.has(encoded)) continue;
+      // The site's own short hover clip: search and tag pages print it on the image, ranking pages in the card's JSON.
+      let clip = img.getAttribute('data-pvv');
+      if (!clip) try { clip = JSON.parse(c.getAttribute('data-video')).previewVideo; } catch (_) {}
       seen.add(encoded); items.push({id, title, cover, coverAspect: 16/9, duration: Park.html.text(c.querySelector('.duration')),
-        views: Park.utils.parseCount(Park.html.text(c.querySelector('.views-count'))), uploader: Park.html.text(c.querySelector('.name'))});
+        views: Park.utils.parseCount(Park.html.text(c.querySelector('.views-count'))), uploader: Park.html.text(c.querySelector('.name')),
+        previewVideo: /^https:\/\/[^?#]+\.(?:mp4|webm)\/?(?:[?#]|$)/i.test(clip || '') ? clip : undefined});
     }
     return items;
   },

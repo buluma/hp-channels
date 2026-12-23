@@ -49,6 +49,14 @@
   function imageAllowed(url) {
     try { const u = new URL(String(url || '').trim()); return !!Park.url.parse(u.href, u.href, [u.hostname]); } catch (_) { return false; }
   }
+  // Galleries list hundreds of images on one host and URL parsing is slow in the embedded engine, so each origin is checked once.
+  // Addresses that parsing could rewrite (dot segments, backslashes, whitespace, credentials) still take the full check.
+  function imagePath(url, origins) {
+    const plain = /^(https:\/\/[^\/?#\\\s@]+)(\/[^?#\\\s]*)(?:[?#]\S*)?$/.exec(url);
+    if (!plain || /\/(?:\.|%2e)/i.test(plain[2])) return imageAllowed(url) ? new URL(url).pathname : null;
+    if (!origins.has(plain[1])) origins.set(plain[1], imageAllowed(plain[1] + '/'));
+    return origins.get(plain[1]) ? plain[2] : null;
+  }
   function idValue(id) {
     let value;
     try { value = decodeURIComponent(String(id)); } catch (_) { throw Park.error('NOT_FOUND', '图集编号无效'); }
@@ -84,11 +92,12 @@
     return true;
   }
   function images(post) {
-    const doc = Park.html.parse(post.content && post.content.rendered || ''), out = [], seen = new Set();
+    const doc = Park.html.parse(post.content && post.content.rendered || ''), out = [], seen = new Set(), origins = new Map();
     for (const img of doc.querySelectorAll('img')) {
       const url = Park.html.unescape(img.getAttribute('data-src') || img.getAttribute('src') || '').trim();
-      if (!imageAllowed(url) || !/\.(?:jpe?g|png|webp|gif)$/i.test(new URL(url).pathname)) continue;
-      if (SITE.domain !== 'pixibb.com' && !new URL(url).pathname.includes('/wp-content/uploads/')) continue;
+      const path = imagePath(url, origins);
+      if (path === null || !/\.(?:jpe?g|png|webp|gif)$/i.test(path)) continue;
+      if (SITE.domain !== 'pixibb.com' && !path.includes('/wp-content/uploads/')) continue;
       const width = Number(img.getAttribute('width')) || 0, height = Number(img.getAttribute('height')) || 0;
       if (width && height && Math.max(width, height) < 500 || seen.has(url)) continue;
       seen.add(url);
@@ -197,12 +206,12 @@
     let ordered;
     if (cached && Date.now() - cached.time < 60 * 1000) ordered = cached.items;
     else {
-      const html = await source.http.text(SITE.home + path), slugs = popularSlugs(html), data = [];
+      const html = await source.http.text(SITE.home + path), slugs = popularSlugs(html), offsets = [];
       // Bounded REST batches avoid fetching dozens of full gallery bodies in one response.
-      for (let offset = 0; offset < slugs.length; offset += PAGE_SIZE) {
-        const batch = await posts(source, {per_page: PAGE_SIZE, slug: slugs.slice(offset, offset + PAGE_SIZE).join(','), ...params});
-        data.push(...batch.data);
-      }
+      for (let offset = 0; offset < slugs.length; offset += PAGE_SIZE) offsets.push(offset);
+      const batches = await Park.utils.mapLimit(offsets, 3, offset =>
+        posts(source, {per_page: PAGE_SIZE, slug: slugs.slice(offset, offset + PAGE_SIZE).join(','), ...params}));
+      const data = batches.flatMap(batch => batch.data);
       ordered = slugs.map(slug => data.find(p => {
         try { return decodeURIComponent(p.slug) === slug; } catch (_) { return false; }
       })).filter(p => allowed(source, p, filters)).map(item).filter(Boolean);
@@ -263,10 +272,13 @@
     "秀人网": "XiuRen"
   }
 },
-    key: SITE.key, name: SITE.name, version: '0.0.10', minAppVersion: '0.9.2', type: 'comic', category: 'gallery',
+    key: SITE.key, name: SITE.name, version: '0.0.12', minAppVersion: '0.9.2', type: 'comic', category: 'gallery',
     color: SITE.color, description: SITE.description, homepage: SITE.home, domains: [SITE.domain], language: SITE.language,
     network: {mode: 'native', vpnHint: true}, imageHeaders: {Referer: SITE.home + '/'},
     linkPatterns: [SITE.domain.replace(/\./g, '\\.') + '/([^/?#]+)(?:/|[?#]|$)'], idPattern: '^[1-9]\\d{0,14}$',
+    // PixiBB only has recommendations, which are not a ranking. Charts skip the category filter: it would leave these short lists nearly empty.
+    ...(SITE.key === 'pixibb' ? {} : {rankings: [['popular', '热门'], ...(SITE.month ? [['month', '本月热门'], ['week', '本周热门']] : [])]
+      .map(([key, label]) => ({key, label, category: 'gallery', metric: '站内热门', feed: key, options: SITE.ero ? [option] : []}))}),
     defaultFeed: SITE.key === 'pixibb' ? 'recommend' : 'popular',
     feeds: [
       {key: SITE.key === 'pixibb' ? 'recommend' : 'popular', label: SITE.key === 'pixibb' ? '推荐' : '热门', options: filters},

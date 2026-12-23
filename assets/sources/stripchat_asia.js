@@ -1,21 +1,22 @@
 Park.register({
   i18n: {
-    'zh-Hant': {'Stripchat 亚洲直播': 'Stripchat 亞洲直播', '中国与亚洲公开直播间': '中國與亞洲公開直播間', '未知直播列表': '未知直播列表', '直播请求失败': '直播請求失敗', '直播数据无效': '直播資料無效', '直播间不存在': '直播間不存在', '直播间暂不可用': '直播間暫不可用', '直播间编号无效': '直播間編號無效'},
-    ja: {'Stripchat 亚洲直播': 'Stripchat アジアライブ', '中国与亚洲公开直播间': '中国・アジアの公開ライブ配信', '未知直播列表': '不明なライブ一覧', '直播请求失败': 'ライブ配信の取得に失敗しました', '直播数据无效': 'ライブデータが無効です', '直播间不存在': 'ライブ配信が見つかりません', '直播间暂不可用': 'ライブ配信は現在利用できません', '直播间编号无效': '無効なライブ ID'},
-    ko: {'Stripchat 亚洲直播': 'Stripchat 아시아 라이브', '中国与亚洲公开直播间': '중국·아시아 공개 라이브 방송', '未知直播列表': '알 수 없는 라이브 목록', '直播请求失败': '라이브 요청에 실패했습니다', '直播数据无效': '라이브 데이터가 올바르지 않습니다', '直播间不存在': '라이브 방송을 찾을 수 없습니다', '直播间暂不可用': '현재 라이브 방송을 사용할 수 없습니다', '直播间编号无效': '잘못된 라이브 ID'},
-    en: {'Stripchat 亚洲直播': 'Stripchat Asian Live', '中国与亚洲公开直播间': 'Public Chinese and Asian live rooms', '未知直播列表': 'Unknown live feed', '直播请求失败': 'Live request failed', '直播数据无效': 'Invalid live data', '直播间不存在': 'Live room not found', '直播间暂不可用': 'Live room is currently unavailable', '直播间编号无效': 'Invalid live room ID'},
-    es: {'Stripchat 亚洲直播': 'Stripchat Directos asiáticos', '中国与亚洲公开直播间': 'Salas públicas de China y Asia', '未知直播列表': 'Lista de directos desconocida', '直播请求失败': 'Error al solicitar el directo', '直播数据无效': 'Datos de directo no válidos', '直播间不存在': 'Sala de directo no encontrada', '直播间暂不可用': 'El directo no está disponible', '直播间编号无效': 'ID de directo no válido'},
-    ru: {'Stripchat 亚洲直播': 'Stripchat Азиатские эфиры', '中国与亚洲公开直播间': 'Открытые эфиры из Китая и Азии', '未知直播列表': 'Неизвестная лента эфиров', '直播请求失败': 'Ошибка запроса эфира', '直播数据无效': 'Некорректные данные эфира', '直播间不存在': 'Эфир не найден', '直播间暂不可用': 'Эфир сейчас недоступен', '直播间编号无效': 'Неверный ID эфира'},
-    ar: {'Stripchat 亚洲直播': 'Stripchat بث آسيوي', '中国与亚洲公开直播间': 'غرف بث عامة من الصين وآسيا', '未知直播列表': 'قائمة بث غير معروفة', '直播请求失败': 'فشل طلب البث', '直播数据无效': 'بيانات البث غير صالحة', '直播间不存在': 'غرفة البث غير موجودة', '直播间暂不可用': 'البث غير متاح حالياً', '直播间编号无效': 'معرّف البث غير صالح'}
+    'zh-Hant': {'地区': '地區', '亚洲': '亞洲', 'Stripchat 亚洲直播': 'Stripchat 亞洲直播', '中国与亚洲公开直播间': '中國與亞洲公開直播間', '未知直播列表': '未知直播列表', '直播请求失败': '直播請求失敗', '直播数据无效': '直播資料無效', '直播间不存在': '直播間不存在', '直播间暂不可用': '直播間暫不可用', '直播间编号无效': '直播間編號無效'},
+    ja: {'地区': '地域', '亚洲': 'アジア', 'Stripchat 亚洲直播': 'Stripchat アジアライブ', '中国与亚洲公开直播间': '中国・アジアの公開ライブ配信', '未知直播列表': '不明なライブ一覧', '直播请求失败': 'ライブ配信の取得に失敗しました', '直播数据无效': 'ライブデータが無効です', '直播间不存在': 'ライブ配信が見つかりません', '直播间暂不可用': 'ライブ配信は現在利用できません', '直播间编号无效': '無効なライブ ID'},
+    ko: {'地区': '지역', '亚洲': '아시아', 'Stripchat 亚洲直播': 'Stripchat 아시아 라이브', '中国与亚洲公开直播间': '중국·아시아 공개 라이브 방송', '未知直播列表': '알 수 없는 라이브 목록', '直播请求失败': '라이브 요청에 실패했습니다', '直播数据无效': '라이브 데이터가 올바르지 않습니다', '直播间不存在': '라이브 방송을 찾을 수 없습니다', '直播间暂不可用': '현재 라이브 방송을 사용할 수 없습니다', '直播间编号无效': '잘못된 라이브 ID'},
+    en: {'地区': 'Region', '亚洲': 'Asia', 'Stripchat 亚洲直播': 'Stripchat Asian Live', '中国与亚洲公开直播间': 'Public Chinese and Asian live rooms', '未知直播列表': 'Unknown live feed', '直播请求失败': 'Live request failed', '直播数据无效': 'Invalid live data', '直播间不存在': 'Live room not found', '直播间暂不可用': 'Live room is currently unavailable', '直播间编号无效': 'Invalid live room ID'},
+    es: {'地区': 'Región', '亚洲': 'Asia', 'Stripchat 亚洲直播': 'Stripchat Directos asiáticos', '中国与亚洲公开直播间': 'Salas públicas de China y Asia', '未知直播列表': 'Lista de directos desconocida', '直播请求失败': 'Error al solicitar el directo', '直播数据无效': 'Datos de directo no válidos', '直播间不存在': 'Sala de directo no encontrada', '直播间暂不可用': 'El directo no está disponible', '直播间编号无效': 'ID de directo no válido'},
+    ru: {'地区': 'Регион', '亚洲': 'Азия', 'Stripchat 亚洲直播': 'Stripchat Азиатские эфиры', '中国与亚洲公开直播间': 'Открытые эфиры из Китая и Азии', '未知直播列表': 'Неизвестная лента эфиров', '直播请求失败': 'Ошибка запроса эфира', '直播数据无效': 'Некорректные данные эфира', '直播间不存在': 'Эфир не найден', '直播间暂不可用': 'Эфир сейчас недоступен', '直播间编号无效': 'Неверный ID эфира'},
+    ar: {'地区': 'المنطقة', '亚洲': 'آسيا', 'Stripchat 亚洲直播': 'Stripchat بث آسيوي', '中国与亚洲公开直播间': 'غرف بث عامة من الصين وآسيا', '未知直播列表': 'قائمة بث غير معروفة', '直播请求失败': 'فشل طلب البث', '直播数据无效': 'بيانات البث غير صالحة', '直播间不存在': 'غرفة البث غير موجودة', '直播间暂不可用': 'البث غير متاح حالياً', '直播间编号无效': 'معرّف البث غير صالح'}
   },
-  key: 'stripchat_asia', name: 'Stripchat 亚洲直播', version: '0.0.10', minAppVersion: '0.13.6', type: 'video', category: 'live',
+  key: 'stripchat_asia', name: 'Stripchat 亚洲直播', version: '0.0.12', minAppVersion: '0.13.6', type: 'video', category: 'live',
   color: '#ff4d7d', description: '中国与亚洲公开直播间', language: 'en', homepage: 'https://zh.stripchat.com/',
   domains: ['stripchat.com'], network: {mode: 'auto', origin: 'https://zh.stripchat.com', vpnHint: true},
   imageHeaders: {Referer: 'https://zh.stripchat.com/'},
   media: {mode: 'native', scope: 'session', origin: 'https://zh.stripchat.com'},
   chat: {domains: ['websocket-sp-v6.stripchat.com']},
   idPattern: '^[1-9]\\d{5,11}$',
-  defaultFeed: 'asia', feeds: [{key: 'asia', label: '亚洲'}],
+  defaultFeed: 'asia', // This list is always Asia. The single choice tells the Web client's region selector so.
+  feeds: [{key: 'asia', label: '亚洲', options: [{key: 'region', label: '地区', default: 'asia', values: [{value: 'asia', label: '亚洲'}]}]}],
   BASE: 'https://zh.stripchat.com',
   validId(value) { const id=String(value||''); if(!/^[1-9]\d{5,11}$/.test(id)) throw Park.error('NOT_FOUND','直播间编号无效'); return id; },
   async json(path) {
@@ -93,7 +94,7 @@ Park.register({
     if (!user || String(user.id) !== id || user.isDeleted === true) throw Park.error('NOT_FOUND', '直播间不存在');
     // The Asia scope is decided by the list's language tags; single-room data often lacks country and tags, so do not re-check it, or rooms from the list could not be opened.
     if (user.status !== 'public' || user.isLive !== true || cam?.isCamAvailable !== true) {
-      throw Park.error('UNSUPPORTED', '直播间暂不可用');
+      throw Park.error('UNSUPPORTED', '直播间暂不可用', {diagnostics: {reason: 'OFFLINE'}});
     }
     return {id, user, cam};
   },

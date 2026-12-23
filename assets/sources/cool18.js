@@ -113,7 +113,7 @@
     },
     key: 'cool18',
     name: '禁忌书屋',
-    version: '0.0.13', minAppVersion: '0.9.2',
+    version: '0.0.14', minAppVersion: '0.9.2',
     type: 'novel',
     category: 'novel',
     language: 'zh',
@@ -132,6 +132,7 @@
     },
     linkPatterns: ['cool18\\.com/bbs4/index\\.php\\?[^\\s#]*?tid=([0-9]+)'],
     idPattern: '^[1-9]\\d+$',
+    rankings: [{ key: 'popular', label: '热门', category: 'novel', metric: '站内热门' }],
     defaultFeed: 'recommend',
     feeds: [
       { key: 'recommend', label: '精华' },
@@ -162,6 +163,22 @@
         app: 'forum',
         act: key === 'recommend' ? 'gold' : 'hot',
       });
+    },
+    async ranking(board, req) {
+      if (board !== 'popular') throw Park.error('CONFIG', '未知列表');
+      if (Number(req.page) > 1) return { items: [], hasNext: false };
+      const d = await doc(this, BOARD + '?app=forum&act=hot'), ranks = new Map();
+      // Pinned posts sit above the chart and can be in it too, so keep only rows the site numbers and order by its own positions.
+      for (const row of d.querySelectorAll('.rank-table tr')) {
+        const rank = /^第(\d+)位$/.exec(Park.html.text(row.querySelector('.rank-col')))?.[1];
+        const href = row.querySelector('.title-col a[href]')?.getAttribute('href');
+        if (rank && href) ranks.set(new URL(href, BOARD).searchParams.get('tid'), Number(rank));
+      }
+      const items = entries(d, false).filter(item => ranks.has(item.id))
+        .map(item => ({ ...item, workId: item.id, rank: ranks.get(item.id) }))
+        .sort((a, b) => a.rank - b.rank);
+      if (!items.length) throw Park.error('PARSE', '站点返回了无效结果');
+      return { items, hasNext: false };
     },
     async search(req) {
       return list(this, req, {

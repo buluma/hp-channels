@@ -64,7 +64,7 @@ Park.register({
     "未知直播列表": "قائمة بث غير معروفة"
   }
 },
-  key: 'cam4', name: 'CAM4', version: '0.0.12', minAppVersion: '0.13.6', type: 'video', category: 'live', language: 'en',
+  key: 'cam4', name: 'CAM4', version: '0.0.14', minAppVersion: '0.13.6', type: 'video', category: 'live', language: 'en',
   chat: {domains: ['identitytoolkit.googleapis.com', 'cam4.firebaseio.com', ...Array.from({length: 10}, (_, i) => 'cam4-' + (i + 1) + '.firebaseio.com')]},
   color: '#ff5a5f', description: '公开直播间', homepage: 'https://www.cam4.com/',
   domains: ['cam4.com'], network: {mode: 'auto', origin: 'https://www.cam4.com', vpnHint: true},
@@ -86,7 +86,7 @@ Park.register({
   item(row) {
     const id = String(row?.username || ''), cover = String(row?.preview?.poster || '');
     if (!/^[A-Za-z0-9_]{1,80}$/.test(id) || row.showType !== 'PUBLIC_SHOW') return null;
-    return {id, title: id, cover, coverAspect: 16 / 9,
+    return {id, title: id, cover, coverAspect: 16 / 9, views: Number.isFinite(row.viewers) ? row.viewers : undefined,
       url: 'https://www.cam4.com/' + id, mediaKind: 'video', chapters: null};
   },
   async list(page = 1, gender = 'female') {
@@ -107,7 +107,7 @@ Park.register({
     const id = this.validId(value), r = await this.http.get('https://www.cam4.com/rest/v1.0/profile/' + encodeURIComponent(id) + '/streamInfo', {timeout: 30000});
     if (r.status === 404) throw Park.error('NOT_FOUND', '直播间不存在'); if (!r.ok) throw Park.error('HTTP', '直播请求失败', {status: r.status});
     // An offline room answers 204 with no body.
-    if (r.status === 204) throw Park.error('UNSUPPORTED', '直播间暂无可用播放地址');
+    if (r.status === 204) throw Park.error('UNSUPPORTED', '直播间暂无可用播放地址', {diagnostics: {reason: 'OFFLINE'}});
     let d; try { d = r.json(); } catch (_) { throw Park.error('PARSE', '直播数据无效'); }
     const media = this.publicUrl(d?.cdnURL || d?.edgeURL, 'https://www.cam4.com'); if (!media) throw Park.error('UNSUPPORTED', '直播间暂无可用播放地址');
     return {id, title: id, url: 'https://www.cam4.com/' + id, cover: '', description: '', tags: [], chapters: null, mediaKind: 'video'};
@@ -160,7 +160,7 @@ Park.register({
   async videos(value) {
     const id = this.validId(value), r = await this.http.get('https://www.cam4.com/rest/v1.0/profile/' + encodeURIComponent(id) + '/streamInfo', {timeout: 30000});
     if (!r.ok) throw Park.error(r.status === 404 ? 'NOT_FOUND' : 'HTTP', r.status === 404 ? '直播间不存在' : '直播请求失败', {status: r.status});
-    if (r.status === 204) throw Park.error('UNSUPPORTED', '直播间暂无可用播放地址');
+    if (r.status === 204) throw Park.error('UNSUPPORTED', '直播间暂无可用播放地址', {diagnostics: {reason: 'OFFLINE'}});
     let d; try { d = r.json(); } catch (_) { throw Park.error('PARSE', '直播数据无效'); }
     const url = this.publicUrl(d?.cdnURL || d?.edgeURL, 'https://www.cam4.com')?.href;
     if (!url) throw Park.error('UNSUPPORTED', '直播间暂无可用播放地址');

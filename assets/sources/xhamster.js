@@ -11,7 +11,7 @@ Park.register({
     ru: {'综合成人视频，支持推荐、搜索和多清晰度播放': 'Видео для взрослых с рекомендациями, поиском и выбором качества'},
     ar: {'综合成人视频，支持推荐、搜索和多清晰度播放': 'فيديوهات للبالغين مع توصيات وبحث وخيارات جودة متعددة'},
   },
-  key: 'xhamster', name: 'xHamster', version: '0.0.5', minAppVersion: '0.13.6',
+  key: 'xhamster', name: 'xHamster', version: '0.0.7', minAppVersion: '0.13.6',
   type: 'video', category: 'adult', language: 'en', color: '#F15B2A',
   homepage: 'https://xhamster.com', description: '综合成人视频，支持推荐、搜索和多清晰度播放',
   domains: ['xhamster.com'], network: {mode: 'auto', vpnHint: true},
@@ -75,9 +75,12 @@ Park.register({
       const id = this.itemId(row.pageURL), title = typeof row.title === 'string' ? row.title.trim() : '';
       if (!id || !title || seen.has(id)) continue;
       seen.add(id);
+      // The site's own short hover clip. trailerURL is the AV1 version, which not every browser can play.
+      const clip = typeof row.trailerFallbackUrl === 'string' ? row.trailerFallbackUrl : '';
       items.push({id, title, cover: this.publicUrl(row.thumbURL || row.imageURL), coverAspect: 16 / 9,
         url: this.BASE + '/videos/' + id, duration: this.duration(row.duration),
-        views: Number.isFinite(row.views) && row.views >= 0 ? row.views : undefined});
+        views: Number.isFinite(row.views) && row.views >= 0 ? row.views : undefined,
+        previewVideo: /^https:\/\/[^?#]+\.(?:mp4|webm)\/?(?:[?#]|$)/i.test(clip) ? clip : undefined});
     }
     if (rows.length && !items.length) throw Park.error('PARSE', '成人视频详情解析失败');
     return items;
@@ -88,6 +91,9 @@ Park.register({
     return page;
   },
   async listing(url, page, search) {
+    // The site remembers the category of a visited video and then redirects every list page to that category's first page.
+    const {x_content_preference_index: category} = await this.cookies.get(this.BASE);
+    if (category && category !== 'straight') await this.cookies.set(this.BASE, {x_content_preference_index: 'straight'});
     const {data} = await this.page(url);
     const rows = search ? data.searchResult?.videoThumbProps : data.layoutPage?.videoListProps?.videoThumbProps;
     if (!Array.isArray(rows)) throw Park.error('PARSE', '成人视频详情解析失败');
