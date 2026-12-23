@@ -99,7 +99,7 @@ Park.register({
       "直播内容不符合本站点范围": "هذا البث خارج نطاق محتوى المصدر"
     }
   },
-  key: 'soop', name: 'SOOP', version: '0.0.9', minAppVersion: '0.9.2', type: 'video', category: 'live', language: 'ko',
+  key: 'soop', name: 'SOOP', version: '0.0.10', minAppVersion: '0.9.2', type: 'video', category: 'live', language: 'ko',
   color: '#0569FF', description: '韩国性感舞蹈与比基尼直播，按原站标签筛选',
   homepage: 'https://www.sooplive.co.kr/', domains: ['sooplive.co.kr', 'sooplive.com'],
   network: {mode: 'auto', origin: 'https://play.sooplive.co.kr', vpnHint: true},
@@ -136,15 +136,8 @@ Park.register({
     return tags.length ? [{namespace: 'tag', label: '标签', tags}] : [];
   },
   matchesFocus(row) {
-    // Only accept explicit tags in the real-person webcam and music/dance categories; age ratings, generic dance or keyword-stuffed titles are not enough to qualify.
-    const category = Number(row?.broad_cate_no ?? row?.CATE);
-    if (![130000, 30001].includes(category)) return false;
-    const values = row?.hash_tags ?? row?.HASH_TAGS;
-    const tags = (Array.isArray(values) ? values : []).filter(x => typeof x === 'string').map(x => x.trim());
-    const has = pattern => tags.some(tag => pattern.test(tag));
-    return has(/^(?:섹시댄스|섹시여캠|섹시남캠)$/) ||
-      (has(/^(?:여캠|남캠|신입여캠|신입남캠)$/) &&
-        (has(/^(?:비키니|란제리)$/) || (has(/^섹시$/) && has(/^댄스$/))));
+    // The site's keyword search already selects the topic, so accept every room in the real-person webcam and music/dance categories. Requiring tag combinations as well left most pages empty (HP-167).
+    return [130000, 30001].includes(Number(row?.broad_cate_no ?? row?.CATE));
   },
   item(row) {
     const id = String(row?.user_id || '') + '/' + String(row?.broad_no || '');
