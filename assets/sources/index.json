@@ -616,7 +616,7 @@
     {
       "key": "chaturbate",
       "name": "Chaturbate",
-      "version": "0.0.3",
+      "version": "0.0.4",
       "minAppVersion": "0.13.6",
       "type": "video",
       "category": "live",
@@ -647,7 +647,7 @@
     {
       "key": "soop",
       "name": "SOOP",
-      "version": "0.0.11",
+      "version": "0.0.12",
       "type": "video",
       "category": "live",
       "file": "soop.js",
@@ -667,7 +667,7 @@
     {
       "key": "sinparty",
       "name": "SinParty",
-      "version": "0.0.10",
+      "version": "0.0.11",
       "type": "video",
       "category": "live",
       "file": "sinparty.js",

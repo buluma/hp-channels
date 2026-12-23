@@ -99,7 +99,7 @@ Park.register({
       "直播内容不符合本站点范围": "هذا البث خارج نطاق محتوى المصدر"
     }
   },
-  key: 'soop', name: 'SOOP', version: '0.0.11', minAppVersion: '0.9.2', type: 'video', category: 'live', language: 'ko',
+  key: 'soop', name: 'SOOP', version: '0.0.12', minAppVersion: '0.9.2', type: 'video', category: 'live', language: 'ko',
   color: '#0569FF', description: '韩国性感舞蹈与比基尼直播，按原站标签筛选',
   homepage: 'https://www.sooplive.co.kr/', domains: ['sooplive.co.kr', 'sooplive.com'],
   network: {mode: 'auto', origin: 'https://play.sooplive.co.kr', vpnHint: true},
@@ -145,8 +145,9 @@ Park.register({
     if (!/^[A-Za-z0-9_]{1,64}\/[1-9]\d{0,11}$/.test(id) || !row?.broad_title) return null;
     if (!this.anonymous(row)) return null;
     if (!this.matchesFocus(row)) return null;
+    // The uploader is the account ID; vault uploads file recordings under it, while the nickname can change (HP-165).
     return {id, title: String(row.broad_title), cover, coverAspect: 16 / 9,
-      url: this.PLAY + id, authors: row.user_nick ? [String(row.user_nick)] : [],
+      url: this.PLAY + id, authors: row.user_nick ? [String(row.user_nick)] : [], uploader: String(row.user_id),
       views: Number(row.total_view_cnt) || 0, tags: this.tags(row.hash_tags), mediaKind: 'video', chapters: null};
   },
   page(value) { return Math.max(1, Math.floor(Number(value) || 1)); },
@@ -202,7 +203,7 @@ Park.register({
     const id = this.validId(value), channel = await this.channel(id);
     if (!channel.TITLE) throw Park.error('PARSE', '直播数据无效');
     return {id, title: String(channel.TITLE), cover: this.cover('https://liveimg.sooplive.com/m/' + channel.BNO),
-      coverAspect: 16 / 9, url: this.PLAY + id, authors: channel.BJNICK ? [String(channel.BJNICK)] : [],
+      coverAspect: 16 / 9, url: this.PLAY + id, authors: channel.BJNICK ? [String(channel.BJNICK)] : [], uploader: String(channel.BJID),
       tags: this.tags(channel.HASH_TAGS), mediaKind: 'video', chapters: null};
   },
   async chatPacket(service, body) {
