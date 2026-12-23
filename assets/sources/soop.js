@@ -99,11 +99,11 @@ Park.register({
       "直播内容不符合本站点范围": "هذا البث خارج نطاق محتوى المصدر"
     }
   },
-  key: 'soop', name: 'SOOP', version: '0.0.10', minAppVersion: '0.9.2', type: 'video', category: 'live', language: 'ko',
+  key: 'soop', name: 'SOOP', version: '0.0.11', minAppVersion: '0.9.2', type: 'video', category: 'live', language: 'ko',
   color: '#0569FF', description: '韩国性感舞蹈与比基尼直播，按原站标签筛选',
   homepage: 'https://www.sooplive.co.kr/', domains: ['sooplive.co.kr', 'sooplive.com'],
   network: {mode: 'auto', origin: 'https://play.sooplive.co.kr', vpnHint: true},
-  chat: {domains: ['*.sooplive.com:8041']},
+  chat: {domains: ['*.sooplive.com:8001', '*.sooplive.com:8041']},
   imageHeaders: {Referer: 'https://play.sooplive.co.kr/'},
   media: {mode: 'native', scope: 'session', origin: 'https://play.sooplive.co.kr'},
   idPattern: '^[A-Za-z0-9_]{1,64}/[1-9]\\d{0,11}$',
@@ -213,13 +213,14 @@ Park.register({
     const id = this.validId(value), channel = await this.channel(id);
     if (Number(channel.GRADE) > 0) throw Park.error('LOGIN_REQUIRED', '直播间需要原站认证或订阅');
     const host = String(channel.CHDOMAIN || '').toLowerCase(), room = String(channel.CHATNO || '');
-    const ticket = String(channel.FTK || '');
+    const ticket = String(channel.FTK || ''), port = Number(channel.CHPT);
     // The original site assigns nodes per room dynamically; authorization only covers fixed ports on single-level subdomains, and the business layer further constrains node names.
-    if (!/^chat-[0-9a-f]{8}\.sooplive\.com$/.test(host) || Number(channel.CHPT) !== 8040 ||
+    if (!/^chat-[0-9a-f]{8}\.sooplive\.com$/.test(host) || ![8000, 8040].includes(port) ||
         !/^[1-9]\d{0,14}$/.test(room) || ticket.length > 16384 || /[\x00-\x1f\x7f]/.test(ticket)) {
       throw Park.error('PARSE', '直播数据无效');
     }
-    return {transport: 'websocket', url: 'wss://' + host + ':8041/Websocket/' + id.split('/')[0],
+    // The site reports the plain port; its secure one is the next number. It moved from 8040 to 8000 (HP-171).
+    return {transport: 'websocket', url: 'wss://' + host + ':' + (port + 1) + '/Websocket/' + id.split('/')[0],
       headers: {Origin: 'https://play.sooplive.com', Referer: 'https://play.sooplive.com/'},
       protocols: ['chat'], binary: true, heartbeatIntervalMs: 60000,
       state: {id, room, ticket, stage: 'initial', seen: []}};
