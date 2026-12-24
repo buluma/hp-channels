@@ -10,7 +10,7 @@ Park.register({
     "ru": {"站点年龄确认未自动完成，请重试":"Автоматическое подтверждение возраста не завершено. Повторите попытку.","演员":"Исполнители","综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放":"Поиск видео для взрослых: нативное воспроизведение популярных поддерживаемых источников, веб-плеер для остальных","站点搜索表单无效":"Форма поиска на сайте недействительна","高清":"Высокое качество","标清":"Стандартное качество"},
     "ar": {"站点年龄确认未自动完成，请重试":"لم يكتمل تأكيد العمر تلقائيًا. يرجى إعادة المحاولة.","演员":"المؤدون","综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放":"بحث فيديوهات للبالغين؛ تشغيل أصلي للمصادر الشائعة المدعومة وتشغيل ويب للمصادر الأخرى","站点搜索表单无效":"نموذج البحث في الموقع غير صالح","高清":"جودة عالية","标清":"جودة قياسية"},
   },
-  key: 'ixxx', name: 'iXXX', version: '0.0.24', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#F97316',
+  key: 'ixxx', name: 'iXXX', version: '0.0.25', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#F97316',
   description: '综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放',
   homepage: 'https://www.ixxx.com', domains: ['ixxx.com'], language: 'en',
   media: {mode: 'native', scope: 'session', origin: 'https://www.ixxx.com', referrerDomains: ['abxxx.com', 'xmilf.com', 'txxx.me', 'pornl.com', 'porntop.com', 'xozilla.xxx', 'pornid.xxx', 'theyarehuge.com', 'inxxx.com', 'dafreeporn.com', 'xhand.net', 'amateur8.com', 'maturetubehere.com', 'sortporn.com', 'lesbian8.com', 'ok.xxx']},
@@ -117,12 +117,22 @@ Park.register({
     } catch (_) {}
     throw Park.error('CONFIG', '视频列表地址无效');
   },
+  // Pages are over 1 MB, mostly layout classes, and parsing them took half the wait (HP-179). Leaves out what nothing here
+  // reads: buttons, empty icons, line breaks between tags and every class but these. Text and other attributes stay as they are.
+  slim(body) {
+    const used = /(?:^|\s)(?:item-link|card|badge|pornstar-label|item-source)(?=\s|$)/g;
+    return body.replace(/<button\b[^>]*>[\s\S]*?<\/button>/g, '').replace(/<i\b[^>]*><\/i>/g, '').replace(/>\s{2,}</g, '> <')
+      .replace(/ class="([^"]*)"/g, (_, value) => {
+        const kept = value.match(used);
+        return kept ? ' class="' + kept.map(name => name.trim()).join(' ') + '"' : '';
+      });
+  },
   async request(url, form) {
     const r = form ? await this.http.post(url, {form, readOnly: true, timeout: 30000}) : await this.http.get(url, {timeout: 30000});
     if (!r.ok) throw Park.error('HTTP', '成人视频请求失败');
     const finalUrl = Park.url.response(this, r, url);
     if (r.body.length > 4 * 1024 * 1024) throw Park.error('PARSE', '影片页面过大');
-    const doc = Park.html.parse(r.body);
+    const doc = Park.html.parse(this.slim(r.body));
     if (doc.querySelector(this.network.confirmation.selector)) {
       const cookies = await this.cookies.get(this.BASE + '/');
       if (!cookies.splashPageAccepted || doc.querySelector('#age-verification[open], #age-verification:not(dialog)')) {
@@ -182,12 +192,18 @@ Park.register({
     if (page > 1 && !req.cursor) throw Park.error('CONFIG', '请按顺序加载视频列表');
     let result;
     if (page === 1) {
-      const home = await this.request(this.BASE + '/');
-      const form = home.doc.querySelector('form input[name="search_query[query]"]')?.closest('form');
-      let action;
-      try { action = new URL(form?.getAttribute('action'), home.url); } catch (_) {}
-      if (!form || !action) throw Park.error('PARSE', '站点搜索表单无效');
-      result = await this.request(action.href, {'search_query[query]': keyword});
+      const send = action => this.request(action, {'search_query[query]': keyword});
+      try { result = await send(this.BASE + '/searching/by-form'); }
+      catch (error) {
+        if (error.code !== 'HTTP') throw error;
+        // The form has moved: read its address from the home page.
+        const home = await this.request(this.BASE + '/');
+        const form = home.doc.querySelector('form input[name="search_query[query]"]')?.closest('form');
+        let action;
+        try { action = new URL(form?.getAttribute('action'), home.url); } catch (_) {}
+        if (!form || !action) throw Park.error('PARSE', '站点搜索表单无效');
+        result = await send(action.href);
+      }
     } else {
       result = await this.request(this.pageUrl(req.cursor, 'search'));
     }
