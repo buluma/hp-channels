@@ -9,7 +9,7 @@ Park.register({
     "ru": {"竖屏短视频推荐，支持连续播放和搜索": "Рекомендации вертикальных видео с непрерывным просмотром и поиском"},
     "ar": {"竖屏短视频推荐，支持连续播放和搜索": "اقتراحات مقاطع عمودية تدعم التشغيل المتواصل والبحث"},
   },
-  key: 'tikporn', name: 'Tik.porn', version: '0.0.13', minAppVersion: '0.13.6', type: 'video', category: 'shortvideo',
+  key: 'tikporn', name: 'Tik.porn', version: '0.0.14', minAppVersion: '0.13.6', type: 'video', category: 'shortvideo',
   color: '#FF427B', description: '竖屏短视频推荐，支持连续播放和搜索', language: 'en',
   homepage: 'https://tik.porn/', domains: ['tik.porn'],
   network: {mode: 'browser', origin: 'https://tik.porn', vpnHint: true},
@@ -76,7 +76,9 @@ Park.register({
     const keyword = String(req.keyword || '').trim(), page = Math.max(1, Math.floor(Number(req.page) || 1));
     if (!keyword) return {items: [], page: 1, hasNext: false};
     // The home page removes page=1 after loading, so use the canonical address directly to keep the host from waiting on a rewritten navigation address.
-    const path = '/?s=' + encodeURIComponent(keyword) + (page > 1 ? '&page=' + page : '');
+    // It also rewrites capitals, spaces and percent codes, so send the search in the form the site keeps (HP-164).
+    const term = new URLSearchParams({s: keyword.toLowerCase().replace(/\s+/g, ' ')}).toString().toLowerCase();
+    const path = '/?' + term + (page > 1 ? '&page=' + page : '');
     let data = (await this.page(path)).initialVideoResults;
     // Server-side rendering occasionally returns null. Reload the same public search page only once; an empty array is a valid result.
     if (data === null) data = (await this.page(path)).initialVideoResults;

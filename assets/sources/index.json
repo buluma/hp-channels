@@ -456,7 +456,7 @@
     {
       "key": "tikporn",
       "name": "Tik.porn",
-      "version": "0.0.13",
+      "version": "0.0.14",
       "type": "video",
       "category": "shortvideo",
       "file": "tikporn.js",
