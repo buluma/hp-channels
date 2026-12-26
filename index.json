@@ -1,1969 +1,1208 @@
 {
-  "name": "HentaiPark 官方源",
+  "name": "HentaiPark official sources",
   "apiVersion": 2,
   "sources": [
     {
       "key": "chub",
       "name": "Chub AI",
-      "version": "0.0.4",
-      "description": "角色卡与世界书",
+      "version": "0.0.5",
+      "description": "Character cards and lorebooks",
       "category": "tavern",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/chub.js",
-      "sha256": "28b2d343522e2cde3ae1806841378fc4ee4833a1b17ba2844535d5ba262bd18e",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/chub.js",
+      "sha256": "7f072d90d93b02bf4b1f2a7bc8d0d2ad561a13918c68b1e0246ed550e6e442ce",
       "apiVersion": 2,
       "minAppVersion": "0.14.0"
     },
     {
       "key": "character_tavern",
       "name": "Character Tavern",
-      "version": "0.0.4",
-      "description": "角色卡",
+      "version": "0.0.5",
+      "description": "Character cards",
       "category": "tavern",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/character_tavern.js",
-      "sha256": "46aa92303d41bdfe5c1601beebb8aae7ad2c205ebd75a092f13290176e168858",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/character_tavern.js",
+      "sha256": "24fe2fcf058d8c93bd89e6b13c4f1b34a939d821aff7c974328dda16425925cf",
       "apiVersion": 2,
       "minAppVersion": "0.14.0"
     },
     {
       "key": "risu_realm",
       "name": "RisuRealm",
-      "version": "0.0.8",
-      "description": "匿名角色卡与世界书",
+      "version": "0.0.9",
+      "description": "Anonymous character cards and lorebooks",
       "category": "tavern",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/risu_realm.js",
-      "sha256": "36f0505b7cf1f5527eb9119ce71cc6b780a22c460153cb8792057047bf7a2a9f",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/risu_realm.js",
+      "sha256": "3cb9f626d71165169b9130e7b617ba20f582294d9f622714c525c5a93240c19e",
       "apiVersion": 2,
       "minAppVersion": "0.14.0"
     },
     {
       "key": "hentaiasmr",
       "name": "Hentai ASMR",
-      "version": "0.0.6",
-      "description": "中文配音与汉化同人音声，支持多轨字幕",
+      "version": "0.0.7",
+      "description": "Chinese voice works and translated doujin audio with multi-track subtitles",
       "category": "asmr",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/hentaiasmr.js",
-      "sha256": "b4fdd919d0400134bc1ce0a3946629569d0ddfd01f8b9123dc5a2782aed9aa89",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/hentaiasmr.js",
+      "sha256": "8ad12fab0347d5c0c396d30661327eb9203159db22b9beb6df15b4f495fe01c7",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "asmrhoney",
       "name": "ASMRHoney",
-      "version": "0.0.6",
-      "description": "中文与多语 ASMR 音视频，支持创作者和标签筛选",
+      "version": "0.0.7",
+      "description": "Chinese and multilingual ASMR audio and video with creator and tag filters",
       "category": "asmr",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/asmrhoney.js",
-      "sha256": "e1f1d1bc7797b49c1b4f84824ab051a8afea2861d8ce6b9be73e63f7741f2651",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/asmrhoney.js",
+      "sha256": "23edede9400731358f9caf6be9baa21197b182a8e8ba59ba2c0b3d2d0e17704d",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "literotica_audio",
       "name": "Literotica Audio",
-      "version": "0.0.5",
-      "description": "英语原创音声与有声故事，支持排行和搜索",
+      "version": "0.0.6",
+      "description": "Original English audio and narrated stories with rankings and search",
       "category": "asmr",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/literotica_audio.js",
-      "sha256": "e96b418a46b794bec080223d7b0f11cc00021c20a2e1d702a10607d9eb5894d6",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/literotica_audio.js",
+      "sha256": "f2403eddda6d0115a918b94738f188e6eb354b9f7fd2e89d2c707c9d3cf228ac",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "jasmr",
       "name": "JASMR",
-      "version": "0.0.5",
-      "description": "日语同人音声与视频，外挂字幕暂不可用",
+      "version": "0.0.6",
+      "description": "Japanese voice works and videos; external subtitles are unavailable",
       "category": "asmr",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/jasmr.js",
-      "sha256": "27571adf787a8815445230e3554e1cb924463c92ee1a59c1e48ebdd2e81225ef",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/jasmr.js",
+      "sha256": "f31fe721a4f18d13f10aa249f1fb676ac200359f3b229dd4364c3756a270888c",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "asmrgay",
       "name": "ASMR Gay",
-      "version": "0.0.4",
-      "description": "中文及汉化音声归档，支持多层目录与搜索",
+      "version": "0.0.5",
+      "description": "Chinese and translated voice archive with folders and search",
       "category": "asmr",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/asmrgay.js",
-      "sha256": "6aa64b180fd37d559bcc16e20541c3f06021bff34dea5299eef91b342891e9ca",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/asmrgay.js",
+      "sha256": "bd8fe85f945f7c18f3d4af7dc02c778cb70770c28a25ff98f6ab07b6c547df9c",
       "apiVersion": 2,
       "minAppVersion": "0.13.3"
     },
     {
       "key": "asmrmoon",
       "name": "ASMR Moon",
-      "version": "0.0.4",
-      "description": "中文、日韩与英语音声归档，支持多层目录与搜索",
+      "version": "0.0.5",
+      "description": "Chinese, Japanese, Korean and English voice archive with folders and search",
       "category": "asmr",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/asmrmoon.js",
-      "sha256": "9f2a4039cd8b910594bae192ad09eb375bd6a9575bd5b75afa9436937406f362",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/asmrmoon.js",
+      "sha256": "ac1f94497524cdf99f97e92713c41923193dbace0fa6a70b8982330bf9ecf679",
       "apiVersion": 2,
       "minAppVersion": "0.13.3"
     },
     {
       "key": "eroasmr",
       "name": "EroASMR",
-      "version": "0.0.4",
-      "description": "真人 ASMR 视频，支持浏览和搜索",
+      "version": "0.0.5",
+      "description": "Browse and search live-action ASMR videos",
       "category": "asmr",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/eroasmr.js",
-      "sha256": "ab6d724e9c90ed08943c3d71ef55c3cc72a6f4454cd394d9a220ce32cf92c725",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/eroasmr.js",
+      "sha256": "138d3f2696881b8dc11668bbf890561be209f35407f55594e20e6a3b8949f2a2",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "feedheiliao",
-      "name": "黑料网",
-      "version": "0.0.14",
-      "description": "吃瓜图文，支持分类、标签、搜索与视频",
-      "i18n": {
-        "zh-Hant": {
-          "黑料网": "黑料網"
-        },
-        "ja": {
-          "黑料网": "黒料網"
-        },
-        "ko": {
-          "黑料网": "헤이랴오"
-        },
-        "en": {
-          "黑料网": "Heiliao"
-        },
-        "es": {
-          "黑料网": "Heiliao"
-        },
-        "ru": {
-          "黑料网": "Heiliao"
-        },
-        "ar": {
-          "黑料网": "Heiliao"
-        }
-      },
+      "name": "Heiliao",
+      "version": "0.0.15",
+      "description": "Gossip articles with images, categories, tags, search and video",
       "category": "feed",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/feedheiliao.js",
-      "sha256": "f22ce8b3fb1b6c58d289d95edf76988f030d99305b4593fbbc6e1069f745174f",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/feedheiliao.js",
+      "sha256": "fb531c7ae634ccc9caeaf40a5b8398f652870a7bf5fba06179c7e34e194f7ffb",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "feedmrds",
-      "name": "每日大赛",
-      "version": "0.0.14",
-      "description": "吃瓜图文，支持分类、标签、搜索与视频",
-      "i18n": {
-        "zh-Hant": {
-          "每日大赛": "每日大賽"
-        },
-        "ja": {
-          "每日大赛": "毎日大賽"
-        },
-        "ko": {
-          "每日大赛": "매일대회"
-        },
-        "en": {
-          "每日大赛": "MRDS"
-        },
-        "es": {
-          "每日大赛": "MRDS"
-        },
-        "ru": {
-          "每日大赛": "MRDS"
-        },
-        "ar": {
-          "每日大赛": "MRDS"
-        }
-      },
+      "name": "MRDS",
+      "version": "0.0.15",
+      "description": "Gossip articles with images, categories, tags, search and video",
       "category": "feed",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/feedmrds.js",
-      "sha256": "cf52e8e0caa053f707608bdf42292852cc501624c408841e74b7db9f8cb8b112",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/feedmrds.js",
+      "sha256": "f851dc81a1f2936a08379665095846155e36c30b3cd15724f1e0de36cd3bee21",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "feed51cg",
-      "name": "51吃瓜网",
-      "version": "0.0.14",
-      "description": "吃瓜图文，支持分类、标签、搜索与视频",
-      "i18n": {
-        "zh-Hant": {
-          "51吃瓜网": "51吃瓜網"
-        },
-        "ja": {
-          "51吃瓜网": "51吃瓜網"
-        },
-        "ko": {
-          "51吃瓜网": "51CG"
-        },
-        "en": {
-          "51吃瓜网": "51CG"
-        },
-        "es": {
-          "51吃瓜网": "51CG"
-        },
-        "ru": {
-          "51吃瓜网": "51CG"
-        },
-        "ar": {
-          "51吃瓜网": "51CG"
-        }
-      },
+      "name": "51CG",
+      "version": "0.0.15",
+      "description": "Gossip articles with images, categories, tags, search and video",
       "category": "feed",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/feed51cg.js",
-      "sha256": "f5d2f64ac0291aaa43cb542130ceee157a0a71fec6fcb1d297f5d7a5208e19bf",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/feed51cg.js",
+      "sha256": "3a8b887802b3e78380e1f0319c3e04f34082ceccf043d9e9667549880d92f567",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "pixibb",
       "name": "PixiBB",
-      "version": "0.0.13",
-      "description": "Cosplay 与写真图集，支持推荐、分类与搜索",
-      "i18n": {
-        "zh-Hant": {
-          "PixiBB": "PixiBB"
-        },
-        "ja": {
-          "PixiBB": "PixiBB"
-        },
-        "ko": {
-          "PixiBB": "PixiBB"
-        },
-        "en": {
-          "PixiBB": "PixiBB"
-        },
-        "es": {
-          "PixiBB": "PixiBB"
-        },
-        "ru": {
-          "PixiBB": "PixiBB"
-        },
-        "ar": {
-          "PixiBB": "PixiBB"
-        }
-      },
+      "version": "0.0.14",
+      "description": "Cosplay and photo galleries with recommendations, categories and search",
       "category": "gallery",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/pixibb.js",
-      "sha256": "96e861d850a1e97e9498f35b71aab34a7961a0b64d40fcfd5908d4806fb66c76",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/pixibb.js",
+      "sha256": "1db33c2f682685eb12698f7724c5462f528ed008a2a46a0339cb467380a5029e",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
     },
     {
       "key": "xiuren",
-      "name": "秀人网",
-      "version": "0.0.12",
-      "description": "工作室写真图集，支持热门、模特搜索与整套阅读",
-      "i18n": {
-        "zh-Hant": {
-          "秀人网": "秀人網"
-        },
-        "ja": {
-          "秀人网": "秀人網"
-        },
-        "ko": {
-          "秀人网": "슈런"
-        },
-        "en": {
-          "秀人网": "XiuRen"
-        },
-        "es": {
-          "秀人网": "XiuRen"
-        },
-        "ru": {
-          "秀人网": "XiuRen"
-        },
-        "ar": {
-          "秀人网": "XiuRen"
-        }
-      },
+      "name": "XiuRen",
+      "version": "0.0.13",
+      "description": "Studio photo galleries with popular works, model search and full-set viewing",
       "category": "gallery",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/xiuren.js",
-      "sha256": "b4a8f5d90435ad1fa2673a2bcbaf8cc1e79d5b184c5c82c16f2218ca2af58e53",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/xiuren.js",
+      "sha256": "cfa55c6e9246d2279c8e014c4cf393d14993c18ef35c18e8e0a75da5f07202dc",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
     },
     {
       "key": "pornpics",
       "name": "PornPics",
-      "version": "0.0.15",
-      "description": "国际写真图集，支持评分榜、热门、搜索与整套原图阅读",
+      "version": "0.0.16",
+      "description": "Photo galleries with ratings, popular lists, search and full original-image sets",
       "category": "gallery",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/pornpics.js",
-      "sha256": "e2a44288e6e64462f4308297e9119df7aad307df1db9ebe9b4fc78fbcaf26238",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/pornpics.js",
+      "sha256": "1a53f1a59f83a8e075d57849ff30a6e124ea566f99b4b0aaa1536af2f648adf3",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
     },
     {
       "key": "cosplaytele",
       "name": "CosplayTele",
-      "version": "0.0.10",
-      "description": "Cosplay 写真图集，支持热门、角色搜索与整套阅读",
-      "i18n": {
-        "zh-Hant": {
-          "CosplayTele": "CosplayTele"
-        },
-        "ja": {
-          "CosplayTele": "CosplayTele"
-        },
-        "ko": {
-          "CosplayTele": "CosplayTele"
-        },
-        "en": {
-          "CosplayTele": "CosplayTele"
-        },
-        "es": {
-          "CosplayTele": "CosplayTele"
-        },
-        "ru": {
-          "CosplayTele": "CosplayTele"
-        },
-        "ar": {
-          "CosplayTele": "CosplayTele"
-        }
-      },
+      "version": "0.0.11",
+      "description": "Cosplay galleries with popular works, character search and full-set viewing",
       "category": "gallery",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/cosplaytele.js",
-      "sha256": "76fd78d2c60867cd80672ea03ba2f96f4d5fb5c140334c6d392ad7b3879897ce",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/cosplaytele.js",
+      "sha256": "7940eb3c88b02d96c350b9f90911704e2b315eccf2d3b7cae4b6d46e18e5371c",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
     },
     {
       "key": "nudecosplay",
       "name": "NudeCosplay",
-      "version": "0.0.10",
-      "description": "Cosplay 写真图集，支持总热门、月热门与周热门",
-      "i18n": {
-        "zh-Hant": {
-          "NudeCosplay": "NudeCosplay"
-        },
-        "ja": {
-          "NudeCosplay": "NudeCosplay"
-        },
-        "ko": {
-          "NudeCosplay": "NudeCosplay"
-        },
-        "en": {
-          "NudeCosplay": "NudeCosplay"
-        },
-        "es": {
-          "NudeCosplay": "NudeCosplay"
-        },
-        "ru": {
-          "NudeCosplay": "NudeCosplay"
-        },
-        "ar": {
-          "NudeCosplay": "NudeCosplay"
-        }
-      },
+      "version": "0.0.11",
+      "description": "Cosplay galleries with all-time, monthly and weekly popular works",
       "category": "gallery",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/nudecosplay.js",
-      "sha256": "0c33f442d5fdbdc041db1fb613b449d6bcb6ab124b316eebb968ccfe2faa7f34",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/nudecosplay.js",
+      "sha256": "ae06aa9deb919b6a6c67719fbef9602d160407a69ffa26eea7f07e0ac38f55e6",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
     },
     {
       "key": "danbooru",
       "name": "Danbooru",
-      "version": "0.0.9",
-      "description": "二次元图片图集，保留站内安全、擦边与 R18 分级",
+      "version": "0.0.10",
+      "description": "Illustration galleries preserving the original general, sensitive and R18 ratings",
       "category": "illustration",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/danbooru.js",
-      "sha256": "4e43bc7c4aec8875b4ae5cfd49fa026e74b48eb378ee7fa452aa45bac767f25c",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/danbooru.js",
+      "sha256": "729cb6315ec7644471db1f1478494a60aa784a2c0fc08927a22063ad8738f6ae",
       "apiVersion": 2,
       "minAppVersion": "0.10.5"
     },
     {
       "key": "yandere",
       "name": "yande.re",
-      "version": "0.0.12",
-      "description": "成人插画图库，支持评分排序、搜索与原图",
+      "version": "0.0.13",
+      "description": "Adult illustration gallery with score sorting, search and originals",
       "category": "illustration",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/yandere.js",
-      "sha256": "9b5040725dffb1b461b6a9c6bcf4b97ecec8a67a0415eeffc8f310d1e2e473fb",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/yandere.js",
+      "sha256": "042694b946e8ee24021f6506d63a48491817b2bc51b8310775bfda6ae0cc7529",
       "apiVersion": 2,
       "minAppVersion": "0.10.5"
     },
     {
       "key": "gelbooru",
       "name": "Gelbooru",
-      "version": "0.0.14",
-      "description": "成人美图画廊，支持评分排序、搜索与原图",
+      "version": "0.0.15",
+      "description": "Adult image gallery with score sorting, search and originals",
       "category": "illustration",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/gelbooru.js",
-      "sha256": "8d011fe1d3c8396c47366d83055ca651bee8759790bf59f80c78dcc5e45884d7",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/gelbooru.js",
+      "sha256": "628889bb8a5ac9a77812a8b0feb78fd20c9806f5301abd5ab171f4d0439d61f5",
       "apiVersion": 2,
       "minAppVersion": "0.10.5"
     },
     {
       "key": "ehentai",
       "name": "E-Hentai",
-      "version": "0.0.27",
-      "description": "历史最悠久的画廊站，标签体系完善；登录后可切换里站 ExHentai",
+      "version": "0.0.28",
+      "description": "A long-established gallery site with extensive tags; sign in to switch to ExHentai if your account has access",
       "category": "doujin",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/ehentai.js",
-      "sha256": "9a1dea3fbd948b7082ff0dfad3852ef4fb95d5de600a8fd202658d43fa52dd56",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/ehentai.js",
+      "sha256": "205522604b97e3f7391b01e09398b2aba5e88f1ac732966b8ae8b759be44c934",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "jm",
-      "name": "禁漫天堂",
-      "version": "0.0.19",
-      "description": "中文本子与韩漫资源丰富，支持连载分话、自动切换线路与图片还原",
-      "i18n": {
-        "zh-Hant": {
-          "禁漫天堂": "禁漫天堂"
-        },
-        "ja": {
-          "禁漫天堂": "JMComic"
-        },
-        "ko": {
-          "禁漫天堂": "JMComic"
-        },
-        "en": {
-          "禁漫天堂": "JMComic"
-        },
-        "es": {
-          "禁漫天堂": "JMComic"
-        },
-        "ru": {
-          "禁漫天堂": "JMComic"
-        },
-        "ar": {
-          "禁漫天堂": "JMComic"
-        }
-      },
+      "name": "JMComic",
+      "version": "0.0.20",
+      "description": "Chinese subtitles and Korean comics are rich in resources, supporting serialization, automatic line switching and picture restoration.",
       "category": "doujin",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/jm.js",
-      "sha256": "37ac6fb17db61a944b5c196946659ed85d9f8463b36ef0450a2e7f4016d9f99a",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/jm.js",
+      "sha256": "2e342af93bb8ea2c23015e65432f56702e6d32b937123d0dcb99cd5319380e52",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
     },
     {
       "key": "nhentai",
       "name": "nhentai",
-      "version": "0.0.15",
-      "description": "海量同人志，官方 API，支持标签语法与语言过滤",
+      "version": "0.0.16",
+      "description": "Massive doujinshi, official API, supports tag syntax and language filtering",
       "category": "doujin",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/nhentai.js",
-      "sha256": "4e93ae5d55f255d82ae1b7c6170abf5e4828a7fbefdd9fe2380c94906def8ff9",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/nhentai.js",
+      "sha256": "b99b9239260edf9119057797f8041332a81b1bf85245b5e7cf76329f08be0bba",
       "apiVersion": 2,
       "minAppVersion": "0.10.5"
     },
     {
       "key": "wnacg",
-      "name": "绅士漫画",
-      "version": "0.0.10",
-      "description": "汉化漫画与图集，支持多话合集和自动切换线路",
-      "i18n": {
-        "zh-Hant": {
-          "绅士漫画": "紳士漫畫"
-        },
-        "ja": {
-          "绅士漫画": "紳士漫画"
-        },
-        "ko": {
-          "绅士漫画": "WNACG"
-        },
-        "en": {
-          "绅士漫画": "WNACG"
-        },
-        "es": {
-          "绅士漫画": "WNACG"
-        },
-        "ru": {
-          "绅士漫画": "WNACG"
-        },
-        "ar": {
-          "绅士漫画": "WNACG"
-        }
-      },
+      "name": "WNACG",
+      "version": "0.0.11",
+      "description": "Chinese-translated comics and galleries, with multi-chapter collections and automatic server switching",
       "category": "doujin",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/wnacg.js",
-      "sha256": "9271432903e8d8fe72efde0e6964cd1532cafd3165548356358c350ece018af5",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/wnacg.js",
+      "sha256": "3648da1c9e91803b61d9a58ed24d6c1da8ee943c424be57b1cf7c50eddf67be1",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
     },
     {
       "key": "pica",
-      "name": "哔咔漫画",
-      "version": "0.0.17",
-      "description": "分区丰富的老牌漫画社区，支持多话连载（需要账号）",
-      "i18n": {
-        "zh-Hant": {
-          "哔咔漫画": "嗶咔漫畫"
-        },
-        "ja": {
-          "哔咔漫画": "PicACG"
-        },
-        "ko": {
-          "哔咔漫画": "PicACG"
-        },
-        "en": {
-          "哔咔漫画": "PicACG"
-        },
-        "es": {
-          "哔咔漫画": "PicACG"
-        },
-        "ru": {
-          "哔咔漫画": "PicACG"
-        },
-        "ar": {
-          "哔咔漫画": "PicACG"
-        }
-      },
+      "name": "PicACG",
+      "version": "0.0.18",
+      "description": "A well-established comic community with rich partitions, supporting multi-chapter serialization (account required)",
       "category": "doujin",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/pica.js",
-      "sha256": "ab2d1b543143a5ec592cb35d0a5f27a0b283f7bd987692c72772fdee86d27961",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/pica.js",
+      "sha256": "9e441da14784a1dbfad527da33ffc9a0f1d68fd21a8005fb923b5b1b0874e519",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
     },
     {
       "key": "hanime1",
       "name": "Hanime1",
-      "version": "0.0.14",
-      "description": "里番、泡面番与 3D 动画，支持多清晰度在线播放与下载",
+      "version": "0.0.15",
+      "description": "Ripa, instant noodles and 3D animation support multi-definition online playback and downloading",
       "category": "anime",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/hanime1.js",
-      "sha256": "70bc0914b4f582fc8b72bcf9ebf342c265d7fa53a9d5dfde5323f78706a5df5b",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/hanime1.js",
+      "sha256": "57be32864385de7376b7a0d651894e8c9b7872ff295363e41b795786fddf6b99",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "hanime",
       "name": "Hanime.tv",
-      "version": "0.0.12",
-      "description": "里番目录、排行与搜索；支持应用内多清晰度播放",
+      "version": "0.0.13",
+      "description": "Anime catalog, rankings and search; supports in-app playback with multiple qualities",
       "category": "anime",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/hanime.js",
-      "sha256": "dcf368c7fa5a000d1ab4ce7664b5889979189e74af057b5c6ef7faa1c0bcdbf2",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/hanime.js",
+      "sha256": "87da796ae6a6472d9e6696b54b2f674a9ef62f86160e8c4f759c05ae33972270",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "rule34video",
       "name": "Rule34Video",
-      "version": "0.0.14",
-      "description": "同人动画与游戏角色短片，支持评分榜、搜索和多清晰度 MP4",
+      "version": "0.0.15",
+      "description": "Fan animations and game character clips with ratings, search and multiple MP4 qualities",
       "category": "anime",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/rule34video.js",
-      "sha256": "3d0d76f0de53e732879858791af254737d6beca4fef15dc296d7ae2820a38334",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/rule34video.js",
+      "sha256": "7dfd27a51d20e5aa48cdbc71cc5ad59baaee253360aa4cee00fa25c82fd83d12",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "iwara",
       "name": "Iwara",
-      "version": "0.0.9",
-      "description": "动画与创作视频，支持搜索、分级与多清晰度播放",
+      "version": "0.0.10",
+      "description": "Animated and creator videos with search, ratings and multi-quality playback",
       "category": "anime",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/iwara.js",
-      "sha256": "bfbcd89e1e80011a6f297347eefb8d97ea01881bc87bd5bd2b4faaa3a08e9b1d",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/iwara.js",
+      "sha256": "b1cd1082bc1941a71a50bdb94d4f2d89d9ac62e5dd217f4463418e3d9dd92417",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "hentaihaven",
       "name": "HentaiHaven",
-      "version": "0.0.7",
-      "description": "里番目录、搜索与 HLS 播放",
+      "version": "0.0.8",
+      "description": "Anime catalog, search and HLS playback",
       "category": "anime",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/hentaihaven.js",
-      "sha256": "d1b846d443caddffec1ffd086bbf3bfb76b66abebcfaef359d55d9e5e619db82",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/hentaihaven.js",
+      "sha256": "5e2dc595da2096c4c8c98fab8af7edf78bb1f7301f61fc8e7eec84a45e50bcd9",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "missav",
       "name": "MissAV",
-      "version": "0.0.18",
-      "description": "真人成人视频，支持多清晰度播放与安卓离线下载",
+      "version": "0.0.19",
+      "description": "Live-action adult videos with multiple playback resolutions and Android offline downloads",
       "category": "jav",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/missav.js",
-      "sha256": "0a2134e78260ea189323dfdad6fef4a99fbe002e5bafa165a5d9d8c63a22930f",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/missav.js",
+      "sha256": "def9e549e320fa9cd04e467d28ddd40d2d2c6067d2cdec83643ff8ad449343d4",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "jable",
       "name": "JableTV",
-      "version": "0.0.13",
-      "description": "JAV 视频，支持热门、搜索与 HLS 播放",
+      "version": "0.0.14",
+      "description": "JAV videos with popular feeds, search and HLS playback",
       "category": "jav",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/jable.js",
-      "sha256": "ecee94e00c24b42e9831b5bbfcdd2ae31f46905113e82618141dae206d58d65c",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/jable.js",
+      "sha256": "392a215878fbbf5fec9d16be15f4067edaa7f287559d41b5dd55ef4d03e07927",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "av123",
       "name": "123AV",
-      "version": "0.0.16",
-      "description": "JAV 视频，支持推荐、热门、搜索与 HLS 播放",
+      "version": "0.0.17",
+      "description": "JAV videos with recommendations, popular lists, search and HLS playback",
       "category": "jav",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/av123.js",
-      "sha256": "988d7243cea79afa08ef9b2b99a95129bb59869ac1251f7b8fb0c1dca7450527",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/av123.js",
+      "sha256": "9ab5976cc609c26ecb2ebed0a67384c89532b7dd62814c02af5a7cd588194195",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "supjav",
       "name": "SupJav",
-      "version": "0.0.15",
-      "description": "JAV 视频，支持热门、搜索与多线路播放",
+      "version": "0.0.16",
+      "description": "JAV videos with popular feeds, search and multi-server playback",
       "category": "jav",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/supjav.js",
-      "sha256": "155d1bb4f723467759f34be1c04c53cc7e0c4e301d6533dcf57e65e55a05d72d",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/supjav.js",
+      "sha256": "c497ff1cf921012cafb270ed1ce762aa2c0b776008ba4428df4f3fcf042b7a26",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
     },
     {
       "key": "pornhub",
       "name": "Pornhub",
-      "version": "0.0.18",
-      "description": "综合成人视频，支持推荐、搜索和多清晰度播放",
+      "version": "0.0.22",
+      "description": "Adult videos with recommendations, search and multiple playback qualities",
       "category": "adult",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/pornhub.js",
-      "sha256": "54b731870a65e7e5e5fd2ab8950af2d2cd01e714d713db86c9fe1b0547e7b292",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/pornhub.js",
+      "sha256": "9f167d6fe21a12ada52ad420ab6d8710894f8b0fbc600077fc993daf5f75b2cf",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "xvideos",
       "name": "XVideos",
-      "version": "0.0.16",
-      "description": "综合成人视频，支持排行、搜索和高清播放",
+      "version": "0.0.17",
+      "description": "Adult videos with rankings, search and high-quality playback",
       "category": "adult",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/xvideos.js",
-      "sha256": "b931cf18aad140459e18cdec6e8d1e6207ccf1e77e16de42a74789a5847ccbb5",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/xvideos.js",
+      "sha256": "2dd7b92ecfa449dec59cf0bdf50d902f77bbc80f9d1d6bae87d45da68eb87731",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "xhamster",
       "name": "xHamster",
-      "version": "0.0.7",
-      "description": "综合成人视频，支持推荐、搜索和多清晰度播放",
+      "version": "0.0.8",
+      "description": "Adult videos with recommendations, search and multiple playback qualities",
       "category": "adult",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/xhamster.js",
-      "sha256": "29488e863cf03e0294bd0af960692ebd5a1918900ac2dffa91017d812191f805",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/xhamster.js",
+      "sha256": "57f8391f677aef2a104f380a176c4001d9b7ecaa441405600a3598195507f9fa",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "porn91",
-      "name": "91视频",
-      "version": "0.0.17",
-      "description": "成人视频社区，支持推荐、搜索和原画播放",
-      "i18n": {
-        "zh-Hant": {
-          "91视频": "91視頻"
-        },
-        "ja": {
-          "91视频": "91porn"
-        },
-        "ko": {
-          "91视频": "91porn"
-        },
-        "en": {
-          "91视频": "91porn"
-        },
-        "es": {
-          "91视频": "91porn"
-        },
-        "ru": {
-          "91视频": "91porn"
-        },
-        "ar": {
-          "91视频": "91porn"
-        }
-      },
+      "name": "91porn",
+      "version": "0.0.18",
+      "description": "Adult video community with recommendations, search and original-quality playback",
       "category": "adult",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/porn91.js",
-      "sha256": "f21479ee3c6afdd4febf4880ad9ba2f52005e15be53866a353e0b21dd458d046",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/porn91.js",
+      "sha256": "25071e6cec486544eae6a483e058717681b5a5639ef2763214454cefb9c7cee9",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "spankbang",
       "name": "SpankBang",
-      "version": "0.0.17",
-      "description": "综合成人视频，支持推荐、搜索与多清晰度MP4；可能需浏览器确认",
+      "version": "0.0.18",
+      "description": "Adult videos with recommendations, search and multiple MP4 qualities; site verification runs in the background",
       "category": "adult",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/spankbang.js",
-      "sha256": "f0f35980add8016b62d41d98335808e1800ea451623dba38f0688763152dd709",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/spankbang.js",
+      "sha256": "dbbd1ae4d5db16e6b8405c63e0ca1f8c2f0cece8cb3bd68dada1d4e7c53a1804",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "eporner",
       "name": "Eporner",
-      "version": "0.0.13",
-      "description": "成人视频目录、搜索与多清晰度 MP4",
+      "version": "0.0.14",
+      "description": "Adult video catalog, search and multi-quality MP4",
       "category": "adult",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/eporner.js",
-      "sha256": "01f2892cb22cac086e5dcba31400a7c52bbf14f55637402646d4a4cd9c3db220",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/eporner.js",
+      "sha256": "35b455f11774d8cb809253128aeb6ca03c5351a9ddacf16c8f87ab646822da7c",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "thumbzilla",
       "name": "Thumbzilla",
-      "version": "0.0.15",
-      "description": "成人视频，支持热门、搜索和多清晰度 MP4 播放",
+      "version": "0.0.16",
+      "description": "Adult videos with popular lists, search and multi-quality MP4 playback",
       "category": "adult",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/thumbzilla.js",
-      "sha256": "ab423fd8bea5947056aab95ad3d09e8cd518f4299a8342449e2b79fc52057465",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/thumbzilla.js",
+      "sha256": "6a6d72eb61ecfd89b4ae126e0cb50f747d5f9c40151102144adfe84e027b4ce6",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "ixxx",
       "name": "iXXX",
-      "version": "0.0.25",
-      "description": "综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放",
+      "version": "0.0.26",
+      "description": "Adult video search; native playback for supported popular providers, web playback for others",
       "category": "adult",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/ixxx.js",
-      "sha256": "4b1fa57caf8904b6fcaae8a28e66ca184e8b439975594bacf077f79a15312355",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/ixxx.js",
+      "sha256": "018968adbb99b35f1558f3ddcf4cc4d2232856fb9edef6b3837e52d76c7d5a1b",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "tubesafari",
       "name": "TubeSafari",
-      "version": "0.0.13",
-      "description": "综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放",
+      "version": "0.0.14",
+      "description": "Adult video search; native playback for supported popular providers, web playback for others",
       "category": "adult",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/tubesafari.js",
-      "sha256": "2a96a3e454035885ad55d8c01c4b3724183c7749e61433656da33b6808e8b90c",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/tubesafari.js",
+      "sha256": "4b0dfe77ae12a8042243608298ae5d4644477591b52fc86aac9b5521afb210a0",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "rouvideo",
-      "name": "肉视频",
-      "version": "0.0.5",
-      "description": "成人视频库，支持分类、搜索与原生 HLS 播放",
-      "i18n": {
-        "zh-Hant": {
-          "肉视频": "肉視頻"
-        },
-        "ja": {
-          "肉视频": "RouVideo"
-        },
-        "ko": {
-          "肉视频": "RouVideo"
-        },
-        "en": {
-          "肉视频": "RouVideo"
-        },
-        "es": {
-          "肉视频": "RouVideo"
-        },
-        "ru": {
-          "肉视频": "RouVideo"
-        },
-        "ar": {
-          "肉视频": "RouVideo"
-        }
-      },
+      "name": "RouVideo",
+      "version": "0.0.6",
+      "description": "Adult video library with categories, search and native HLS playback",
       "category": "adult",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/rouvideo.js",
-      "sha256": "6e3e67b622157611fdb31b4998349f4b49887ba74fef6d0ba27d5f363221367c",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/rouvideo.js",
+      "sha256": "5776e8b03c3b65102cd4df4af53bbea4dc45a63c1ce3d8f3e0a78a55eece3613",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
     },
     {
       "key": "tikporn",
       "name": "Tik.porn",
-      "version": "0.0.14",
-      "description": "竖屏短视频推荐，支持连续播放和搜索",
+      "version": "0.0.15",
+      "description": "Vertical video recommendations with continuous playback and search",
       "category": "shortvideo",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/tikporn.js",
-      "sha256": "97fc92bf818f0f2e03cd868b86cef963b53956c253f792325fc263b144599342",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/tikporn.js",
+      "sha256": "f445257a80f8f5f6cbb43b8ac671a6abc2dd37183736e2b5031406ec98aacb7d",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "fyptt",
       "name": "Fyptt",
-      "version": "0.0.9",
-      "description": "竖屏短视频，支持连续播放和搜索",
+      "version": "0.0.10",
+      "description": "Vertical videos with continuous playback and search",
       "category": "shortvideo",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/fyptt.js",
-      "sha256": "c7c2aee3b3c982c65e48d9f45b2fee51bbed531a88f2c6b867540b1e0b66d01f",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/fyptt.js",
+      "sha256": "106712357c8580b1fbe4206c537fc111d7a28f2fcc768b0c2b120c649b4a2904",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "soop_shortvideo",
-      "name": "SOOP 短视频",
-      "version": "0.0.10",
-      "description": "韩国性感舞蹈与比基尼短视频，按原站标签筛选",
-      "i18n": {
-        "zh-Hant": {
-          "SOOP 短视频": "SOOP 短影片"
-        },
-        "ja": {
-          "SOOP 短视频": "SOOP ショート動画"
-        },
-        "ko": {
-          "SOOP 短视频": "SOOP 숏폼"
-        },
-        "en": {
-          "SOOP 短视频": "SOOP Short Videos"
-        },
-        "es": {
-          "SOOP 短视频": "SOOP Vídeos cortos"
-        },
-        "ru": {
-          "SOOP 短视频": "SOOP Короткие видео"
-        },
-        "ar": {
-          "SOOP 短视频": "SOOP مقاطع قصيرة"
-        }
-      },
+      "name": "SOOP Short Videos",
+      "version": "0.0.11",
+      "description": "Korean sexy dance and bikini shorts filtered by original tags",
       "category": "shortvideo",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/soop_shortvideo.js",
-      "sha256": "3e1db89e59a7f71c65a8f044af90d3a8953c71847e98fe3680127c327b909a81",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/soop_shortvideo.js",
+      "sha256": "4525bd962556e210ce5a2f69dcc321dcbb97dcd4f11f442883f6eb472a85de8a",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "shorties",
       "name": "Pornhub Shorties",
-      "version": "0.0.11",
-      "description": "竖屏短视频推荐，上下滑动连续播放",
+      "version": "0.0.12",
+      "description": "Vertical video recommendations with continuous swipe playback",
       "category": "shortvideo",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/shorties.js",
-      "sha256": "5da1dc1b14e8a2dddbdff9168b1fe732f500d0ff02fdc28cadb2766deff0233f",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/shorties.js",
+      "sha256": "138eaf9d4a77b63d81b6a3797b49c78a9aaca0718cea473bfe97b039d7914a73",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "swag_shortvideo",
-      "name": "SWAG 短视频",
-      "version": "0.0.9",
-      "description": "台湾与日本成人短视频，支持原生播放",
-      "i18n": {
-        "zh-Hant": {
-          "SWAG 短视频": "SWAG 短影片"
-        },
-        "ja": {
-          "SWAG 短视频": "SWAG ショート動画"
-        },
-        "ko": {
-          "SWAG 短视频": "SWAG 숏폼"
-        },
-        "en": {
-          "SWAG 短视频": "SWAG Short Videos"
-        },
-        "es": {
-          "SWAG 短视频": "SWAG Vídeos cortos"
-        },
-        "ru": {
-          "SWAG 短视频": "SWAG Короткие видео"
-        },
-        "ar": {
-          "SWAG 短视频": "SWAG مقاطع قصيرة"
-        }
-      },
+      "name": "SWAG Short Videos",
+      "version": "0.0.10",
+      "description": "Adult short videos from Taiwan and Japan with native playback",
       "category": "shortvideo",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/swag_shortvideo.js",
-      "sha256": "e887dc9a1c8de72506f86e5e4ccf09ae6d4f90321d7df9fedcc34fd07966ffb8",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/swag_shortvideo.js",
+      "sha256": "cd1fdf96d459d1e5f3c11513164aee01493d760da7b97631db07d0d430a316a5",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "popkontv_shortvideo",
-      "name": "PopkonTV 短视频",
-      "version": "0.0.7",
-      "description": "韩国主播短视频，支持推荐、分页与 MP4 播放",
-      "i18n": {
-        "zh-Hant": {
-          "PopkonTV 短视频": "PopkonTV 短影片"
-        },
-        "ja": {
-          "PopkonTV 短视频": "PopkonTV ショート動画"
-        },
-        "ko": {
-          "PopkonTV 短视频": "PopkonTV 숏폼"
-        },
-        "en": {
-          "PopkonTV 短视频": "PopkonTV Short Videos"
-        },
-        "es": {
-          "PopkonTV 短视频": "PopkonTV Vídeos cortos"
-        },
-        "ru": {
-          "PopkonTV 短视频": "PopkonTV Короткие видео"
-        },
-        "ar": {
-          "PopkonTV 短视频": "PopkonTV مقاطع قصيرة"
-        }
-      },
+      "name": "PopkonTV Short Videos",
+      "version": "0.0.8",
+      "description": "Korean creator short videos with recommendations, pagination and MP4 playback",
       "category": "shortvideo",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/popkontv_shortvideo.js",
-      "sha256": "4b62ccea969a5c75522e5fc2e100d527db2e47bcb4f2c838091cabfc29a18198",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/popkontv_shortvideo.js",
+      "sha256": "e407648138fcd3db4be567a7c7e62c6af0d4d84554e76f07d6e4a4eef0aabd30",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "redgifs",
       "name": "RedGifs",
-      "version": "0.0.8",
-      "description": "短视频热门、搜索与 MP4 播放",
+      "version": "0.0.9",
+      "description": "Trending short videos, search and MP4 playback",
       "category": "shortvideo",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/redgifs.js",
-      "sha256": "746540e73ceeaa22f60e90a3ad30020eae162e681ba1d11ab66efe388bdd5891",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/redgifs.js",
+      "sha256": "f8c7cc66c048720297b65ca5f2138966a08f540822392d05229ab2674d85245d",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "fansly",
       "name": "Fansly",
-      "version": "0.0.18",
-      "description": "匿名可看公开短视频；敏感内容需登录",
+      "version": "0.0.19",
+      "description": "Public short videos are available anonymously; sensitive content requires sign-in",
       "category": "shortvideo",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/fansly.js",
-      "sha256": "f9376a8c4ac9d13812997bc7b030460eee8dae2d63d206421ad470cf5f69f96f",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/fansly.js",
+      "sha256": "370fd50f50c4019b7829200aae22d48328d250e670a159923f6b52f7d293445e",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "huangdou",
-      "name": "黄豆短剧",
-      "version": "0.0.14",
-      "description": "AI短剧与漫剧，支持分类、排行、搜索和分集播放",
-      "i18n": {
-        "zh-Hant": {
-          "黄豆短剧": "黃豆短劇"
-        },
-        "ja": {
-          "黄豆短剧": "黄豆ショートドラマ"
-        },
-        "ko": {
-          "黄豆短剧": "황더우 숏드라마"
-        },
-        "en": {
-          "黄豆短剧": "Huangdou Shorts"
-        },
-        "es": {
-          "黄豆短剧": "Series cortas Huangdou"
-        },
-        "ru": {
-          "黄豆短剧": "Короткие сериалы Huangdou"
-        },
-        "ar": {
-          "黄豆短剧": "مسلسلات Huangdou القصيرة"
-        }
-      },
+      "name": "Huangdou Shorts",
+      "version": "0.0.15",
+      "description": "AI short dramas and motion comics with categories, rankings, search, and episode playback",
       "category": "aiDrama",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/huangdou.js",
-      "sha256": "0e2926671f0158bee763bb7b52392548ae38e75daf43208ca8e7aee314ea2a65",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/huangdou.js",
+      "sha256": "206ce1053f90b57d5efa0b5d8c10fa3285c11688fc304189ef1e164aac3eb271",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "drama91",
-      "name": "91短剧",
-      "version": "0.0.14",
-      "description": "AI短剧、漫剧与视频，支持推荐、分类、搜索和分集播放",
-      "i18n": {
-        "zh-Hant": {
-          "91短剧": "91短劇"
-        },
-        "ja": {
-          "91短剧": "91ショートドラマ"
-        },
-        "ko": {
-          "91短剧": "91 숏드라마"
-        },
-        "en": {
-          "91短剧": "91 Shorts"
-        },
-        "es": {
-          "91短剧": "Series cortas 91"
-        },
-        "ru": {
-          "91短剧": "Короткие сериалы 91"
-        },
-        "ar": {
-          "91短剧": "مسلسلات 91 القصيرة"
-        }
-      },
+      "name": "91 Shorts",
+      "version": "0.0.15",
+      "description": "AI short dramas, animated comics and videos with recommendations, categories, search and episode playback",
       "category": "aiDrama",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/drama91.js",
-      "sha256": "a054e378ee07d461dd1aca2d7cd32a0312e1f40c6d57ccf239923b7071e0541b",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/drama91.js",
+      "sha256": "89cc725cbba4d47ac9728e1f226e06125900cc787dc603490607ccba910ea760",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "huangguo",
-      "name": "黄果短剧",
-      "version": "0.0.17",
-      "description": "AI短剧与漫剧，支持分类、排行、搜索和分集播放",
-      "i18n": {
-        "zh-Hant": {
-          "黄果短剧": "黃果短劇"
-        },
-        "ja": {
-          "黄果短剧": "黄果ショートドラマ"
-        },
-        "ko": {
-          "黄果短剧": "황궈 숏드라마"
-        },
-        "en": {
-          "黄果短剧": "Huangguo Shorts"
-        },
-        "es": {
-          "黄果短剧": "Series cortas Huangguo"
-        },
-        "ru": {
-          "黄果短剧": "Короткие сериалы Huangguo"
-        },
-        "ar": {
-          "黄果短剧": "مسلسلات Huangguo القصيرة"
-        }
-      },
+      "name": "Huangguo Shorts",
+      "version": "0.0.18",
+      "description": "AI short dramas and motion comics with categories, rankings, search, and episode playback",
       "category": "aiDrama",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/huangguo.js",
-      "sha256": "ac8e090f2c54f77db3f176acf3cc46308f01ea59702487cec2b0484dac474a5f",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/huangguo.js",
+      "sha256": "bd63e0479be60d2b17d86a81139d4199aee3d8732ba50a7d183c13aec740975f",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "rouvideo-drama",
-      "name": "肉视频短剧",
-      "version": "0.0.5",
-      "description": "AI短剧，支持推荐、搜索和分集播放",
-      "i18n": {
-        "zh-Hant": {
-          "肉视频短剧": "肉視頻短劇"
-        },
-        "ja": {
-          "肉视频短剧": "RouVideo ショートドラマ"
-        },
-        "ko": {
-          "肉视频短剧": "RouVideo 숏드라마"
-        },
-        "en": {
-          "肉视频短剧": "RouVideo Shorts"
-        },
-        "es": {
-          "肉视频短剧": "Series cortas RouVideo"
-        },
-        "ru": {
-          "肉视频短剧": "Мини-сериалы RouVideo"
-        },
-        "ar": {
-          "肉视频短剧": "مسلسلات RouVideo القصيرة"
-        }
-      },
+      "name": "RouVideo Shorts",
+      "version": "0.0.6",
+      "description": "AI short dramas with recommendations, search and episode playback",
       "category": "aiDrama",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/rouvideo-drama.js",
-      "sha256": "9d4f2d379163514dd931416f5e75e12e019076bd26e9fe534f2b9ad4fc798caf",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/rouvideo-drama.js",
+      "sha256": "bded1ecb89ae31948224c1410fb4d043f241ee91592ac47f0a241721924d1fcd",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
     },
     {
       "key": "koreanbj_recording",
-      "name": "KoreanBJ.club 录播",
-      "version": "0.0.11",
-      "description": "韩国主播录播，支持热门、分页、搜索与原生播放",
-      "i18n": {
-        "zh-Hant": {
-          "KoreanBJ.club 录播": "KoreanBJ.club 錄播"
-        },
-        "ja": {
-          "KoreanBJ.club 录播": "KoreanBJ.club 録画"
-        },
-        "ko": {
-          "KoreanBJ.club 录播": "KoreanBJ.club 다시보기"
-        },
-        "en": {
-          "KoreanBJ.club 录播": "KoreanBJ.club Recordings"
-        },
-        "es": {
-          "KoreanBJ.club 录播": "Grabaciones de KoreanBJ.club"
-        },
-        "ru": {
-          "KoreanBJ.club 录播": "Записи KoreanBJ.club"
-        },
-        "ar": {
-          "KoreanBJ.club 录播": "تسجيلات KoreanBJ.club"
-        }
-      },
+      "name": "KoreanBJ.club Recordings",
+      "version": "0.0.12",
+      "description": "Korean creator recordings with popular feeds, pagination, search and native playback",
       "category": "recording",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/koreanbj_recording.js",
-      "sha256": "ab8883381ec8b53663906f593446dfacc64aaffc6b0162ead4176c6d8f038bbe",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/koreanbj_recording.js",
+      "sha256": "becc02a9f50f0c35da33b5d37daee4f77a04d9282941974312d8f26e000f0c91",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "soop_recording",
-      "name": "SOOP 录播",
-      "version": "0.0.10",
-      "description": "韩国性感舞蹈与比基尼录播，按原站标签筛选",
-      "i18n": {
-        "zh-Hant": {
-          "SOOP 录播": "SOOP 錄播"
-        },
-        "ja": {
-          "SOOP 录播": "SOOP 録画"
-        },
-        "ko": {
-          "SOOP 录播": "SOOP 다시보기"
-        },
-        "en": {
-          "SOOP 录播": "SOOP Recordings"
-        },
-        "es": {
-          "SOOP 录播": "SOOP Grabaciones"
-        },
-        "ru": {
-          "SOOP 录播": "SOOP Записи"
-        },
-        "ar": {
-          "SOOP 录播": "SOOP تسجيلات"
-        }
-      },
+      "name": "SOOP Recordings",
+      "version": "0.0.11",
+      "description": "Korean sexy dance and bikini recordings filtered by original tags",
       "category": "recording",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/soop_recording.js",
-      "sha256": "e46cda1b0ef41ebc4211a5380ab714ffa8c844b651e6a2219b64364c08c78168",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/soop_recording.js",
+      "sha256": "c37e33959f50a38c0280cc1be7c49a185e591d0a449c069ed42ce27984c62336",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "popkontv_recording",
-      "name": "PopkonTV 录播",
-      "version": "0.0.7",
-      "description": "韩国主播录播，支持推荐、分页与 MP4 播放",
-      "i18n": {
-        "zh-Hant": {
-          "PopkonTV 录播": "PopkonTV 錄播"
-        },
-        "ja": {
-          "PopkonTV 录播": "PopkonTV 録画"
-        },
-        "ko": {
-          "PopkonTV 录播": "PopkonTV 다시보기"
-        },
-        "en": {
-          "PopkonTV 录播": "PopkonTV Recordings"
-        },
-        "es": {
-          "PopkonTV 录播": "PopkonTV Grabaciones"
-        },
-        "ru": {
-          "PopkonTV 录播": "PopkonTV Записи"
-        },
-        "ar": {
-          "PopkonTV 录播": "PopkonTV تسجيلات"
-        }
-      },
+      "name": "PopkonTV Recordings",
+      "version": "0.0.8",
+      "description": "Korean creator recordings with recommendations, pagination and MP4 playback",
       "category": "recording",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/popkontv_recording.js",
-      "sha256": "b1d13579c0f464fa6c56494ba25f1fd4ddcb669f4228ec1d00b7a0e55b6113aa",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/popkontv_recording.js",
+      "sha256": "4d9944abb83efc2b2c606b7d78e435e52f10f2ea0f820a5f6cbefdab14a01436",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "camwhoresbay_recording",
-      "name": "CamwhoresBay 亚洲录播",
-      "version": "0.0.7",
-      "description": "韩国、日本与中国主播录播，支持搜索和 MP4 播放",
-      "i18n": {
-        "ja": {
-          "CamwhoresBay 亚洲录播": "CamwhoresBay アジア録画"
-        },
-        "ko": {
-          "CamwhoresBay 亚洲录播": "CamwhoresBay 아시아 녹화"
-        },
-        "en": {
-          "CamwhoresBay 亚洲录播": "CamwhoresBay Asian Recordings"
-        },
-        "es": {
-          "CamwhoresBay 亚洲录播": "Grabaciones asiáticas de CamwhoresBay"
-        },
-        "ru": {
-          "CamwhoresBay 亚洲录播": "Азиатские записи CamwhoresBay"
-        },
-        "ar": {
-          "CamwhoresBay 亚洲录播": "تسجيلات CamwhoresBay الآسيوية"
-        }
-      },
+      "name": "CamwhoresBay Asian Recordings",
+      "version": "0.0.8",
+      "description": "Recorded streams from Korean, Japanese and Chinese broadcasters, with search and MP4 playback",
       "category": "recording",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/camwhoresbay_recording.js",
-      "sha256": "4f2924b8d74137149c1b5dcfcfa65443d5a938e5dcdf38e8ad3434ed10130207",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/camwhoresbay_recording.js",
+      "sha256": "b76b94347dcb2a219ea871baa6e2fe83b5aeb8358de1ba6de189a6602d2ae117",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "chaturbate",
       "name": "Chaturbate",
-      "version": "0.0.4",
-      "description": "公开直播间",
-      "i18n": {
-        "zh-Hant": {
-          "Chaturbate": "Chaturbate"
-        }
-      },
+      "version": "0.0.5",
+      "description": "Public live rooms",
       "category": "live",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/chaturbate.js",
-      "sha256": "c6b01f19bebf25ff170cfcdca2e8e3924f8a2756fb42f74fce71cc09f35075f3",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/chaturbate.js",
+      "sha256": "5a4c76b2ad9974b737239b4db2ad3be0798d0bdd6e021d77aa5ccfbbfb87ac54",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "stripchat_asia",
-      "name": "Stripchat 亚洲直播",
-      "version": "0.0.12",
-      "description": "中国与亚洲公开直播间",
-      "i18n": {
-        "zh-Hant": {
-          "Stripchat 亚洲直播": "Stripchat 亞洲直播"
-        },
-        "ja": {
-          "Stripchat 亚洲直播": "Stripchat アジアライブ"
-        },
-        "ko": {
-          "Stripchat 亚洲直播": "Stripchat 아시아 라이브"
-        },
-        "en": {
-          "Stripchat 亚洲直播": "Stripchat Asian Live"
-        },
-        "es": {
-          "Stripchat 亚洲直播": "Stripchat Directos asiáticos"
-        },
-        "ru": {
-          "Stripchat 亚洲直播": "Stripchat Азиатские эфиры"
-        },
-        "ar": {
-          "Stripchat 亚洲直播": "Stripchat بث آسيوي"
-        }
-      },
+      "name": "Stripchat Asian Live",
+      "version": "0.0.13",
+      "description": "Public Chinese and Asian live rooms",
       "category": "live",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/stripchat_asia.js",
-      "sha256": "da1708788d912685dd71b0a24d71893731b7cf61299d2e77a218072031192d7c",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/stripchat_asia.js",
+      "sha256": "ce83d7eb3332543bde5b9080aa592456f62575cee170883d006eeffc55c4e19d",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "cam4",
       "name": "CAM4",
-      "version": "0.0.14",
-      "description": "公开直播间",
+      "version": "0.0.15",
+      "description": "Public live rooms",
       "category": "live",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/cam4.js",
-      "sha256": "895d1cbae1aa980afc84b3efddf8da9952cd9b9629bd4993c14e6a4c5b8c44ec",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/cam4.js",
+      "sha256": "bb943f24a73b06e09ea7bafe4c5e1fd83674416ceb6e337b937234413c03bde4",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "soop",
       "name": "SOOP",
-      "version": "0.0.12",
-      "description": "韩国性感舞蹈与比基尼直播，按原站标签筛选",
+      "version": "0.0.13",
+      "description": "Korean sexy dance and bikini streams filtered by original tags",
       "category": "live",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/soop.js",
-      "sha256": "e50ba1a337363ec6c41ee52413c72cbcf918a831427e3a6cdfac62ca2b75023d",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/soop.js",
+      "sha256": "3f2ee2e58cf4acf4b0151613e901268f8d2541ac9b227f613131117776b1da1b",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
     },
     {
       "key": "xlovecam",
       "name": "XloveCam",
-      "version": "0.0.11",
-      "description": "公开直播间",
+      "version": "0.0.12",
+      "description": "Public live rooms",
       "category": "live",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/xlovecam.js",
-      "sha256": "d6000b9ba7a5668d1cf2e832abb4e0021ec0ca06e756e9ff925fbd6efe24f98a",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/xlovecam.js",
+      "sha256": "a9dc357f596d457cf7294ae74717ad3a9f48cc81ae97e702828fb83c7bdd7bb2",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "sinparty",
       "name": "SinParty",
-      "version": "0.0.11",
-      "description": "自营公开直播间",
+      "version": "0.0.12",
+      "description": "Public rooms hosted by this site",
       "category": "live",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/sinparty.js",
-      "sha256": "4bd97b3a0d9fc82bfd1876ed6e3376429dd6d7014fc8dff2d8deb62066f43c74",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/sinparty.js",
+      "sha256": "ca4c2a88f3679dd4b2066fea3f2b25e267b047a08a79faee5bb53e14281dceaf",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "pixiv",
       "name": "Pixiv",
-      "version": "0.0.16",
-      "description": "插画与漫画社区，支持个性化推荐、排行、搜索和多页原图阅读",
+      "version": "0.0.17",
+      "description": "Illustration and manga community with personalized recommendations, rankings, search and multi-page originals",
       "category": "other",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/pixiv.js",
-      "sha256": "bf1104d405eb407638b8921cba6931b4dc720990dd47d307a321cd5829c05d10",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/pixiv.js",
+      "sha256": "a3dee4f86e6f3a2d2a182ce17998c36f2ebbe3721b28aac7bd8bf56e5b5029c2",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
     },
     {
       "key": "reddit",
-      "name": "红迪",
-      "version": "0.0.18",
-      "description": "创作社区推荐、r/社区浏览与已加入社区",
-      "i18n": {
-        "zh-Hant": {
-          "红迪": "Reddit"
-        },
-        "ja": {
-          "红迪": "Reddit"
-        },
-        "ko": {
-          "红迪": "레딧"
-        },
-        "en": {
-          "红迪": "Reddit"
-        },
-        "es": {
-          "红迪": "Reddit"
-        },
-        "ru": {
-          "红迪": "Reddit"
-        },
-        "ar": {
-          "红迪": "ريديت"
-        }
-      },
+      "name": "Reddit",
+      "version": "0.0.19",
+      "description": "Reddit recommendations, community browsing and joined communities",
       "category": "other",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/reddit.js",
-      "sha256": "0b6ef9f693bc647e0d09f9b5a3b236cc53bd665a7f2616178f3ba3929b93579a",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/reddit.js",
+      "sha256": "621dea94a0b445329ca6f1806ef92990140e8a2d4763a112d313f06f26e04b9e",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "x",
-      "name": "推特（X）",
-      "version": "0.0.29",
-      "description": "登录后浏览推荐、关注博主与查看已关注列表",
-      "i18n": {
-        "zh-Hant": {
-          "推特（X）": "推特（X）"
-        },
-        "ja": {
-          "推特（X）": "X / Twitter"
-        },
-        "ko": {
-          "推特（X）": "X / 트위터"
-        },
-        "en": {
-          "推特（X）": "X / Twitter"
-        },
-        "es": {
-          "推特（X）": "X / Twitter"
-        },
-        "ru": {
-          "推特（X）": "X / Твиттер"
-        },
-        "ar": {
-          "推特（X）": "إكس / تويتر"
-        }
-      },
+      "name": "X / Twitter",
+      "version": "0.0.30",
+      "description": "Sign in to browse recommendations, follow creators and view your following list",
       "category": "other",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/x.js",
-      "sha256": "7d382a044030fe9096f9168c30a64cd9471a4334ced4c921ddcb365e0974b89a",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/x.js",
+      "sha256": "782cd7d6ac69fcefc00fd49c4b971065dc440e196b50b2aab54a55e32f9bffcf",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "myfans",
       "name": "myfans.jp",
-      "version": "0.0.14",
-      "description": "创作者订阅，公开图片、视频及视频预览",
+      "version": "0.0.15",
+      "description": "Creator subscriptions with public images, videos and video previews; member content requires site authorization",
       "category": "other",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/myfans.js",
-      "sha256": "628ffac674a545f9fdac5ec417f1cc58a950ef3c3c70c9a2ed1feff17112b74c",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/myfans.js",
+      "sha256": "d55cb10e08fa61a9fcee2c314dacd6502fc8e0f4fac8a2e84e5b7a9145988792",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "fanbox",
       "name": "pixivFANBOX",
-      "version": "0.0.9",
-      "description": "创作者订阅，公开目录与封面预览",
+      "version": "0.0.10",
+      "description": "Creator listings with public cover previews; member content not verified",
       "category": "other",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/fanbox.js",
-      "sha256": "3cbc26ac78b7fff5537b4a85e634132e9245d1ed492c30dad9897603034f2820",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/fanbox.js",
+      "sha256": "540529bfd40b0a0f58c270fa2640252d2138b6f18a3f42fe53a40184338cc683",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "telegram",
-      "name": "电报",
-      "version": "0.0.13",
-      "description": "频道订阅，公开预览与已有授权会话访问",
+      "name": "Telegram",
+      "version": "0.0.14",
+      "description": "Channel subscriptions, public previews and read-only access with an authorized session",
       "category": "other",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/telegram.js",
-      "sha256": "08c484b6623d3f328864b58450d1dc5efb3acb3b113e522e7e93a8159b4ee75f",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/telegram.js",
+      "sha256": "a0b0fe4921d6abd28bc0524a14e5bb4087bf910af12b98fc705b2b1e4d09a74e",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
     },
     {
       "key": "cool18",
-      "name": "禁忌书屋",
-      "version": "0.0.14",
-      "description": "禁忌书屋小说版，支持精华、热帖、搜索与正文阅读",
-      "i18n": {
-        "zh-Hant": {
-          "禁忌书屋": "禁忌書屋"
-        },
-        "ja": {
-          "禁忌书屋": "禁忌書屋"
-        },
-        "ko": {
-          "禁忌书屋": "Cool18"
-        },
-        "en": {
-          "禁忌书屋": "Cool18"
-        },
-        "es": {
-          "禁忌书屋": "Cool18"
-        },
-        "ru": {
-          "禁忌书屋": "Cool18"
-        },
-        "ar": {
-          "禁忌书屋": "Cool18"
-        }
-      },
+      "name": "Cool18",
+      "version": "0.0.15",
+      "description": "Cool18 fiction board with curated posts, popular posts, search and text reading",
       "category": "novel",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/cool18.js",
-      "sha256": "1c996acdc1ea77a436975c47d4efdfea999feee0067ffa4284d7c747d8b73423",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/cool18.js",
+      "sha256": "3bd7722d43eb25eee68c4cff77980145a6d26b522724a95abb0db12b2c0f82cc",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
     },
     {
       "key": "book18",
-      "name": "色文网",
-      "version": "0.0.13",
-      "description": "中文长篇与短篇小说，支持推荐、搜索、目录和正文阅读",
-      "i18n": {
-        "zh-Hant": {
-          "色文网": "色文網"
-        },
-        "ja": {
-          "色文网": "色文網"
-        },
-        "ko": {
-          "色文网": "Book18"
-        },
-        "en": {
-          "色文网": "Book18"
-        },
-        "es": {
-          "色文网": "Book18"
-        },
-        "ru": {
-          "色文网": "Book18"
-        },
-        "ar": {
-          "色文网": "Book18"
-        }
-      },
+      "name": "Book18",
+      "version": "0.0.14",
+      "description": "Chinese novels and short stories with recommendations, search, chapter lists and text reading",
       "category": "novel",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/book18.js",
-      "sha256": "d9aae9f69c9bb1163f2d1084c9310d5156ee5973a990e749a385b85e10f1892b",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/book18.js",
+      "sha256": "0e460963a78ade11b87102f5df43c8337a067da09052274b33acc320b568ff1a",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
     },
     {
       "key": "canovel",
-      "name": "CA情色小说",
-      "version": "0.0.12",
-      "description": "中文短篇与分篇小说，支持搜索和正文阅读",
-      "i18n": {
-        "zh-Hant": {
-          "CA情色小说": "CA情色小說"
-        },
-        "ja": {
-          "CA情色小说": "CA官能小説"
-        },
-        "ko": {
-          "CA情色小说": "Canovel"
-        },
-        "en": {
-          "CA情色小说": "Canovel"
-        },
-        "es": {
-          "CA情色小说": "Canovel"
-        },
-        "ru": {
-          "CA情色小说": "Canovel"
-        },
-        "ar": {
-          "CA情色小说": "Canovel"
-        }
-      },
+      "name": "Canovel",
+      "version": "0.0.13",
+      "description": "Chinese short stories and serialized posts with search and text reading",
       "category": "novel",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/canovel.js",
-      "sha256": "9d834d9a6325fed98b95187c735f87362c7961aca16fdac20906287d9208d432",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/canovel.js",
+      "sha256": "c6479c4e7f8cdfe5fb1b781113b18c12088a90af1eb4cbd191cf4e37e5a7d359",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
     },
     {
       "key": "story69",
-      "name": "69成人小说网",
-      "version": "0.0.10",
-      "description": "中文短篇小说，支持最新与分类阅读；站点无有效搜索",
-      "i18n": {
-        "zh-Hant": {
-          "69成人小说网": "69成人小說網"
-        },
-        "ja": {
-          "69成人小说网": "69成人小説網"
-        },
-        "ko": {
-          "69成人小说网": "69story"
-        },
-        "en": {
-          "69成人小说网": "69story"
-        },
-        "es": {
-          "69成人小说网": "69story"
-        },
-        "ru": {
-          "69成人小说网": "69story"
-        },
-        "ar": {
-          "69成人小说网": "69story"
-        }
-      },
+      "name": "69story",
+      "version": "0.0.11",
+      "description": "Chinese short stories with latest and category browsing; no working site search",
       "category": "novel",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/story69.js",
-      "sha256": "0b301084bd57d0f8d549c1e3cd634881e1e6a797612e4e3364b5af7aade8ec18",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/story69.js",
+      "sha256": "ac91d5208a7a59a2f4cf18c0b3ce4df7228ebf6042e8b8fffc28b83c838dde66",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
     },
     {
       "key": "literotica",
       "name": "Literotica",
-      "version": "0.0.14",
-      "description": "英文小说与系列故事，支持排行、搜索和完整正文分页",
+      "version": "0.0.15",
+      "description": "English fiction with rankings, search and complete multi-page text",
       "category": "novel",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/literotica.js",
-      "sha256": "91fcd1e3453c5f01993e8fb6fea087e475ef59c0e0efb92a5acd5a9caaee8c17",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/literotica.js",
+      "sha256": "7e418c0b557b173c10f15ed069d8bc821b8072968d566785e7d1499ef55bed8f",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
     },
     {
       "key": "lushstories",
       "name": "Lush Stories",
-      "version": "0.0.10",
-      "description": "英文小说社区，支持推荐、搜索与正文阅读",
+      "version": "0.0.11",
+      "description": "English fiction community with recommendations, search and text reading",
       "category": "novel",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/lushstories.js",
-      "sha256": "1bbe633a20642facaba19111d3766514f3d6b480dc0875b39a3be5af3aa7b9c5",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/lushstories.js",
+      "sha256": "c63c1e2682f291855ed7128d3aec31a0597d2e41832dd3f97254e3ce26180c44",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "storiesonline",
       "name": "StoriesOnline",
-      "version": "0.0.10",
-      "description": "英文长短篇与连载小说，支持推荐、搜索与章节目录；部分正文需要登录",
+      "version": "0.0.11",
+      "description": "English novels, short stories and serials with recommendations, search and chapter lists; some text requires login",
       "category": "novel",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/storiesonline.js",
-      "sha256": "2331067aa53cc7340420da15cc28993615c7d89e8616a1b773164bf7aa9b5127",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/storiesonline.js",
+      "sha256": "5007ef58f4c36dcba216358ff7c22a23c74d85ce92039c8a9767a651b1ff1698",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
     },
     {
       "key": "itchio",
       "name": "itch.io",
-      "version": "0.0.5",
-      "description": "独立网页游戏，支持语言和标签浏览",
+      "version": "0.0.6",
+      "description": "Independent browser games with language and tag browsing",
       "category": "onlineGame",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/itchio.js",
-      "sha256": "713aeda506764dd375363ee3ddcdc23e57f1a053e3fdaba0c677ff8b70fcd9aa",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/itchio.js",
+      "sha256": "e823a3156906c3cf03e272ad4e89efca9f99b071ee81dbc59b5aa26b336e2cba",
       "apiVersion": 2,
       "minAppVersion": "0.13.2"
     },
     {
       "key": "gamcore",
       "name": "Gamcore",
-      "version": "0.0.3",
-      "description": "在线 HTML 与 Flash 游戏，支持分类和搜索",
+      "version": "0.0.4",
+      "description": "Online HTML and Flash games with categories and search",
       "category": "onlineGame",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/gamcore.js",
-      "sha256": "afdc0ba6afc5b73eee78ee60cc66225b7408b12e5bcdfcb9218e7e213728c108",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/gamcore.js",
+      "sha256": "be28dc793420b4830c0e0b5ad77bf0877ab3e567b2105e12736fac931731b30a",
       "apiVersion": 2,
       "minAppVersion": "0.13.0"
     },
     {
       "key": "kungal",
-      "name": "鲲 Galgame",
-      "version": "0.0.12",
-      "description": "游戏排行、搜索及社区分享资源",
-      "i18n": {
-        "zh-Hant": {
-          "鲲 Galgame": "鯤 Galgame"
-        },
-        "ja": {
-          "鲲 Galgame": "KUN Galgame"
-        },
-        "ko": {
-          "鲲 Galgame": "KUN Galgame"
-        },
-        "en": {
-          "鲲 Galgame": "KUN Galgame"
-        },
-        "es": {
-          "鲲 Galgame": "KUN Galgame"
-        },
-        "ru": {
-          "鲲 Galgame": "KUN Galgame"
-        },
-        "ar": {
-          "鲲 Galgame": "KUN Galgame"
-        }
-      },
+      "name": "KUN Galgame",
+      "version": "0.0.13",
+      "description": "Game rankings, search and community resources",
       "category": "game",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/kungal.js",
-      "sha256": "50b961791185e2ed74855aecfda0bb97f5050ab452ca44016d689dfcc616fc6e",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/kungal.js",
+      "sha256": "89ced94c1c6de4e2dfe71e4212da8d939cfee746d4301d8ba3384466cbb690c3",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
     },
     {
       "key": "galgamex",
       "name": "GalgameX",
-      "version": "0.0.18",
-      "description": "游戏目录、版本资源与直链和网盘渠道",
+      "version": "0.0.19",
+      "description": "Game catalogue, versions, direct and cloud downloads",
       "category": "game",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/galgamex.js",
-      "sha256": "fd9a8f4cf980ddd5de7c3514fae71010853e3a5a04004bdb1e0fe064d80625f8",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/galgamex.js",
+      "sha256": "944bcb86443b1ceea233798d4b51ba1fc80b092dc8e802ad0b18bd5a3d95765c",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "shuishi",
-      "name": "睡时游戏站",
-      "version": "0.0.3",
-      "description": "游戏资源推荐、更新与搜索；下载需在原站完成验证",
-      "i18n": {
-        "zh-Hant": {
-          "睡时游戏站": "睡時遊戲站"
-        },
-        "ja": {
-          "睡时游戏站": "睡時ゲーム"
-        },
-        "ko": {
-          "睡时游戏站": "Shuishi 게임"
-        },
-        "en": {
-          "睡时游戏站": "Shuishi Games"
-        },
-        "es": {
-          "睡时游戏站": "Juegos Shuishi"
-        },
-        "ru": {
-          "睡时游戏站": "Shuishi Games"
-        },
-        "ar": {
-          "睡时游戏站": "ألعاب Shuishi"
-        }
-      },
+      "name": "Shuishi Games",
+      "version": "0.0.4",
+      "description": "Game recommendations, updates and search; downloads require verification on the original site",
       "category": "game",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/shuishi.js",
-      "sha256": "6e78ca25fa5a3a5d1b835aab2d3b3f3887d3b7ef8f3cb96608e2040ff2eb08a1",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/shuishi.js",
+      "sha256": "511733108fa9ab47bc4f3c209c6baac18717f2cbf31f21c922565fc29b69d0a3",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     },
     {
       "key": "cycg",
-      "name": "次元茶馆",
-      "version": "0.0.15",
-      "description": "社区游戏分享，登录后按需回复解锁网盘资源",
-      "i18n": {
-        "zh-Hant": {
-          "次元茶馆": "次元茶館"
-        },
-        "ja": {
-          "次元茶馆": "次元茶館"
-        },
-        "ko": {
-          "次元茶馆": "차원 찻집"
-        },
-        "en": {
-          "次元茶馆": "Dimension Tea House"
-        },
-        "es": {
-          "次元茶馆": "Salón de té dimensional"
-        },
-        "ru": {
-          "次元茶馆": "Чайная измерений"
-        },
-        "ar": {
-          "次元茶馆": "مقهى الأبعاد"
-        }
-      },
+      "name": "Dimension Tea House",
+      "version": "0.0.16",
+      "description": "Community games; sign in to unlock cloud links with a reply",
       "category": "game",
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/3eb9297ec5e5571f1964d96cb3a1565be608432c/assets/sources/cycg.js",
-      "sha256": "1425da0ef9c4d6c181b7e2f1a6f59387c03bd95fae8f8e3a90d3a5cab68d7747",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/cycg.js",
+      "sha256": "196a6cd4be58b5729fedca333e13e1168f9e405da10b7eea03ece20e2a13c0cc",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
     }
