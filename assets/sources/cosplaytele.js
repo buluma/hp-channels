@@ -9,7 +9,7 @@
   "api": "https://cosplaytele.com/wp-json/wp/v2",
   "color": "#E94F93",
   "language": "en",
-  "description": "Cosplay 写真图集，支持热门、角色搜索与整套阅读",
+  "description": "Cosplay galleries with popular works, character search and full-set viewing",
   "ero": 194,
   "nude": 193,
   "categories": [],
@@ -29,10 +29,10 @@
   const EXCLUDES = {categories: SITE.excludeCategories, tags: SITE.excludeTags};
   const cache = new Map();
   const popularCache = new Map();
-  const option = {key: 'rating', label: '站点分级', type: 'select', default: 'all', values: [
-    {value: 'all', label: '全部'}, {value: 'ero', label: '非裸露分类'}, {value: 'nude', label: '裸露分类'},
+  const option = {key: 'rating', label: 'Site rating', type: 'select', default: 'all', values: [
+    {value: 'all', label: 'All'}, {value: 'ero', label: 'Non-nude category'}, {value: 'nude', label: 'Nude category'},
   ]};
-  const filters = [...(SITE.ero ? [option] : []), {key: 'category', label: '分类', type: 'select', default: '', dynamic: true, ...(SITE.ero ? {dependsOn: ['rating']} : {}), values: []}];
+  const filters = [...(SITE.ero ? [option] : []), {key: 'category', label: 'Categories', type: 'select', default: '', dynamic: true, ...(SITE.ero ? {dependsOn: ['rating']} : {}), values: []}];
 
   function hostAllowed(url, domain = SITE.domain) {
     try {
@@ -56,13 +56,13 @@
   }
   function idValue(id) {
     let value;
-    try { value = decodeURIComponent(String(id)); } catch (_) { throw Park.error('NOT_FOUND', '图集编号无效'); }
-    if (!/^[\p{L}\p{N}_-]{1,240}$/u.test(value)) throw Park.error('NOT_FOUND', '图集编号无效');
+    try { value = decodeURIComponent(String(id)); } catch (_) { throw Park.error('NOT_FOUND', 'Invalid gallery ID'); }
+    if (!/^[\p{L}\p{N}_-]{1,240}$/u.test(value)) throw Park.error('NOT_FOUND', 'Invalid gallery ID');
     return value;
   }
   function numberFilter(value) {
     if (value === undefined || value === null || value === '') return '';
-    if (!/^[1-9]\d{0,9}$/.test(String(value))) throw Park.error('CONFIG', '图片筛选参数无效');
+    if (!/^[1-9]\d{0,9}$/.test(String(value))) throw Park.error('CONFIG', 'Invalid image filter');
     return String(value);
   }
   function pageNumber(value) { return Math.max(1, Math.floor(Number(value) || 1)); }
@@ -126,7 +126,7 @@
     const params = {};
     if (SITE.ero) {
       const rating = filters.rating || 'all';
-      if (!['all', 'ero', 'nude'].includes(rating)) throw Park.error('CONFIG', '图片筛选参数无效');
+      if (!['all', 'ero', 'nude'].includes(rating)) throw Park.error('CONFIG', 'Invalid image filter');
       categories.push(...(rating === 'ero' ? [SITE.ero] : rating === 'nude' ? [SITE.nude] : [SITE.ero, SITE.nude]));
       if (rating === 'ero') blocked.categories.push(SITE.nude);
     }
@@ -147,7 +147,7 @@
       throw Park.error('HTTP', 'HTTP ' + response.status, {status: response.status});
     }
     const data = response.json();
-    if (!Array.isArray(data)) throw Park.error('PARSE', '图集数据格式无效');
+    if (!Array.isArray(data)) throw Park.error('PARSE', 'Invalid gallery data format');
     data.forEach(remember);
     return {data, response, ended: false};
   }
@@ -161,12 +161,12 @@
         ...(allowedIds.length ? {include: allowedIds.join(',')} : {}),
       }}));
       const batch = response.json();
-      if (!Array.isArray(batch)) throw Park.error('PARSE', '分类数据格式无效');
+      if (!Array.isArray(batch)) throw Park.error('PARSE', 'Invalid category data format');
       data.push(...batch);
       pages = headersNumber(response, 'x-wp-totalpages') || 1;
-      if (pages > 5) throw Park.error('PARSE', '分类数据格式无效');
+      if (pages > 5) throw Park.error('PARSE', 'Invalid category data format');
     }
-    return [{value: '', label: '全部'}, ...data.filter(category => Number.isInteger(category.id) && category.count > 0 &&
+    return [{value: '', label: 'All'}, ...data.filter(category => Number.isInteger(category.id) && category.count > 0 &&
       !SITE.excludeCategories.includes(category.id) && !(source.config.blockAI && SITE.aiCategories.includes(category.id)) &&
       (!allowedIds.length || allowedIds.includes(category.id)))
       .map(category => ({value: String(category.id), label: text(category.name)}))];
@@ -194,7 +194,7 @@
       if (!match) continue;
       try { const slug = idValue(match[1]); if (!slugs.includes(slug)) slugs.push(slug); } catch (_) { /* Ignore non-work links. */ }
     }
-    if (!slugs.length) throw Park.error('PARSE', '未找到图片推荐或热门列表');
+    if (!slugs.length) throw Park.error('PARSE', 'Recommended or popular image list not found');
     return slugs.slice(0, 100);
   }
   async function popular(source, req, path) {
@@ -221,7 +221,7 @@
   async function getPost(source, value) {
     const id = idValue(value), cached = cache.get(id);
     if (cached && Date.now() - cached.time < 5 * 60 * 1000) {
-      if (!allowed(source, cached.post)) throw Park.error('BLOCKED', '此图集已被站点的筛选规则屏蔽');
+      if (!allowed(source, cached.post)) throw Park.error('BLOCKED', "This gallery is hidden by the site's filters");
       return cached.post;
     }
     let post;
@@ -231,83 +231,53 @@
       const {data} = await posts(source, {slug: id, per_page: 1});
       post = data[0];
     }
-    if (!post || !post.id) throw Park.error('NOT_FOUND', '图集不存在');
-    if (!allowed(source, post)) throw Park.error('BLOCKED', '此图集已被站点的筛选规则屏蔽');
-    if (!item(post)) throw Park.error('NOT_FOUND', '此图集没有可用图片');
+    if (!post || !post.id) throw Park.error('NOT_FOUND', 'Gallery not found');
+    if (!allowed(source, post)) throw Park.error('BLOCKED', "This gallery is hidden by the site's filters");
+    if (!item(post)) throw Park.error('NOT_FOUND', 'This gallery has no available images');
     remember(post);
     return post;
   }
 
   Park.register({
-    i18n: {
-  "zh-Hant": {
-    "Cosplay 写真图集，支持热门、角色搜索与整套阅读": "Cosplay 寫真圖集，支援熱門、角色搜尋與整套閱讀",
-    "CosplayTele": "CosplayTele"
-  },
-  "ja": {
-    "Cosplay 写真图集，支持热门、角色搜索与整套阅读": "コスプレ写真集。人気作品・キャラクター検索・全画像の閲覧に対応",
-    "CosplayTele": "CosplayTele"
-  },
-  "ko": {
-    "Cosplay 写真图集，支持热门、角色搜索与整套阅读": "코스플레이 화보, 인기 목록·캐릭터 검색·전체 감상 지원",
-    "CosplayTele": "CosplayTele"
-  },
-  "en": {
-    "Cosplay 写真图集，支持热门、角色搜索与整套阅读": "Cosplay galleries with popular works, character search and full-set viewing",
-    "CosplayTele": "CosplayTele"
-  },
-  "es": {
-    "Cosplay 写真图集，支持热门、角色搜索与整套阅读": "Galerías de cosplay con populares, búsqueda de personajes y lectura completa",
-    "CosplayTele": "CosplayTele"
-  },
-  "ru": {
-    "Cosplay 写真图集，支持热门、角色搜索与整套阅读": "Косплей-галереи: популярные работы, поиск персонажей и просмотр полного набора",
-    "CosplayTele": "CosplayTele"
-  },
-  "ar": {
-    "Cosplay 写真图集，支持热门、角色搜索与整套阅读": "معارض كوسبلاي مع أعمال شائعة وبحث عن الشخصيات وعرض المجموعة كاملة",
-    "CosplayTele": "CosplayTele"
-  }
-},
-    key: SITE.key, name: SITE.name, version: '0.0.10', minAppVersion: '0.9.2', type: 'comic', category: 'gallery',
+    key: SITE.key, name: SITE.name, version: '0.0.11', minAppVersion: '0.9.2', type: 'comic', category: 'gallery',
     color: SITE.color, description: SITE.description, homepage: SITE.home, domains: [SITE.domain], language: SITE.language,
     network: {mode: 'native', vpnHint: true}, imageHeaders: {Referer: SITE.home + '/'},
     linkPatterns: [SITE.domain.replace(/\./g, '\\.') + '/([^/?#]+)(?:/|[?#]|$)'], idPattern: '^[1-9]\\d{0,14}$',
     // PixiBB only has recommendations, which are not a ranking. Charts skip the category filter: it would leave these short lists nearly empty.
-    ...(SITE.key === 'pixibb' ? {} : {rankings: [['popular', '热门'], ...(SITE.month ? [['month', '本月热门'], ['week', '本周热门']] : [])]
-      .map(([key, label]) => ({key, label, category: 'gallery', metric: '站内热门', feed: key, options: SITE.ero ? [option] : []}))}),
+    ...(SITE.key === 'pixibb' ? {} : {rankings: [['popular', 'Popular'], ...(SITE.month ? [['month', 'Popular this month'], ['week', 'Popular this week']] : [])]
+      .map(([key, label]) => ({key, label, category: 'gallery', metric: 'Trending on site', feed: key, options: SITE.ero ? [option] : []}))}),
     defaultFeed: SITE.key === 'pixibb' ? 'recommend' : 'popular',
     feeds: [
-      {key: SITE.key === 'pixibb' ? 'recommend' : 'popular', label: SITE.key === 'pixibb' ? '推荐' : '热门', options: filters},
-      ...(SITE.month ? [{key: 'month', label: '本月热门', options: filters},
-        {key: 'week', label: '本周热门', options: filters}] : []),
-      {key: 'latest', label: '最新', options: filters},
+      {key: SITE.key === 'pixibb' ? 'recommend' : 'popular', label: SITE.key === 'pixibb' ? 'Recommended' : 'Popular', options: filters},
+      ...(SITE.month ? [{key: 'month', label: 'Popular this month', options: filters},
+        {key: 'week', label: 'Popular this week', options: filters}] : []),
+      {key: 'latest', label: 'Latest', options: filters},
     ],
     searchFilters: filters,
     async filterOptions(request) {
       if (request.filter !== 'category') return [];
       return categoryOptions(this, request.values.rating || 'all');
     },
-    searchHint: '搜索角色、作品名、模特或 Coser',
-    settings: [{key: 'blockAI', label: '屏蔽 AI 图片', type: 'switch', default: true}],
+    searchHint: 'Search characters, titles, models or cosplayers',
+    settings: [{key: 'blockAI', label: 'Hide AI images', type: 'switch', default: true}],
     async feed(key, req) {
       if (key === 'latest') return listing(this, req, req.options || {});
       if (key === 'popular' && SITE.key !== 'pixibb' || key === 'recommend' && SITE.key === 'pixibb') return popular(this, req, SITE.popular);
       if (key === 'month' && SITE.month) return popular(this, req, SITE.month);
       if (key === 'week' && SITE.week) return popular(this, req, SITE.week);
-      throw Park.error('CONFIG', '未知图片列表');
+      throw Park.error('CONFIG', 'Unknown image list');
     },
     async search(req) { return listing(this, req, req.filters || {}, {search: String(req.keyword || '').trim()}); },
     async random() {
       const initial = await listing(this, {page: 1});
       if (!initial.total) {
-        if (!initial.items.length) throw Park.error('NOT_FOUND', '没有可用图集');
+        if (!initial.items.length) throw Park.error('NOT_FOUND', 'No galleries available');
         return initial.items[Math.floor(Math.random() * initial.items.length)].id;
       }
       const page = Math.floor(Math.random() * initial.total) + 1;
       const {data} = await posts(this, {per_page: 1, page, ...filtersFor(this)});
       const found = data.find(p => allowed(this, p) && item(p));
-      if (!found) throw Park.error('NOT_FOUND', '没有可用图集');
+      if (!found) throw Park.error('NOT_FOUND', 'No galleries available');
       return String(found.id);
     },
     async comments(value, req = {}) {
@@ -323,7 +293,7 @@
       }
       const rows = response.json();
       if (!Array.isArray(rows) || rows.some(c => !c.id || String(c.post) !== id || typeof c.content?.rendered !== 'string'))
-        throw Park.error('PARSE', '评论数据无效');
+        throw Park.error('PARSE', 'Invalid comment data');
       const items = rows.map(c => ({id: String(c.id), author: {name: String(c.author_name || ''),
         avatar: c.author_avatar_urls?.['96'] || c.author_avatar_urls?.['48'], url: c.author_url || undefined},
         body: Park.comments.html(c.content.rendered, SITE.home), date: c.date_gmt ? c.date_gmt + 'Z' : c.date,
@@ -334,7 +304,7 @@
     async detail(id) {
       const post = await getPost(this, id), entry = item(post);
       const groups = ['category', 'post_tag'].map(taxonomy => ({namespace: taxonomy === 'category' ? 'category' : 'tag',
-        label: taxonomy === 'category' ? '分类' : '标签', tags: terms(post, taxonomy).map(term => ({name: text(term.name), keyword: '',
+        label: taxonomy === 'category' ? 'Categories' : 'Tags', tags: terms(post, taxonomy).map(term => ({name: text(term.name), keyword: '',
           filters: {[taxonomy === 'category' ? 'category' : 'tag']: String(term.id)}}))})).filter(g => g.tags.length);
       return {...entry, url: hostAllowed(post.link) ? post.link : SITE.home, chapters: null, authors: [],
         thumbnails: images(post).map(page => page.url),
@@ -345,4 +315,4 @@
 })();
 
 // This plugin declares its own update subscription dimensions and keeps the existing browse entries.
-Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"}]});
+Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"Search keyword","hint":"Enter a work, author or topic keyword"},{"key":"filter","label":"Tag or author filter","hint":"Add from the detail page tag menu"}]});

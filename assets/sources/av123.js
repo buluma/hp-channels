@@ -1,37 +1,28 @@
 /* 123AV: read declared player data and JSON; never execute remote scripts. */
 Park.register({
-  i18n: {
-    "zh-Hant": {"JAV 视频，支持推荐、热门、搜索与 HLS 播放": "JAV 影片，支援推薦、熱門、搜尋與 HLS 播放", "推荐列表暂不可用": "推薦列表暫不可用", "推荐配置暂不可用": "推薦設定暫不可用", "播放线路暂不可用": "播放線路暫不可用", "请刷新推荐列表后重试": "請重新整理推薦列表後重試"},
-    "ja": {"JAV 视频，支持推荐、热门、搜索与 HLS 播放": "おすすめ・人気・検索・HLS 再生に対応する JAV 動画", "推荐列表暂不可用": "おすすめは現在利用できません", "推荐配置暂不可用": "おすすめの設定は現在利用できません", "播放线路暂不可用": "再生は現在利用できません", "请刷新推荐列表后重试": "おすすめを更新して再試行してください"},
-    "ko": {"JAV 视频，支持推荐、热门、搜索与 HLS 播放": "추천, 인기 목록, 검색 및 HLS 재생을 지원하는 JAV 동영상", "推荐列表暂不可用": "추천 목록을 일시적으로 사용할 수 없습니다", "推荐配置暂不可用": "추천 설정을 일시적으로 사용할 수 없습니다", "播放线路暂不可用": "재생 경로를 일시적으로 사용할 수 없습니다", "请刷新推荐列表后重试": "추천 목록을 새로고침한 후 다시 시도하세요"},
-    "en": {"JAV 视频，支持推荐、热门、搜索与 HLS 播放": "JAV videos with recommendations, popular lists, search and HLS playback", "推荐列表暂不可用": "Recommendations are temporarily unavailable", "推荐配置暂不可用": "Recommendation settings are temporarily unavailable", "播放线路暂不可用": "Playback is temporarily unavailable", "请刷新推荐列表后重试": "Refresh recommendations and try again"},
-    "es": {"JAV 视频，支持推荐、热门、搜索与 HLS 播放": "Vídeos JAV con recomendaciones, listas populares, búsqueda y reproducción HLS", "推荐列表暂不可用": "Las recomendaciones no están disponibles temporalmente", "推荐配置暂不可用": "La configuración de recomendaciones no está disponible temporalmente", "播放线路暂不可用": "La reproducción no está disponible temporalmente", "请刷新推荐列表后重试": "Actualiza las recomendaciones e inténtalo de nuevo"},
-    "ru": {"JAV 视频，支持推荐、热门、搜索与 HLS 播放": "Видео JAV с рекомендациями, популярными списками, поиском и воспроизведением HLS", "推荐列表暂不可用": "Рекомендации временно недоступны", "推荐配置暂不可用": "Настройки рекомендаций временно недоступны", "播放线路暂不可用": "Воспроизведение временно недоступно", "请刷新推荐列表后重试": "Обновите рекомендации и повторите попытку"},
-    "ar": {"JAV 视频，支持推荐、热门、搜索与 HLS 播放": "مقاطع JAV مع توصيات وقوائم شائعة وبحث وتشغيل HLS", "推荐列表暂不可用": "التوصيات غير متاحة مؤقتًا", "推荐配置暂不可用": "إعدادات التوصيات غير متاحة مؤقتًا", "播放线路暂不可用": "التشغيل غير متاح مؤقتًا", "请刷新推荐列表后重试": "حدّث التوصيات وحاول مرة أخرى"},
-  },
-  key: 'av123', name: '123AV', version: '0.0.16', minAppVersion: '0.13.6', type: 'video', category: 'jav', color: '#EF4444',
-  description: 'JAV 视频，支持推荐、热门、搜索与 HLS 播放',
+  key: 'av123', name: '123AV', version: '0.0.17', minAppVersion: '0.13.6', type: 'video', category: 'jav', color: '#EF4444',
+  description: 'JAV videos with recommendations, popular lists, search and HLS playback',
   homepage: 'https://123av.com', domains: ['123av.com', 'sadie-shop.site'], language: 'zh-Hans',
   network: {mode: 'browser', origin: 'https://123av.com', vpnHint: true},
   media: {mode: 'native', scope: 'session', origin: 'https://sadie-shop.site'},
   imageHeaders: {Referer: 'https://123av.com/'},
   linkPatterns: ['123av\\.com/(?:en|cn|tw|ja|ko|th|ms|id|fil|hi|vi|de|fr)/v/([a-z0-9][a-z0-9_-]{1,120})(?:[/?#]|$)'],
   idPattern: '^[a-z0-9][a-z0-9_-]{1,120}$', idExample: 'ipzz-964',
-  defaultFeed: 'recommended', feeds: [{key: 'recommended', label: '推荐'}, {key: 'hot', label: '热门'},
-    {key: 'new', label: '最新上市'}, {key: 'recent', label: '最近更新'},
-    {key: 'categories', label: '分类', options: [{key: 'category', label: '分类', type: 'select', default: '', dynamic: true, values: []}]}],
-  searchHint: '搜索番号、作品名或演员',
-  settings: [{key: 'quality', type: 'select', label: '默认清晰度', default: '1080', options: [
+  defaultFeed: 'recommended', feeds: [{key: 'recommended', label: 'Recommended'}, {key: 'hot', label: 'Popular'},
+    {key: 'new', label: 'New releases'}, {key: 'recent', label: 'Recently updated'},
+    {key: 'categories', label: 'Categories', options: [{key: 'category', label: 'Categories', type: 'select', default: '', dynamic: true, values: []}]}],
+  searchHint: 'Search by video code, title, or performer',
+  settings: [{key: 'quality', type: 'select', label: 'Default quality', default: '1080', options: [
     {value: '1080', label: '1080P'}, {value: '720', label: '720P'}, {value: '480', label: '480P'}]}],
   BASE: 'https://123av.com',
   identity(id, labels = '') {
     const code = id.replace(/(?:-(?:uncensored-leaked|uncensored|chinese-subtitle|english-subtitle))+$/, '');
     const editions = [], text = id + ' ' + labels;
-    if (/uncensored-leaked/i.test(text)) editions.push('无码流出');
-    else if (/uncensored|无码|無碼/i.test(text)) editions.push('无码');
-    else if (/有码|有碼|^censored$/i.test(labels.trim())) editions.push('有码');
-    if (/chinese-subtitle|中文字幕/i.test(text)) editions.push('中文字幕');
-    if (/english-subtitle|英文字幕/i.test(text)) editions.push('英文字幕');
+    if (/uncensored-leaked/i.test(text)) editions.push('Uncensored leak');
+    else if (/uncensored|无码|無碼/i.test(text)) editions.push('Uncensored');
+    else if (/有码|有碼|^censored$/i.test(labels.trim())) editions.push('Censored');
+    if (/chinese-subtitle|中文字幕/i.test(text)) editions.push('Chinese subtitles');
+    if (/english-subtitle|英文字幕/i.test(text)) editions.push('English subtitles');
     return {workCode: /^(?:\d{0,4}[a-z]{2,12}-\d{2,8}[a-z]?|fc2-ppv-\d{2,12})$/i.test(code) ? code.toUpperCase() : '', editions};
   },
   variants(doc, id) {
@@ -49,7 +40,7 @@ Park.register({
   },
   validId(id) {
     const value = String(id).toLowerCase();
-    if (!/^[a-z0-9][a-z0-9_-]{1,120}$/.test(value)) throw Park.error('NOT_FOUND', '影片编号无效');
+    if (!/^[a-z0-9][a-z0-9_-]{1,120}$/.test(value)) throw Park.error('NOT_FOUND', 'Invalid video code');
     return value;
   },
   literal(value) {
@@ -63,9 +54,9 @@ Park.register({
   },
   async getPage(path, params = {}) {
     const r=await this.http.get(this.BASE + path,{params});
-    if (r.status===404) throw Park.error('NOT_FOUND','影片不存在');
+    if (r.status===404) throw Park.error('NOT_FOUND','Video not found');
     if (!r.ok) throw Park.error('HTTP', '123AV HTTP {value0}',{ params: {value0: r.status},status:r.status});
-    if (r.body.length>4*1024*1024) throw Park.error('PARSE','影片页面过大');
+    if (r.body.length>4*1024*1024) throw Park.error('PARSE','The video page is too large');
     return Park.html.parse(r.body);
   },
   publicUrl(value, base = this.BASE) {
@@ -129,15 +120,15 @@ Park.register({
       const node=doc.querySelector('[x-data^="recSections("]');
       const config=node && node.getAttribute('x-data') || '';
       const key=/\bkey:\s*'([a-f0-9-]{36})'/.exec(config);
-      if (!key || !config.includes("base: 'https://rec2.123av.com'")) throw Park.error('PARSE','推荐配置暂不可用');
+      if (!key || !config.includes("base: 'https://rec2.123av.com'")) throw Park.error('PARSE','Recommendation settings are temporarily unavailable');
       this.recConfig={key:key[1],user:await Park.crypto.uuid()};
       this.recPages=new Map();
     }
     const previous=page>1 && this.recPages.get(page-1);
-    if (page>1 && !previous) throw Park.error('CONFIG','请刷新推荐列表后重试');
+    if (page>1 && !previous) throw Park.error('CONFIG','Refresh recommendations and try again');
     const path=previous?'/next/items/'+encodeURIComponent(previous):'/users/'+this.recConfig.user+'/items';
     const data=await this.recPost(this.recConfig.key,path,previous?{count:12}:{count:12,scenario:'home-recommended',included_properties:['code','title_cn','duration']});
-    if (!data) throw Park.error('HTTP','推荐列表暂不可用');
+    if (!data) throw Park.error('HTTP','Recommendations are temporarily unavailable');
     const items=await this.recItems(data);
     const cursor=/^[a-f0-9]{16,128}$/.test(data.recomm_id || '')?data.recomm_id:'';
     if (cursor) this.recPages.set(page,cursor);
@@ -147,26 +138,26 @@ Park.register({
   async feed(key, req) {
     if (key === 'categories') {
       const category = String(req.options?.category || '');
-      if (category && !/^[a-z0-9-]{1,100}$/.test(category)) throw Park.error('CONFIG', '分类无效');
+      if (category && !/^[a-z0-9-]{1,100}$/.test(category)) throw Park.error('CONFIG', 'Invalid category');
       return this.listing(category ? '/cn/genres/' + category : '/cn/recent', req);
     }
     if (key==='recommended') return this.recommendations(req);
-    if (!['hot','new','recent'].includes(key)) throw Park.error('CONFIG','未知视频列表');
+    if (!['hot','new','recent'].includes(key)) throw Park.error('CONFIG','Unknown video list');
     return this.listing('/cn/'+key,req);
   },
-  searchFilters: [{key: 'sort', label: '排序', default: 'relevant', values: [{value: 'relevant', label: '相关度'}, {value: 'release_date', label: '发行日期'}, {value: 'recent', label: '最近添加'}, {value: 'hot', label: '热门'}, {value: 'today', label: '今天'}, {value: 'week', label: '本周'}, {value: 'month', label: '本月'}]}],
+  searchFilters: [{key: 'sort', label: 'Sort', default: 'relevant', values: [{value: 'relevant', label: 'Relevance'}, {value: 'release_date', label: 'Release date'}, {value: 'recent', label: 'Recently added'}, {value: 'hot', label: 'Popular'}, {value: 'today', label: 'Today'}, {value: 'week', label: 'This week'}, {value: 'month', label: 'This month'}]}],
   async search(req) {
     const category=(req.filters || {}).category;
     if (typeof category==='string' && /^\/cn\/(?:genres|actresses|makers|series|tags)\/[a-z0-9_%+-]+$/i.test(category)) return this.listing(category,req);
     const keyword=String(req.keyword || '').trim();
     if (!keyword) return {items:[],page:1,totalPages:1,hasNext:false};
     const sort = String(req.filters?.sort || 'relevant');
-    if (!["relevant", "release_date", "recent", "hot", "today", "week", "month"].includes(sort)) throw Park.error('CONFIG', '筛选参数无效');
+    if (!["relevant", "release_date", "recent", "hot", "today", "week", "month"].includes(sort)) throw Park.error('CONFIG', 'Invalid filter parameters');
     return this.listing('/cn/search',req,{keyword,sort});
   },
   async filterOptions(req) {
     if (req.scope !== 'feed' || req.feed !== 'categories' || req.filter !== 'category') return [];
-    const doc = await this.getPage('/cn/genres'), options = [{value: '', label: '全部'}], seen = new Set();
+    const doc = await this.getPage('/cn/genres'), options = [{value: '', label: 'All'}], seen = new Set();
     for (const a of doc.querySelectorAll('a[href]')) {
       const m = /^\/cn\/genres\/([a-z0-9-]{1,100})$/.exec(a.getAttribute('href') || '');
       const label = Park.html.text(a).replace(/\s+[\d,]+$/, '');
@@ -174,22 +165,22 @@ Park.register({
       seen.add(m[1]); options.push({value: m[1], label});
       if (options.length >= 500) break;
     }
-    if (!seen.size) throw Park.error('PARSE', '未找到分类');
+    if (!seen.size) throw Park.error('PARSE', 'No categories found');
     return options;
   },
   episodes(doc) {
     const node=doc.querySelector('.watch__main[x-data]');
     const m=node && /^player\(JSON\.parse\('((?:\\.|[^'\\])*)'\)/.exec(node.getAttribute('x-data') || '');
-    if (!m) throw Park.error('UNSUPPORTED','播放线路暂不可用');
+    if (!m) throw Park.error('UNSUPPORTED','Playback is temporarily unavailable');
     let data;
-    try {data=JSON.parse(this.literal(m[1]));} catch (_) {throw Park.error('PARSE','播放线路暂不可用');}
-    if (!Array.isArray(data) || data.length>100) throw Park.error('PARSE','播放线路暂不可用');
+    try {data=JSON.parse(this.literal(m[1]));} catch (_) {throw Park.error('PARSE','Playback is temporarily unavailable');}
+    if (!Array.isArray(data) || data.length>100) throw Park.error('PARSE','Playback is temporarily unavailable');
     return data.filter(e=>e && /^https:\/\/sadie-shop\.site\/e\/[a-z0-9_]+(?:\?[^\s#]*)?$/i.test(e.url || ''));
   },
   async detail(id) {
     id=this.validId(id);
     const doc=await this.getPage('/cn/v/'+id), title=Park.html.text(doc.querySelector('h1'));
-    if (!title) throw Park.error('NOT_FOUND','影片不存在');
+    if (!title) throw Park.error('NOT_FOUND','Video not found');
     const episode=this.episodes(doc)[0];
     const poster=episode && /[?&]poster=([^&]+)/.exec(episode.url);
     let cover='';
@@ -208,23 +199,23 @@ Park.register({
       }
     }
     return {id,title,cover,coverAspect:16/9,url:this.BASE+'/cn/v/'+id,authors,duration,uploaded, ...this.identity(id), variants:this.variants(doc,id),
-      description:Park.html.text(doc.querySelector('.watch__desc-text')),tags:tags.length?[{namespace:'tag',label:'标签',tags}]:[],related:await this.relatedItems(doc,id)};
+      description:Park.html.text(doc.querySelector('.watch__desc-text')),tags:tags.length?[{namespace:'tag',label:'Tags',tags}]:[],related:await this.relatedItems(doc,id)};
   },
   async videos(id) {
     const doc=await this.getPage('/cn/v/'+this.validId(id));
     const episode=this.episodes(doc)[0];
-    if (!episode) throw Park.error('UNSUPPORTED','播放线路暂不可用');
+    if (!episode) throw Park.error('UNSUPPORTED','Playback is temporarily unavailable');
     const token=/\/e\/([a-z0-9_]+)/i.exec(episode.url)[1];
     const origin='https://sadie-shop.site', referer=origin+'/e/'+token;
     const r=await this.http.get(origin+'/stream',{mode:'native',params:{id:token},headers:{Referer:referer}});
-    if (!r.ok || r.body.length>1024*1024) throw Park.error('UNSUPPORTED','播放线路暂不可用');
+    if (!r.ok || r.body.length>1024*1024) throw Park.error('UNSUPPORTED','Playback is temporarily unavailable');
     let data;
-    try {data=JSON.parse(r.body);} catch (_) {throw Park.error('PARSE','播放线路暂不可用');}
+    try {data=JSON.parse(r.body);} catch (_) {throw Park.error('PARSE','Playback is temporarily unavailable');}
     const url=data && data.media && data.media.stream;
-    if (typeof url !== 'string' || !/^https:\/\/[^\s#]+\.m3u8(?:\?[^\s#]*)?$/.test(url)) throw Park.error('UNSUPPORTED','此影片没有可用的 HLS 清晰度');
-    return [{url,quality:Number(this.config.quality)||1080,label:'原画',format:'hls',preferred:true,headers:{Referer:referer,Origin:origin}}];
+    if (typeof url !== 'string' || !/^https:\/\/[^\s#]+\.m3u8(?:\?[^\s#]*)?$/.test(url)) throw Park.error('UNSUPPORTED','No HLS resolution is available for this video');
+    return [{url,quality:Number(this.config.quality)||1080,label:'Original quality',format:'hls',preferred:true,headers:{Referer:referer,Origin:origin}}];
   },
 });
 
 // This plugin declares its own update subscription dimensions and keeps the existing browse entries.
-Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"},{"key":"code","label":"完整番号","hint":"请输入完整番号，例如 ABP-123"},{"key":"series","label":"站点系列","hint":"请使用详情页的系列链接"}],"seriesPattern":"^/cn/series/[a-z0-9_%+-]+$"});
+Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"Search keyword","hint":"Enter a work, author or topic keyword"},{"key":"filter","label":"Tag or author filter","hint":"Add from the detail page tag menu"},{"key":"code","label":"Full catalogue code","hint":"Enter the full code, for example ABP-123"},{"key":"series","label":"Site series","hint":"Use the series link from the detail page"}],"seriesPattern":"^/cn/series/[a-z0-9_%+-]+$"});

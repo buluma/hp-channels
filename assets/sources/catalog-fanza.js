@@ -1,31 +1,22 @@
 Park.register({
-  i18n: {
-    "zh-Hant": {"已购买": "已購買", "分类累计排序（非周期榜）": "分類累計排序（非週期榜）", "月度女优榜": "月度女優榜", "累计人气": "累計人氣", "累计销量": "累計銷量", "评价排序": "評價排序"},
-    ja: {"已购买": "購入済み", "分类累计排序（非周期榜）": "ジャンル累計順（期間別ではありません）", "月度女优榜": "月間女優ランキング", "累计人气": "累計人気", "累计销量": "累計販売数", "评价排序": "レビュー順"},
-    ko: {"已购买": "구매함", "分类累计排序（非周期榜）": "장르 누적 순위(기간별 아님)", "月度女优榜": "월간 배우 순위", "累计人气": "누적 인기", "累计销量": "누적 판매량", "评价排序": "평점순"},
-    en: {"已购买": "Purchased", "分类累计排序（非周期榜）": "Cumulative ranking by genre (not periodic)", "月度女优榜": "Monthly actress ranking", "累计人气": "All-time popularity", "累计销量": "All-time sales", "评价排序": "By rating"},
-    es: {"已购买": "Comprado", "分类累计排序（非周期榜）": "Clasificación acumulada por género (no periódica)", "月度女优榜": "Ranking mensual de actrices", "累计人气": "Popularidad acumulada", "累计销量": "Ventas acumuladas", "评价排序": "Por valoración"},
-    ru: {"已购买": "Куплено", "分类累计排序（非周期榜）": "Накопительный рейтинг по жанру (без периода)", "月度女优榜": "Ежемесячный рейтинг актрис", "累计人气": "Популярность за всё время", "累计销量": "Продажи за всё время", "评价排序": "По оценкам"},
-    ar: {"已购买": "تم الشراء", "分类累计排序（非周期榜）": "ترتيب تراكمي حسب النوع (غير دوري)", "月度女优榜": "ترتيب الممثلات الشهري", "累计人气": "الشعبية الإجمالية", "累计销量": "المبيعات الإجمالية", "评价排序": "حسب التقييم"},
-  },
-  key: 'catalog-fanza', name: 'FANZA', version: '0.0.13', minAppVersion: '0.11.0',
+  key: 'catalog-fanza', name: 'FANZA', version: '0.0.14', minAppVersion: '0.11.0',
   type: 'video', category: 'jav', metadataOnly: true,
-  description: '排行榜与作品资料', homepage: 'https://video.dmm.co.jp/',
+  description: 'Rankings and work information', homepage: 'https://video.dmm.co.jp/',
   domains: ['dmm.co.jp'], network: { vpnHint: true },
   defaultFeed: 'AV',
   feeds: ['AV', 'AMATEUR', 'ANIME'].map(floor => ({key: floor,
-    label: {AV: 'JAV', AMATEUR: '素人', ANIME: '里番'}[floor],
-    options: [{key: 'sort', label: '排序', default: 'SALES_RANK_SCORE', values: [
-      {value: 'SALES_RANK_SCORE', label: '热门'}, {value: 'RELEASE_DATE', label: '最新'},
-      {value: 'REVIEW_RANK_SCORE', label: '评分'},
+    label: {AV: 'JAV', AMATEUR: 'Amateur', ANIME: 'Adult anime'}[floor],
+    options: [{key: 'sort', label: 'Sort', default: 'SALES_RANK_SCORE', values: [
+      {value: 'SALES_RANK_SCORE', label: 'Popular'}, {value: 'RELEASE_DATE', label: 'Latest'},
+      {value: 'REVIEW_RANK_SCORE', label: 'Score'},
     ]}]})),
   searchFilters: [
-    {key: 'floor', label: '分类', default: 'AV', values: [
-      {value: 'AV', label: 'JAV'}, {value: 'AMATEUR', label: '素人'}, {value: 'ANIME', label: '里番'},
+    {key: 'floor', label: 'Categories', default: 'AV', values: [
+      {value: 'AV', label: 'JAV'}, {value: 'AMATEUR', label: 'Amateur'}, {value: 'ANIME', label: 'Adult anime'},
     ]},
-    {key: 'sort', label: '排序', default: 'SALES_RANK_SCORE', values: [
-      {value: 'SALES_RANK_SCORE', label: '热门'}, {value: 'RELEASE_DATE', label: '最新'},
-      {value: 'REVIEW_RANK_SCORE', label: '评分'},
+    {key: 'sort', label: 'Sort', default: 'SALES_RANK_SCORE', values: [
+      {value: 'SALES_RANK_SCORE', label: 'Popular'}, {value: 'RELEASE_DATE', label: 'Latest'},
+      {value: 'REVIEW_RANK_SCORE', label: 'Score'},
     ]},
   ],
   workCode(value) {
@@ -36,7 +27,7 @@ Park.register({
   async browse(floor, keyword, req = {}) {
     const page = Math.max(1, Number(req.page) || 1), limit = 24;
     const sort = (req.filters || req.options)?.sort || 'SALES_RANK_SCORE';
-    if (!['AV', 'AMATEUR', 'ANIME'].includes(floor) || !['SALES_RANK_SCORE', 'RELEASE_DATE', 'REVIEW_RANK_SCORE'].includes(sort)) throw Park.error('CONFIG', '未知列表');
+    if (!['AV', 'AMATEUR', 'ANIME'].includes(floor) || !['SALES_RANK_SCORE', 'RELEASE_DATE', 'REVIEW_RANK_SCORE'].includes(sort)) throw Park.error('CONFIG', 'Unknown list');
     const data = await this.query(`query SearchInformation($queryWord: String!, $floor: PPVFloor!, $offset: Int!) {
       legacySearchPPV(queryWord: $queryWord, limit: 24, offset: $offset, floor: $floor, sort: ${sort},
         facetLimit: 1, includeExplicit: true, excludeUndelivered: true) {
@@ -44,9 +35,9 @@ Park.register({
       }
     }`, {queryWord: String(keyword || '').trim(), floor, offset: (page - 1) * limit});
     const rows = data.legacySearchPPV?.result?.contents;
-    if (!Array.isArray(rows)) throw Park.error('PARSE', '作品资料无效');
+    if (!Array.isArray(rows)) throw Park.error('PARSE', 'Invalid work information');
     const items = rows.map(row => {
-      if (!/^[a-z0-9_]{2,60}$/i.test(row.id) || !row.title) throw Park.error('PARSE', '作品资料无效');
+      if (!/^[a-z0-9_]{2,60}$/i.test(row.id) || !row.title) throw Park.error('PARSE', 'Invalid work information');
       return {id: `${floor}:${row.id}`, code: this.workCode(row.makerContentId || row.id), title: row.title,
         category: floor === 'ANIME' ? 'anime' : 'jav',
         cover: row.packageImage?.mediumUrl || row.packageImage?.largeUrl || '',
@@ -57,19 +48,19 @@ Park.register({
   async feed(key, req) { return this.browse(key, '', req); },
   async search(req) { return this.browse(req.filters?.floor || 'AV', req.keyword, req); },
   rankings: [...['AV', 'AMATEUR', 'ANIME'].map((floor) => ({
-    key: floor, label: { AV: 'JAV', AMATEUR: '素人', ANIME: '里番' }[floor],
-    category: floor === 'ANIME' ? 'anime' : 'jav', section: 'market', metric: '官方销量榜',
-    options: [{ key: 'period', label: '周期', default: 'weekly', values: [
-      { value: 'trending', label: '实时' }, { value: 'daily', label: '日榜' },
-      { value: 'weekly', label: '周榜' }, { value: 'monthly', label: '月榜' },
+    key: floor, label: { AV: 'JAV', AMATEUR: 'Amateur', ANIME: 'Adult anime' }[floor],
+    category: floor === 'ANIME' ? 'anime' : 'jav', section: 'market', metric: 'Official sales ranking',
+    options: [{ key: 'period', label: 'Period', default: 'weekly', values: [
+      { value: 'trending', label: 'Real time' }, { value: 'daily', label: 'Daily' },
+      { value: 'weekly', label: 'Weekly' }, { value: 'monthly', label: 'Monthly' },
     ] }],
   })),
-  { key: 'actresses', label: '女优榜', kind: 'actress', category: 'jav', section: 'market', metric: '月度女优榜' },
-  { key: 'genres', label: '分类榜', kind: 'genre', category: 'jav', section: 'market', metric: '分类累计排序（非周期榜）', options: [
-    { key: 'genre', label: '分类', dynamic: true },
-    { key: 'sort', label: '排序', default: 'SALES_RANK_SCORE', values: [
-      { value: 'SALES_RANK_SCORE', label: '累计人气' }, { value: 'SALES_COUNT', label: '累计销量' },
-      { value: 'REVIEW_RANK_SCORE', label: '评价排序' },
+  { key: 'actresses', label: 'Actress rankings', kind: 'actress', category: 'jav', section: 'market', metric: 'Monthly actress ranking' },
+  { key: 'genres', label: 'Genre rankings', kind: 'genre', category: 'jav', section: 'market', metric: 'Cumulative ranking by genre (not periodic)', options: [
+    { key: 'genre', label: 'Categories', dynamic: true },
+    { key: 'sort', label: 'Sort', default: 'SALES_RANK_SCORE', values: [
+      { value: 'SALES_RANK_SCORE', label: 'All-time popularity' }, { value: 'SALES_COUNT', label: 'All-time sales' },
+      { value: 'REVIEW_RANK_SCORE', label: 'By rating' },
     ] },
   ] }],
   async query(query, variables = {}) {
@@ -79,19 +70,19 @@ Park.register({
       json: { query, variables },
     });
     const data = this.http.ensureOk(response).json();
-    if (data.errors || !data.data) throw Park.error('PARSE', '排行榜解析失败');
+    if (data.errors || !data.data) throw Park.error('PARSE', 'Could not parse the ranking');
     return data.data;
   },
   async comments(value, req = {}) {
     const id = String(value).replace(/^(?:AV|AMATEUR|ANIME):/, ''), sort = req.sort && req.sort !== 'default' ? String(req.sort) : 'HELPFUL_COUNT_DESC';
-    if (!/^[a-z0-9_]{2,60}$/i.test(id)) throw Park.error('NOT_FOUND', '作品编号无效');
+    if (!/^[a-z0-9_]{2,60}$/i.test(id)) throw Park.error('NOT_FOUND', 'Invalid work ID');
     if (req.parentId || !['HELPFUL_COUNT_DESC', 'RELEASE_DESC', 'VALUE_DESC'].includes(sort)) {
-      throw Park.error('UNSUPPORTED', '评论暂不支持此操作');
+      throw Park.error('UNSUPPORTED', 'This comment operation is unavailable');
     }
-    if (req.cursor != null && !/^\d{1,9}$/.test(String(req.cursor))) throw Park.error('CONFIG', '评论参数无效');
+    if (req.cursor != null && !/^\d{1,9}$/.test(String(req.cursor))) throw Park.error('CONFIG', 'Invalid comment parameters');
     const page = Math.max(1, Math.floor(Number(req.page) || 1));
     const offset = req.cursor == null ? (page - 1) * 10 : Number(req.cursor);
-    if (!Number.isSafeInteger(offset) || offset < 0 || offset > 100000000 || offset % 10) throw Park.error('CONFIG', '评论参数无效');
+    if (!Number.isSafeInteger(offset) || offset < 0 || offset > 100000000 || offset % 10) throw Park.error('CONFIG', 'Invalid comment parameters');
     const response = this.http.ensureOk(await this.http.post('https://api.video.dmm.co.jp/graphql', {
       readOnly: true,
       headers: {Referer: this.homepage, Origin: 'https://video.dmm.co.jp', 'Fanza-Device': 'BROWSER'},
@@ -101,30 +92,30 @@ Park.register({
         }
       }`, variables: {id, sort, offset}},
     }));
-    let data; try { data = response.json(); } catch (_) { throw Park.error('PARSE', '评论数据无效'); }
+    let data; try { data = response.json(); } catch (_) { throw Park.error('PARSE', 'Invalid comment data'); }
     const rows = data?.data?.reviews?.items;
-    if (data?.errors || !Array.isArray(rows)) throw Park.error('PARSE', '评论数据无效');
+    if (data?.errors || !Array.isArray(rows)) throw Park.error('PARSE', 'Invalid comment data');
     const items = [], seen = new Set();
     for (const row of rows) {
-      if (row?.id == null || !String(row.id).trim() || typeof row.comment !== 'string') throw Park.error('PARSE', '评论数据无效');
+      if (row?.id == null || !String(row.id).trim() || typeof row.comment !== 'string') throw Park.error('PARSE', 'Invalid comment data');
       const reviewId = String(row.id), body = Park.comments.text([row.title, row.comment].filter(v => typeof v === 'string' && v.trim()).join('\n'));
       if (!body.length || seen.has(reviewId)) continue;
       seen.add(reviewId);
       const reviewer = String(row.reviewerId || ''), rating = row.rating;
       items.push({id: reviewId, author: {name: String(row.nickname || ''),
         url: /^[a-z0-9_-]{1,128}$/i.test(reviewer) ? 'https://review.dmm.co.jp/review-front/reviewer/list/' + encodeURIComponent(reviewer) : undefined,
-        badges: row.isPurchased === true ? ['已购买'] : []}, body,
+        badges: row.isPurchased === true ? ['Purchased'] : []}, body,
         date: typeof row.publishDate === 'string' ? row.publishDate : undefined,
         likes: Math.max(0, Number(row.helpfulCount) || 0), rating: Number.isFinite(rating) && rating >= 0 && rating <= 5 ? rating : undefined,
         spoiler: row.isExposure === true, repliesAvailable: false});
     }
     const hasNext = rows.length === 10;
     return {items, page: offset / 10 + 1, hasNext, cursor: hasNext ? String(offset + 10) : null,
-      sorts: [{value: 'HELPFUL_COUNT_DESC', label: '热门'}, {value: 'RELEASE_DESC', label: '最新'}, {value: 'VALUE_DESC', label: '评分'}]};
+      sorts: [{value: 'HELPFUL_COUNT_DESC', label: 'Popular'}, {value: 'RELEASE_DESC', label: 'Latest'}, {value: 'VALUE_DESC', label: 'Score'}]};
   },
 
   async metadataSearch(keyword, context = {}) {
-    if (!String(keyword || '').trim()) throw Park.error('CONFIG', '请输入关键词');
+    if (!String(keyword || '').trim()) throw Park.error('CONFIG', 'Enter a keyword');
     const floors = context.category === 'anime' ? ['ANIME'] : ['AV', 'AMATEUR'];
     const pages = await Promise.all(floors.map(floor => this.browse(floor, keyword, {page: 1})));
     return pages.flatMap(page => page.items);
@@ -132,13 +123,13 @@ Park.register({
   async metadataDetail(value, context = {}) {
     const scoped = /^(AV|AMATEUR|ANIME):([a-z0-9_]{2,60})$/i.exec(String(value));
     const id = scoped ? scoped[2] : String(value);
-    if (!/^[a-z0-9_]{2,60}$/i.test(id)) throw Park.error('NOT_FOUND', '作品编号无效');
+    if (!/^[a-z0-9_]{2,60}$/i.test(id)) throw Park.error('NOT_FOUND', 'Invalid work ID');
     const data = await this.query(`query WorkInformation($id: ID!) {
       ppvContent(id: $id) { id title makerContentId deliveryStartDate description duration packageImage { largeUrl mediumUrl }
         actresses { name } genres { name } sampleImages { imageUrl largeImageUrl } }
     }`, { id });
     const work = data.ppvContent;
-    if (!work || work.id !== id || !work.title) throw Park.error('PARSE', '作品资料无效');
+    if (!work || work.id !== id || !work.title) throw Park.error('PARSE', 'Invalid work information');
     const floor = { ANIME: 'anime', AMATEUR: 'amateur' }[scoped?.[1]?.toUpperCase() || context.board] || 'av';
     return { id: scoped ? String(value) : id, code: this.workCode(work.makerContentId || id), title: work.title, description: work.description || '',
       url: `${this.homepage}${floor}/content/?id=${encodeURIComponent(id)}`,
@@ -161,8 +152,8 @@ Park.register({
     const rows = data.legacySearchPPV?.result?.facet?.genre?.items;
     const values = (Array.isArray(rows) ? rows : []).filter(r => /^\d+$/.test(r.id) && r.name)
       .map(r => ({ value: r.id, label: r.name }));
-    if (!values.length) throw Park.error('PARSE', '排行榜解析失败');
-    this.genreOptions = [{ key: 'genre', label: '分类', type: 'select', default: values[0].value, values }];
+    if (!values.length) throw Park.error('PARSE', 'Could not parse the ranking');
+    this.genreOptions = [{ key: 'genre', label: 'Categories', type: 'select', default: values[0].value, values }];
     return this.genreOptions;
   },
   work(id, content, rank, floor = 'AV') {
@@ -184,13 +175,13 @@ Park.register({
         }
       }`, { limit, offset: (page - 1) * limit });
       const rows = data.ppvActressRanking?.items;
-      if (!Array.isArray(rows) || (!rows.length && page === 1)) throw Park.error('PARSE', '排行榜解析失败');
+      if (!Array.isArray(rows) || (!rows.length && page === 1)) throw Park.error('PARSE', 'Could not parse the ranking');
       const items = rows.filter(r => /^\d+$/.test(r.actress?.id) && r.actress.name && r.rank > 0).map(r => ({
         id: r.actress.id, rank: r.rank, title: r.actress.name, keyword: r.actress.name,
         cover: r.actress.imageUrl || '', workCount: r.actress.contentsCountOnSale,
         url: `${this.homepage}av/list/?actress=${r.actress.id}`,
       }));
-      if (rows.length && !items.length) throw Park.error('PARSE', '排行榜解析失败');
+      if (rows.length && !items.length) throw Park.error('PARSE', 'Could not parse the ranking');
       return { items, page, hasNext: rows.length === limit };
     }
     if (floor === 'genres') {
@@ -202,9 +193,9 @@ Park.register({
       }`, { limit, offset: (page - 1) * limit, sort: req.options.sort,
         filter: { genreIds: { ids: [{ id: req.options.genre }], op: 'AND' } } });
       const rows = data.legacySearchPPV?.result?.contents;
-      if (!Array.isArray(rows)) throw Park.error('PARSE', '排行榜解析失败');
+      if (!Array.isArray(rows)) throw Park.error('PARSE', 'Could not parse the ranking');
       const items = rows.map((r, i) => this.work(r.id, r, (page - 1) * limit + i + 1)).filter(Boolean);
-      if (rows.length && !items.length) throw Park.error('PARSE', '排行榜解析失败');
+      if (rows.length && !items.length) throw Park.error('PARSE', 'Could not parse the ranking');
       return { items, page, hasNext: rows.length === limit };
     }
     const query = `query Ranking($filter: PPVContentRankingFilterInput, $limit: Int!, $offset: Int!, $amateur: Boolean!) {
@@ -222,9 +213,9 @@ Park.register({
     });
     const data = this.http.ensureOk(response).json();
     const rows = data.data?.ppvContentRanking?.items;
-    if (data.errors || !Array.isArray(rows) || (!rows.length && page === 1)) throw Park.error('PARSE', '排行榜解析失败');
+    if (data.errors || !Array.isArray(rows) || (!rows.length && page === 1)) throw Park.error('PARSE', 'Could not parse the ranking');
     const items = rows.map(row => this.work(row.id, row.content, row.rank, floor)).filter(Boolean);
-    if (rows.length && !items.length) throw Park.error('PARSE', '排行榜解析失败');
+    if (rows.length && !items.length) throw Park.error('PARSE', 'Could not parse the ranking');
     return { items, page, hasNext: rows.length === limit };
   },
 });

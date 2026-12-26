@@ -2,14 +2,14 @@
 (function () {
   const ORIGINS = ['https://www.wn001.cfd', 'https://www.wn002.cfd', 'https://www.wn10.cfd', 'https://www.wnacg.com', 'https://www.wnacg.ru'];
   const CATEGORIES = [
-    ['5', '同人志'], ['1', '同人志（汉化）'], ['12', '同人志（日文）'], ['16', '同人志（英文）'],
-    ['6', '单行本'], ['9', '单行本（汉化）'], ['13', '单行本（日文）'], ['17', '单行本（英文）'],
-    ['7', '短篇'], ['10', '短篇（汉化）'], ['14', '短篇（日文）'], ['18', '短篇（英文）'],
-    ['19', '韩漫'], ['38', '韩漫合集'], ['2', 'CG画集'], ['37', 'AI图集'], ['22', '3D漫画'], ['3', 'Cosplay'],
+    ['5', 'Doujinshi'], ['1', 'Doujinshi (Chinese-translated)'], ['12', 'Doujinshi (Japanese)'], ['16', 'Doujinshi (English)'],
+    ['6', 'Manga volumes'], ['9', 'Manga volumes (Chinese-translated)'], ['13', 'Manga volumes (Japanese)'], ['17', 'Manga volumes (English)'],
+    ['7', 'Short'], ['10', 'One-shots (Chinese-translated)'], ['14', 'One-shots (Japanese)'], ['18', 'One-shots (English)'],
+    ['19', 'Korean comics'], ['38', 'Manhwa collections'], ['2', 'CG art collections'], ['37', 'AI galleries'], ['22', '3D comics'], ['3', 'Cosplay'],
   ].map(([value, label]) => ({ value, label }));
   const text = (node) => Park.html.text(node).replace(/\s+/g, ' ').trim();
-  const error = () => Park.error('PARSE', '站点返回了无效结果');
-  const missing = () => Park.error('NOT_FOUND', '内容不存在');
+  const error = () => Park.error('PARSE', 'The site returned an invalid result');
+  const missing = () => Park.error('NOT_FOUND', 'Content not found');
   const idOf = (value) => {
     const id = String(value ?? '');
     if (!/^\d{1,9}$/.test(id)) throw missing();
@@ -43,17 +43,8 @@
   const language = (category) => /漢化|汉化/.test(category) ? 'chinese' : /日語|日文/.test(category) ? 'japanese' : /English|英文/i.test(category) ? 'english' : '';
 
   Park.register({
-    i18n: {
-      "zh-Hant": {"3D漫画": "3D 漫畫", "AI图集": "AI 圖集", "CG画集": "CG 畫集", "今年": "今年", "单行本": "單行本", "单行本（日文）": "單行本（日文）", "单行本（汉化）": "單行本（漢化）", "单行本（英文）": "單行本（英文）", "可搜索作品名、作者；支持 tag:标签 和 WNACG 编号直达。输入 tag:全彩 tag:原創 可同时匹配两个标签。": "可搜尋作品名、作者；支援 tag:標籤 和 WNACG 編號直達。輸入 tag:全彩 tag:原創 可同時比對兩個標籤。", "同人志（日文）": "同人誌（日文）", "同人志（汉化）": "同人誌（漢化）", "同人志（英文）": "同人誌（英文）", "汉化漫画与图集，支持多话合集和自动切换线路": "漢化漫畫與圖集，支援多話合集和自動切換線路", "短篇（日文）": "短篇（日文）", "短篇（汉化）": "短篇（漢化）", "短篇（英文）": "短篇（英文）", "绅士漫画": "紳士漫畫", "韩漫合集": "韓漫合集"},
-      "ja": {"3D漫画": "3D 漫画", "AI图集": "AI 画集", "CG画集": "CG 画集", "今年": "今年", "单行本": "単行本", "单行本（日文）": "単行本（日本語）", "单行本（汉化）": "単行本（中国語翻訳）", "单行本（英文）": "単行本（英語）", "可搜索作品名、作者；支持 tag:标签 和 WNACG 编号直达。输入 tag:全彩 tag:原創 可同时匹配两个标签。": "作品名・作者で検索できます。tag:タグ によるタグ検索や WNACG ID による直接表示にも対応。tag:全彩 tag:原創 と入力すると両方のタグに一致します。", "同人志（日文）": "同人誌（日本語）", "同人志（汉化）": "同人誌（中国語翻訳）", "同人志（英文）": "同人誌（英語）", "汉化漫画与图集，支持多话合集和自动切换线路": "中国語翻訳の漫画や画集。複数話をまとめた作品と接続先の自動切り替えに対応", "短篇（日文）": "短編（日本語）", "短篇（汉化）": "短編（中国語翻訳）", "短篇（英文）": "短編（英語）", "绅士漫画": "紳士漫画", "韩漫合集": "韓国漫画集"},
-      "ko": {"3D漫画": "3D 만화", "AI图集": "AI 이미지 모음", "CG画集": "CG 화집", "今年": "올해", "单行本": "단행본", "单行本（日文）": "단행본 (일본어)", "单行本（汉化）": "단행본 (중국어 번역)", "单行本（英文）": "단행본 (영어)", "可搜索作品名、作者；支持 tag:标签 和 WNACG 编号直达。输入 tag:全彩 tag:原創 可同时匹配两个标签。": "제목이나 작가로 검색할 수 있습니다. tag:태그 검색과 WNACG ID로 작품 바로 열기도 지원합니다. tag:全彩 tag:原創을 입력하면 두 태그를 모두 검색합니다.", "同人志（日文）": "동인지 (일본어)", "同人志（汉化）": "동인지 (중국어 번역)", "同人志（英文）": "동인지 (영어)", "汉化漫画与图集，支持多话合集和自动切换线路": "중국어 번역 만화와 화보를 제공하며, 여러 화 모음과 자동 서버 전환을 지원합니다", "短篇（日文）": "단편 (일본어)", "短篇（汉化）": "단편 (중국어 번역)", "短篇（英文）": "단편 (영어)", "绅士漫画": "WNACG", "韩漫合集": "한국 만화 모음"},
-      "en": {"3D漫画": "3D comics", "AI图集": "AI galleries", "CG画集": "CG art collections", "今年": "This year", "单行本": "Manga volumes", "单行本（日文）": "Manga volumes (Japanese)", "单行本（汉化）": "Manga volumes (Chinese-translated)", "单行本（英文）": "Manga volumes (English)", "可搜索作品名、作者；支持 tag:标签 和 WNACG 编号直达。输入 tag:全彩 tag:原創 可同时匹配两个标签。": "Search by title or author; use tag:keyword for tags or a WNACG ID to open a work directly. Enter tag:全彩 tag:原創 to match both tags.", "同人志（日文）": "Doujinshi (Japanese)", "同人志（汉化）": "Doujinshi (Chinese-translated)", "同人志（英文）": "Doujinshi (English)", "汉化漫画与图集，支持多话合集和自动切换线路": "Chinese-translated comics and galleries, with multi-chapter collections and automatic server switching", "短篇（日文）": "One-shots (Japanese)", "短篇（汉化）": "One-shots (Chinese-translated)", "短篇（英文）": "One-shots (English)", "绅士漫画": "WNACG", "韩漫合集": "Manhwa collections"},
-      "es": {"3D漫画": "Cómics 3D", "AI图集": "Galerías de IA", "CG画集": "Colecciones de arte CG", "今年": "Este año", "单行本": "Tomos de manga", "单行本（日文）": "Tomos de manga (japonés)", "单行本（汉化）": "Tomos de manga (traducidos al chino)", "单行本（英文）": "Tomos de manga (inglés)", "可搜索作品名、作者；支持 tag:标签 和 WNACG 编号直达。输入 tag:全彩 tag:原創 可同时匹配两个标签。": "Busca por título o autor; usa tag:etiqueta para buscar etiquetas o un ID de WNACG para abrir una obra directamente. Escribe tag:全彩 tag:原創 para exigir ambas etiquetas.", "同人志（日文）": "Doujinshi (japonés)", "同人志（汉化）": "Doujinshi (traducidos al chino)", "同人志（英文）": "Doujinshi (inglés)", "汉化漫画与图集，支持多话合集和自动切换线路": "Cómics traducidos al chino y galerías, con colecciones de varios capítulos y cambio automático de servidor", "短篇（日文）": "Historias cortas (japonés)", "短篇（汉化）": "Historias cortas (traducidas al chino)", "短篇（英文）": "Historias cortas (inglés)", "绅士漫画": "WNACG", "韩漫合集": "Colecciones de manhwa"},
-      "ru": {"3D漫画": "3D-комиксы", "AI图集": "Галереи ИИ", "CG画集": "Сборники CG-иллюстраций", "今年": "В этом году", "单行本": "Тома манги", "单行本（日文）": "Тома манги (японский)", "单行本（汉化）": "Тома манги (перевод на китайский)", "单行本（英文）": "Тома манги (английский)", "可搜索作品名、作者；支持 tag:标签 和 WNACG 编号直达。输入 tag:全彩 tag:原創 可同时匹配两个标签。": "Ищите по названию или автору; используйте tag:тег для поиска по тегу или ID WNACG для прямого открытия произведения. Введите tag:全彩 tag:原創 для поиска по обоим тегам.", "同人志（日文）": "Додзинси (японский)", "同人志（汉化）": "Додзинси (перевод на китайский)", "同人志（英文）": "Додзинси (английский)", "汉化漫画与图集，支持多话合集和自动切换线路": "Комиксы в переводе на китайский и галереи, сборники из нескольких глав и автоматическое переключение серверов", "短篇（日文）": "Короткие истории (японский)", "短篇（汉化）": "Короткие истории (перевод на китайский)", "短篇（英文）": "Короткие истории (английский)", "绅士漫画": "WNACG", "韩漫合集": "Сборники манхвы"},
-      "ar": {"3D漫画": "قصص مصورة ثلاثية الأبعاد", "AI图集": "معارض صور بالذكاء الاصطناعي", "CG画集": "مجموعات رسومات CG", "今年": "هذا العام", "单行本": "مجلدات مانغا", "单行本（日文）": "مجلدات مانغا (اليابانية)", "单行本（汉化）": "مجلدات مانغا (مترجمة إلى الصينية)", "单行本（英文）": "مجلدات مانغا (الإنجليزية)", "可搜索作品名、作者；支持 tag:标签 和 WNACG 编号直达。输入 tag:全彩 tag:原創 可同时匹配两个标签。": "ابحث بالعنوان أو المؤلف؛ استخدم tag:وسم للبحث بالوسوم أو معرّف WNACG لفتح العمل مباشرة. اكتب ‎tag:全彩 tag:原創‎ لمطابقة الوسمين.", "同人志（日文）": "دوجينشي (اليابانية)", "同人志（汉化）": "دوجينشي (مترجم إلى الصينية)", "同人志（英文）": "دوجينشي (الإنجليزية)", "汉化漫画与图集，支持多话合集和自动切换线路": "قصص مصورة مترجمة إلى الصينية ومعارض صور، مع مجموعات متعددة الفصول وتبديل تلقائي للخوادم", "短篇（日文）": "قصص قصيرة (اليابانية)", "短篇（汉化）": "قصص قصيرة (مترجمة إلى الصينية)", "短篇（英文）": "قصص قصيرة (الإنجليزية)", "绅士漫画": "WNACG", "韩漫合集": "مجموعات مانهوا"},
-    },
-    key: 'wnacg', name: '绅士漫画', version: '0.0.10', minAppVersion: '0.9.2', type: 'comic', category: 'doujin', color: '#E86F9C',
-    description: '汉化漫画与图集，支持多话合集和自动切换线路',
+    key: 'wnacg', name: 'WNACG', version: '0.0.11', minAppVersion: '0.9.2', type: 'comic', category: 'doujin', color: '#E86F9C',
+    description: 'Chinese-translated comics and galleries, with multi-chapter collections and automatic server switching',
     homepage: 'https://www.wnacg.com', language: 'multi',
     domains: ['wnacg.com', 'wnacg.ru', 'wn001.cfd', 'wn002.cfd', 'wn10.cfd', 'wnacg01.link', 'wnacg02.link'],
     linkPatterns: [
@@ -66,19 +57,19 @@
     network: { mode: 'native', headers: {
       'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36',
     } },
-    rankings: [{ key: 'ranking', label: '排行榜', category: 'doujin', metric: '站内热度', feed: 'ranking' }],
+    rankings: [{ key: 'ranking', label: 'Rankings', category: 'doujin', metric: 'Site popularity', feed: 'ranking' }],
     defaultFeed: 'ranking',
     feeds: [
-      { key: 'latest', label: '最新' },
-      { key: 'ranking', label: '排行榜', options: [{ key: 'period', label: '周期', default: 'week', values: [
-        { value: 'day', label: '今日' }, { value: 'week', label: '本周' }, { value: 'month', label: '本月' }, { value: 'year', label: '今年' },
+      { key: 'latest', label: 'Latest' },
+      { key: 'ranking', label: 'Rankings', options: [{ key: 'period', label: 'Period', default: 'week', values: [
+        { value: 'day', label: 'Today' }, { value: 'week', label: 'This week' }, { value: 'month', label: 'This month' }, { value: 'year', label: 'This year' },
       ] }] },
-      { key: 'category', label: '分类', options: [{ key: 'category', label: '分类', default: '1', values: CATEGORIES }] },
+      { key: 'category', label: 'Categories', options: [{ key: 'category', label: 'Categories', default: '1', values: CATEGORIES }] },
     ],
-    searchHint: '可搜索作品名、作者；支持 tag:标签 和 WNACG 编号直达。输入 tag:全彩 tag:原創 可同时匹配两个标签。',
-    searchFilters: [{ key: 'sort', label: '排序', default: 'create_time_DESC', values: [
-      { value: 'create_time_DESC', label: '最新' }, { value: 'heat_day_DESC', label: '今日热门' },
-      { value: 'heat_week_DESC', label: '本周热门' }, { value: 'heat_month_DESC', label: '本月热门' }, { value: 'heat_year_DESC', label: '今年' },
+    searchHint: 'Search by title or author; use tag:keyword for tags or a WNACG ID to open a work directly. Enter tag:全彩 tag:原創 to match both tags.',
+    searchFilters: [{ key: 'sort', label: 'Sort', default: 'create_time_DESC', values: [
+      { value: 'create_time_DESC', label: 'Latest' }, { value: 'heat_day_DESC', label: 'Popular today' },
+      { value: 'heat_week_DESC', label: 'Popular this week' }, { value: 'heat_month_DESC', label: 'Popular this month' }, { value: 'heat_year_DESC', label: 'This year' },
     ] }],
 
     async init() {
@@ -214,17 +205,17 @@
 
     async comments(value, req = {}) {
       const id = idOf(value), page = Math.max(1, Math.floor(Number(req.page) || 1));
-      if (req.parentId) throw Park.error('UNSUPPORTED', '此内容暂不支持评论');
+      if (req.parentId) throw Park.error('UNSUPPORTED', 'Comments are unavailable for this content');
       const sort = req.sort === 'new' ? 'new' : 'hot';
       const {doc, origin} = await this.request(`/?ctl=comment&act=frag&aid=${id}&sort=${sort}&page=${page}`,
         (html, origin) => {
           const doc = Park.html.parse(html);
-          if (!doc.querySelector('.plItem, .plEmpty')) throw Park.error('PARSE', '评论数据无效');
+          if (!doc.querySelector('.plItem, .plEmpty')) throw Park.error('PARSE', 'Invalid comment data');
           return {doc, origin};
         });
       const parse = (row, parentId) => {
         const cid = row.getAttribute('data-id'), content = row.querySelector('.plText');
-        if (!/^\d+$/.test(cid || '') || !content) throw Park.error('PARSE', '评论数据无效');
+        if (!/^\d+$/.test(cid || '') || !content) throw Park.error('PARSE', 'Invalid comment data');
         const replies = parentId ? [] : [...row.querySelectorAll('.plReplies .plRe')].map(r => parse(r, cid)).filter(c => c.body.length);
         return {id: cid, parentId, author: {name: text(row.querySelector('.plName')),
           avatar: Park.comments.url(row.querySelector('.plAv, .plReAv')?.getAttribute('src'), origin) || undefined},
@@ -233,7 +224,7 @@
       };
       const rows = [...doc.querySelectorAll('.plItem')];
       return {items: rows.map(row => parse(row)).filter(c => c.body.length), hasNext: rows.length === 10,
-        sorts: [{value: 'hot', label: '热门'}, {value: 'new', label: '最新'}]};
+        sorts: [{value: 'hot', label: 'Popular'}, {value: 'new', label: 'Latest'}]};
     },
     async detail(value) {
       const id = idOf(value);
@@ -283,7 +274,7 @@
         category, language: language(category), pages, chapters, singleChapterId: chapters ? null : id, authors: [],
         description: text(info?.querySelector('p')).replace(/^簡介：/, ''),
         uploader: text(doc.querySelector('.uwuinfo a[href*="albums-user"]')),
-        tags: tags.length ? [{ namespace: 'tag', label: '标签', tags }] : [],
+        tags: tags.length ? [{ namespace: 'tag', label: 'Tags', tags }] : [],
         thumbnails, thumbnailsTotal: chapters ? 0 : pages,
       };
     },
@@ -357,4 +348,4 @@
 })();
 
 // This plugin declares its own update subscription dimensions and keeps the existing browse entries.
-Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"},{"key":"work","label":"作品连载","hint":"作品编号或详情链接"}]});
+Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"Search keyword","hint":"Enter a work, author or topic keyword"},{"key":"filter","label":"Tag or author filter","hint":"Add from the detail page tag menu"},{"key":"work","label":"Serial work","hint":"Work ID or detail link"}]});

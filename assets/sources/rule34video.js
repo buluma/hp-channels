@@ -1,32 +1,23 @@
 /* Rule34Video: static KVS data; player scripts are never executed. */
 Park.register({
-  i18n: {
-    "zh-Hant": {"同人动画与游戏角色短片，支持评分榜、搜索和多清晰度 MP4": "同人動畫與遊戲角色短片，支援評分榜、搜尋和多畫質 MP4"},
-    "ja": {"同人动画与游戏角色短片，支持评分榜、搜索和多清晰度 MP4": "同人アニメ・ゲームキャラクター動画。評価順・検索・複数画質の MP4 に対応"},
-    "ko": {"同人动画与游戏角色短片，支持评分榜、搜索和多清晰度 MP4": "동인 애니메이션과 게임 캐릭터 영상; 평점순, 검색 및 다양한 MP4 화질 지원"},
-    "en": {"同人动画与游戏角色短片，支持评分榜、搜索和多清晰度 MP4": "Fan animations and game character clips with ratings, search and multiple MP4 qualities"},
-    "es": {"同人动画与游戏角色短片，支持评分榜、搜索和多清晰度 MP4": "Animaciones de fans y personajes de videojuegos, con clasificación, búsqueda y varias calidades MP4"},
-    "ru": {"同人动画与游戏角色短片，支持评分榜、搜索和多清晰度 MP4": "Фанатская анимация и ролики с игровыми персонажами: рейтинг, поиск и MP4 разного качества"},
-    "ar": {"同人动画与游戏角色短片，支持评分榜、搜索和多清晰度 MP4": "رسوم المعجبين ومقاطع شخصيات الألعاب مع التقييم والبحث وجودات MP4 متعددة"},
-  },
-  key: 'rule34video', name: 'Rule34Video', version: '0.0.14', minAppVersion: '0.13.6', type: 'video', category: 'anime',
+  key: 'rule34video', name: 'Rule34Video', version: '0.0.15', minAppVersion: '0.13.6', type: 'video', category: 'anime',
   language: 'en', color: '#88AA44', homepage: 'https://rule34video.com',
-  description: '同人动画与游戏角色短片，支持评分榜、搜索和多清晰度 MP4',
+  description: 'Fan animations and game character clips with ratings, search and multiple MP4 qualities',
   domains: ['rule34video.com'], network: {mode: 'native', vpnHint: true},
   media: {mode: 'native', scope: 'session', origin: 'https://rule34video.com'},
   imageHeaders: {Referer: 'https://rule34video.com/'},
-  defaultFeed: 'rating', feeds: [{key: 'rating', label: '排行'}, {key: 'categories', label: '分类', options: [
-    {key: 'group', label: '分类', default: 'categories', dynamic: true, values: []},
-    {key: 'range', label: '索引', default: '0', dynamic: true, dependsOn: ['group'], values: []},
-    {key: 'category', label: '标签', default: '', dynamic: true, dependsOn: ['group', 'range'], values: []},
+  defaultFeed: 'rating', feeds: [{key: 'rating', label: 'Ranking'}, {key: 'categories', label: 'Categories', options: [
+    {key: 'group', label: 'Categories', default: 'categories', dynamic: true, values: []},
+    {key: 'range', label: 'Index', default: '0', dynamic: true, dependsOn: ['group'], values: []},
+    {key: 'category', label: 'Tags', default: '', dynamic: true, dependsOn: ['group', 'range'], values: []},
   ]}],
   catalogCache: new Map(),
   async catalog(group, offset = 0) {
-    if (!['body', 'positions', 'moments', 'camera', 'motion', 'sizes', 'style', 'characters', 'categories', 'other'].includes(group) || !Number.isInteger(offset) || offset < 0 || offset > 100000 || offset % 100) throw Park.error('CONFIG', '筛选参数无效');
+    if (!['body', 'positions', 'moments', 'camera', 'motion', 'sizes', 'style', 'characters', 'categories', 'other'].includes(group) || !Number.isInteger(offset) || offset < 0 || offset > 100000 || offset % 100) throw Park.error('CONFIG', 'Invalid filter parameters');
     const key = group + ':' + offset, old = this.catalogCache.get(key);
     if (old && Date.now() - old.time < 600000) return old.data;
     const data = await this.http.json(this.BASE + '/tag_wiki.php', {params: {action: 'tags', view: 'group', g: group, offset, limit: 100}});
-    if (data?.status !== 'ok' || !Array.isArray(data.items) || !Array.isArray(data.groups) || !Number.isInteger(data.total) || data.total < 0) throw Park.error('PARSE', '分类列表解析失败');
+    if (data?.status !== 'ok' || !Array.isArray(data.items) || !Array.isArray(data.groups) || !Number.isInteger(data.total) || data.total < 0) throw Park.error('PARSE', 'Failed to parse category list');
     if (this.catalogCache.size >= 30) this.catalogCache.delete(this.catalogCache.keys().next().value);
     this.catalogCache.set(key, {time: Date.now(), data}); return data;
   },
@@ -37,19 +28,19 @@ Park.register({
     if (req.filter === 'group') return data.groups.map(x => ({value: x.slug, label: x.name}));
     if (req.filter === 'range') return Array.from({length: Math.ceil(data.total / 100)}, (_, i) => ({value: String(i * 100), label: (i * 100 + 1) + '–' + Math.min((i + 1) * 100, data.total)}));
     if (req.filter !== 'category') return [];
-    return [{value: '', label: '全部'}, ...data.items.filter(x => /^(?:\/categories\/|\/tags\/)[a-z0-9-]+\/$/.test(x.url) && x.n).map(x => ({value: x.url, label: x.n}))];
+    return [{value: '', label: 'All'}, ...data.items.filter(x => /^(?:\/categories\/|\/tags\/)[a-z0-9-]+\/$/.test(x.url) && x.n).map(x => ({value: x.url, label: x.n}))];
   },
   linkPatterns: ['rule34video\\.com/video/(\\d+/[a-z0-9-]+)/'],
   idPattern: '^\\d{1,12}/[a-z0-9-]{1,240}$', BASE: 'https://rule34video.com',
   idValue(value) {
-    if (!/^\d{1,12}\/[a-z0-9-]{1,240}$/.test(String(value))) throw Park.error('NOT_FOUND', '影片编号无效');
+    if (!/^\d{1,12}\/[a-z0-9-]{1,240}$/.test(String(value))) throw Park.error('NOT_FOUND', 'Invalid video code');
     return String(value);
   },
   siteUrl(value) { return Park.url.site(this, value); },
   // Image and video CDNs change hosts, so only require a public HTTPS address; playback is authorized per session.
   publicUrl(value) { return ((value, base) => { try { const u = new URL(String(value).trim(), base); return Park.url.parse(u.href, base, [u.hostname]); } catch (_) { return null; } })(value, this.BASE); },
   async page(url) {
-    if (!this.siteUrl(url)) throw Park.error('CONFIG', '视频列表地址无效');
+    if (!this.siteUrl(url)) throw Park.error('CONFIG', 'Invalid video list URL');
     const r = this.http.ensureOk(await this.http.get(url));
     const finalUrl = Park.url.response(this, r, url);
     return {html: r.body, doc: Park.html.parse(r.body), url: finalUrl.href};
@@ -92,7 +83,7 @@ Park.register({
   async listing(req, keyword) {
     const page = Math.max(1, Math.floor(Number(req.page) || 1));
     const sort = String(req.filters?.sort || '');
-    if (!["", "post_date", "video_viewed", "rating", "duration"].includes(sort)) throw Park.error('CONFIG', '筛选参数无效');
+    if (!["", "post_date", "video_viewed", "rating", "duration"].includes(sort)) throw Park.error('CONFIG', 'Invalid filter parameters');
     const base = keyword === undefined ? this.BASE + '/?sort_by=rating' : this.BASE + '/search/?q=' + encodeURIComponent(keyword) + (sort ? '&sort_by=' + sort : '');
     let url = base;
     if (page > 1) {
@@ -100,7 +91,7 @@ Park.register({
       if (!u || u.pathname !== new URL(base).pathname || u.searchParams.get('q') !== (keyword ?? null) || u.searchParams.get('mode') !== 'async' || u.searchParams.get('function') !== 'get_block' ||
           u.searchParams.get('block_id') !== (keyword === undefined ? 'custom_list_videos_most_recent_videos' : 'custom_list_videos_videos_list_search') ||
           (u.searchParams.get('sort_by') || '') !== (keyword === undefined ? 'rating' : sort) ||
-          ![u.searchParams.get('from_videos'), u.searchParams.get('from')].some(x => Number(x) === page)) throw Park.error('CONFIG', '分页链接无效');
+          ![u.searchParams.get('from_videos'), u.searchParams.get('from')].some(x => Number(x) === page)) throw Park.error('CONFIG', 'Invalid pagination link');
       url = u.href;
     }
     const result = await this.page(url), items = this.cards(result.doc), cursor = this.nextPage(result.doc, result.url, page + 1, keyword);
@@ -110,26 +101,26 @@ Park.register({
     if (key === 'categories') {
       const category = String(req.options?.category || '');
       if (!category) return this.listing(req);
-      if (!/^\/(?:categories|tags)\/[a-z0-9-]{1,240}\/$/.test(category)) throw Park.error('CONFIG', '分类无效');
+      if (!/^\/(?:categories|tags)\/[a-z0-9-]{1,240}\/$/.test(category)) throw Park.error('CONFIG', 'Invalid category');
       const page = Math.max(1, Math.floor(Number(req.page) || 1)), {doc} = await this.page(this.BASE + category + (page > 1 ? page + '/' : ''));
       const next = [...doc.querySelectorAll('.pagination a[href], a[rel="next"]')].some(a => this.siteUrl(a.getAttribute('href'))?.pathname === category + (page + 1) + '/');
       return {items: this.cards(doc), page, hasNext: next};
     }
-    if (key !== 'rating') throw Park.error('CONFIG', '未知列表');
+    if (key !== 'rating') throw Park.error('CONFIG', 'Unknown list');
     return this.listing(req);
   },
-  searchFilters: [{key: 'sort', label: '排序', default: '', values: [{value: '', label: '相关度'}, {value: 'post_date', label: '最新'}, {value: 'video_viewed', label: '最多观看'}, {value: 'rating', label: '评分'}, {value: 'duration', label: '时长'}]}],
+  searchFilters: [{key: 'sort', label: 'Sort', default: '', values: [{value: '', label: 'Relevance'}, {value: 'post_date', label: 'Latest'}, {value: 'video_viewed', label: 'Most viewed'}, {value: 'rating', label: 'Score'}, {value: 'duration', label: 'Duration'}]}],
   async search(req) {
     const keyword = String(req.keyword || '').trim();
     return keyword ? this.listing(req, keyword) : {items: [], page: 1, hasNext: false};
   },
   async comments(value, req = {}) {
     const id = this.idValue(value), page = Math.max(1, Math.floor(Number(req.page) || 1));
-    if (req.parentId || (req.sort && req.sort !== 'default')) throw Park.error('UNSUPPORTED', '评论暂不支持此操作');
+    if (req.parentId || (req.sort && req.sort !== 'default')) throw Park.error('UNSUPPORTED', 'This comment operation is unavailable');
     if (page > 1) return {items: [], page, hasNext: false};
     const url = this.BASE + '/video/' + id + '/', {doc} = await this.page(url);
     const area = doc.querySelector('#video_comments_video_comments_items');
-    if (!area) throw Park.error('PARSE', '评论数据无效');
+    if (!area) throw Park.error('PARSE', 'Invalid comment data');
     const items = [], seen = new Set();
     for (const row of area.querySelectorAll('[data-comment-id]')) {
       const id = row.getAttribute('data-comment-id'), body = Park.comments.html(row.querySelector('.coment-text')?.innerHTML || '', url);
@@ -138,7 +129,7 @@ Park.register({
       seen.add(id); items.push({id, author: {name: Park.html.text(author), url: Park.comments.url(author?.getAttribute('href'), url),
         avatar: Park.comments.url(row.querySelector('.user-logo img')?.getAttribute('src'), url)}, body, date: Park.html.text(row.querySelector('.date'))});
     }
-    if (!items.length && Park.html.text(doc.querySelector('#tab_comments .vp-h small')) !== '0') throw Park.error('PARSE', '评论数据无效');
+    if (!items.length && Park.html.text(doc.querySelector('#tab_comments .vp-h small')) !== '0') throw Park.error('PARSE', 'Invalid comment data');
     return {items, page, hasNext: false};
   },
   async detail(value) {
@@ -154,7 +145,7 @@ Park.register({
       }
     }
     cover = this.publicUrl(cover)?.href || '';
-    if (!title) throw Park.error('NOT_FOUND', '影片不存在');
+    if (!title) throw Park.error('NOT_FOUND', 'Video not found');
     return {id, title, cover, coverAspect: 16/9, url, chapters: null, tags: [], authors: [], related: this.cards(doc).filter(x => x.id !== id)};
   },
   parseVideos(html, referer) {
@@ -174,11 +165,11 @@ Park.register({
   },
   async videos(value) {
     const referer = this.BASE + '/video/' + this.idValue(value) + '/', {html} = await this.page(referer), list = this.parseVideos(html, referer);
-    if (!list.length) throw Park.error('UNSUPPORTED', '此影片没有可用的 MP4 清晰度');
+    if (!list.length) throw Park.error('UNSUPPORTED', 'No MP4 quality is available for this video');
     return list;
   },
 });
 
 Park.enableUpdateSubscriptions(Park.__pending, {dimensions: [
-  {key: 'search', label: '搜索关键词', hint: '输入作品、作者或话题关键词'},
+  {key: 'search', label: 'Search keyword', hint: 'Enter a work, author or topic keyword'},
 ]});

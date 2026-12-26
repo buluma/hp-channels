@@ -12,57 +12,57 @@
 const browseFilters = [
     {
       key: 'categories',
-      label: '分类',
+      label: 'Categories',
       type: 'multi',
       default: [],
       values: [
-        { value: 'Doujinshi', label: '同人志', color: '#9E2720' },
-        { value: 'Manga', label: '漫画', color: '#DB6C24' },
-        { value: 'Artist CG', label: '画师CG', color: '#D38F1D' },
-        { value: 'Game CG', label: '游戏CG', color: '#617C63' },
-        { value: 'Western', label: '西方', color: '#AB9F60' },
-        { value: 'Non-H', label: '非H', color: '#5FA9CF' },
-        { value: 'Image Set', label: '图集', color: '#325CA2' },
+        { value: 'Doujinshi', label: 'Doujinshi', color: '#9E2720' },
+        { value: 'Manga', label: 'Comics', color: '#DB6C24' },
+        { value: 'Artist CG', label: 'Painter CG', color: '#D38F1D' },
+        { value: 'Game CG', label: 'Game CG', color: '#617C63' },
+        { value: 'Western', label: 'West', color: '#AB9F60' },
+        { value: 'Non-H', label: 'Not H', color: '#5FA9CF' },
+        { value: 'Image Set', label: 'Gallery', color: '#325CA2' },
         { value: 'Cosplay', label: 'Cosplay', color: '#6A32A2' },
-        { value: 'Asian Porn', label: '亚洲', color: '#A23282' },
-        { value: 'Misc', label: '杂项', color: '#777777' },
+        { value: 'Asian Porn', label: 'Asia', color: '#A23282' },
+        { value: 'Misc', label: 'Miscellaneous', color: '#777777' },
       ],
     },
     {
       key: 'language',
-      label: '语言',
+      label: 'Language',
       default: '',
       values: [
-        { value: '', label: '不限' },
-        { value: 'chinese', label: '中文' },
-        { value: 'japanese', label: '日文' },
-        { value: 'english', label: '英文' },
+        { value: '', label: 'Any' },
+        { value: 'chinese', label: 'Chinese' },
+        { value: 'japanese', label: 'Japanese' },
+        { value: 'english', label: 'English' },
       ],
     },
-    { key: 'minRating', label: '最低评分', type: 'number', min: 0, max: 5, step: 0.01, default: 0 },
-    { key: 'uploader', label: '上传者', type: 'text', default: '' },
-    { key: 'torrent', label: '仅显示有种子的画廊', type: 'switch', default: false },
-    { key: 'expunged', label: '搜索已删除的画廊', type: 'switch', default: false },
-    { key: 'disableLanguage', label: '忽略原站语言排除规则', type: 'switch', default: false },
-    { key: 'disableUploader', label: '忽略原站上传者排除规则', type: 'switch', default: false },
-    { key: 'disableTags', label: '忽略原站标签排除规则', type: 'switch', default: false },
+    { key: 'minRating', label: 'lowest score', type: 'number', min: 0, max: 5, step: 0.01, default: 0 },
+    { key: 'uploader', label: 'Uploader', type: 'text', default: '' },
+    { key: 'torrent', label: 'Require gallery torrent', type: 'switch', default: false },
+    { key: 'expunged', label: 'Browse expunged galleries', type: 'switch', default: false },
+    { key: 'disableLanguage', label: 'Ignore site language exclusions', type: 'switch', default: false },
+    { key: 'disableUploader', label: 'Ignore site uploader exclusions', type: 'switch', default: false },
+    { key: 'disableTags', label: 'Ignore site tag exclusions', type: 'switch', default: false },
   ];
   const rankingPeriod = {
     key: 'period',
-    label: '周期',
+    label: 'Period',
     default: '15',
     values: [
-      { value: '15', label: '昨日' },
-      { value: '13', label: '近一月' },
-      { value: '12', label: '近一年' },
-      { value: '11', label: '总榜' },
+      { value: '15', label: 'Yesterday' },
+      { value: '13', label: 'Nearly one month' },
+      { value: '12', label: 'Nearly one year' },
+      { value: '11', label: 'All time' },
     ],
   };
   // Popular and toplists can only filter works the original section already returned; search-only exclusion toggles must not pose as section capabilities.
   const columnFilters = browseFilters.filter(f => !['expunged', 'disableLanguage', 'disableUploader', 'disableTags'].includes(f.key));
   function minimumRating(filters) {
     const rating = Number(filters?.minRating || 0);
-    if (!Number.isFinite(rating) || rating < 0 || rating > 5) throw Park.error('CONFIG', '筛选参数无效');
+    if (!Number.isFinite(rating) || rating < 0 || rating > 5) throw Park.error('CONFIG', 'Invalid filter parameters');
     return rating;
   }
   function matchesColumn(meta, filters = {}, common = {}) {
@@ -79,23 +79,14 @@ const browseFilters = [
     return true;
   }
 Park.register({
-  i18n: {
-    "zh-Hant": {"0.2 秒（激进）": "0.2 秒（激進）", "0.4 秒（推荐）": "0.4 秒（推薦）", "0.8 秒（保守）": "0.8 秒（保守）", "2 星": "2 星", "3 星": "3 星", "32 位十六进制字符": "32 位十六進位制字元", "4 星": "4 星", "5 星": "5 星", "E-Hentai 只能按顺序翻页": "E-Hentai 只能按順序翻頁", "E-Hentai 图片配额已用尽（509），请稍后再试或登录后重置配额": "E-Hentai 圖片配額已用盡（509），請稍後再試或登入後重置配額", "E-Hentai 账号": "E-Hentai 賬號", "E-Hentai（表站）": "E-Hentai（表站）", "ExHentai 返回空页面：请先登录，或该账号没有里站权限": "ExHentai 返回空頁面：請先登入，或該賬號沒有裡站許可權", "ExHentai（里站）": "ExHentai（裡站）", "IP 被 E-Hentai 临时封禁，请稍后再试或更换网络": "IP 被 E-Hentai 臨時封禁，請稍後再試或更換網路", "临时": "臨時", "亚洲": "亞洲", "会员 ID，一串数字": "會員 ID，一串數字", "会员 {value0}": "會員 {value0}", "历史最悠久的画廊站，标签体系完善；登录后可切换里站 ExHentai": "歷史最悠久的畫廊站，標籤體系完善；登入後可切換裡站 ExHentai", "女性": "女性", "当前热门": "當前熱門", "找不到第 {value0} 页": "找不到第 {value0} 頁", "支持标签语法：female:\"big breasts\"$、artist:xxx、language:chinese": "支援標籤語法：female:\"big breasts\"$、artist:xxx、language:chinese", "无效的画廊 ID：{value0}": "無效的畫廊 ID：{value0}", "昨日": "昨日", "最低评分": "最低評分", "杂项": "雜項", "没有符合条件的画廊": "沒有符合條件的畫廊", "混合": "混合", "游戏CG": "遊戲CG", "男性": "男性", "画师CG": "畫師CG", "画廊不存在或已被删除": "畫廊不存在或已被刪除", "画廊没有图片": "畫廊沒有圖片", "登录后可以访问里站 ExHentai，并解除部分画廊的访问限制。": "登入後可以訪問裡站 ExHentai，並解除部分畫廊的訪問限制。", "私有": "私有", "第 {value0} 页没有图片": "第 {value0} 頁沒有圖片", "缺少 ipb_member_id 或 ipb_pass_hash": "缺少 ipb_member_id 或 ipb_pass_hash", "西方": "西方", "访问里站时需要": "訪問裡站時需要", "请求间隔": "請求間隔", "近一年": "近一年", "近一月": "近一月", "里站 ExHentai 需要登录且账号有访问权限": "裡站 ExHentai 需要登入且賬號有訪問許可權", "重分类": "重分類", "间隔过短容易被临时封禁 IP": "間隔過短容易被臨時封禁 IP", "非H": "非H", "韩文": "韓文"},
-    "ja": {"0.2 秒（激进）": "0.2 秒 (アグレッシブ)", "0.4 秒（推荐）": "0.4秒（推奨）", "0.8 秒（保守）": "0.8 秒 (保守的)", "2 星": "2つ星", "3 星": "3つ星", "32 位十六进制字符": "32ビットの16進文字", "4 星": "星4つ", "5 星": "5つ星", "E-Hentai 只能按顺序翻页": "E-Hentai のページは順番に読み込む必要があります", "E-Hentai 图片配额已用尽（509），请稍后再试或登录后重置配额": "E-Hentai 画像の割り当て量がなくなりました (509)。後でもう一度試すか、ログイン後に割り当て量をリセットしてください。", "E-Hentai 账号": "E-Hentai アカウント", "E-Hentai（表站）": "E-Hentai（公開サイト）", "ExHentai 返回空页面：请先登录，或该账号没有里站权限": "ExHentai が空のページを返しました。ログインしていないか、アカウントにアクセス権がありません", "ExHentai（里站）": "ExHentai（アクセス制限あり）", "IP 被 E-Hentai 临时封禁，请稍后再试或更换网络": "IP は E-Hentai によって一時的にブロックされています。後でもう一度試すか、ネットワークを変更してください。", "临时": "一時的な", "亚洲": "アジア", "会员 ID，一串数字": "会員ID、数字の列", "会员 {value0}": "会員 {value0}", "历史最悠久的画廊站，标签体系完善；登录后可切换里站 ExHentai": "長い歴史と豊富なタグを持つギャラリーサイト。アクセス権のあるアカウントでログインすると ExHentai に切り替えられます", "女性": "女性", "当前热门": "現在のホットトピック", "找不到第 {value0} 页": "ページ {value0} が見つかりません", "支持标签语法：female:\"big breasts\"$、artist:xxx、language:chinese": "タグ構文：female:\"big breasts\"$、artist:xxx、language:chinese", "无效的画廊 ID：{value0}": "無効なギャラリー ID: {value0}", "昨日": "昨日", "最低评分": "最低スコア", "杂项": "その他", "没有符合条件的画廊": "一致するギャラリーがありません", "混合": "ミックス", "游戏CG": "ゲームCG", "男性": "男性", "画师CG": "ペインターCG", "画廊不存在或已被删除": "ギャラリーが存在しないか、削除されています", "画廊没有图片": "ギャラリーには写真がありません", "登录后可以访问里站 ExHentai，并解除部分画廊的访问限制。": "ログイン後、ExHentai サイトにアクセスし、一部のギャラリーへのアクセス制限を解除できます。", "私有": "プライベート", "第 {value0} 页没有图片": "ページ {value0} には画像がありません", "缺少 ipb_member_id 或 ipb_pass_hash": "ipb_member_id または ipb_pass_hash がありません", "西方": "ウェスト", "访问里站时需要": "サイト訪問時に必要", "请求间隔": "リクエスト間隔", "近一年": "ほぼ１年", "近一月": "ほぼ一ヶ月", "里站 ExHentai 需要登录且账号有访问权限": "ExHentai の利用には、アクセス権のあるアカウントでのログインが必要です", "重分类": "再分類", "间隔过短容易被临时封禁 IP": "間隔が短すぎる場合、IP が一時的に禁止される可能性があります。", "非H": "Hではない", "韩文": "韓国人"},
-    "ko": {"0.2 秒（激进）": "0.2초(공격적)", "0.4 秒（推荐）": "0.4초(권장)", "0.8 秒（保守）": "0.8초(보수적)", "2 星": "별 2개", "3 星": "별 3개", "32 位十六进制字符": "16진수 문자 32개", "4 星": "별 4개", "5 星": "별 5개", "E-Hentai 只能按顺序翻页": "E-Hentai 페이지는 순서대로만 불러올 수 있습니다", "E-Hentai 图片配额已用尽（509），请稍后再试或登录后重置配额": "E-Hentai 사진 할당량이 소진되었습니다(509). 나중에 다시 시도하거나 로그인 후 할당량을 재설정하십시오.", "E-Hentai 账号": "E-Hentai 계정", "E-Hentai（表站）": "E-Hentai (공개 사이트)", "ExHentai 返回空页面：请先登录，或该账号没有里站权限": "ExHentai가 빈 페이지를 반환했습니다. 로그인하지 않았거나 계정에 접근 권한이 없습니다", "ExHentai（里站）": "ExHentai (접근 제한 사이트)", "IP 被 E-Hentai 临时封禁，请稍后再试或更换网络": "IP가 E-Hentai에 의해 일시적으로 차단되었습니다. 나중에 다시 시도하거나 네트워크를 변경하세요.", "临时": "일시적인", "亚洲": "아시아", "会员 ID，一串数字": "회원 ID, 일련의 숫자", "会员 {value0}": "회원 {value0}", "历史最悠久的画廊站，标签体系完善；登录后可切换里站 ExHentai": "오랜 역사를 가진 갤러리 사이트로 태그가 풍부합니다. 접근 권한이 있는 계정으로 로그인하면 ExHentai로 전환할 수 있습니다", "女性": "여성", "当前热门": "현재 인기 있는", "找不到第 {value0} 页": "페이지 {value0}를 찾을 수 없습니다", "支持标签语法：female:\"big breasts\"$、artist:xxx、language:chinese": "태그 구문: female:\"big breasts\"$, artist:xxx, language:chinese", "无效的画廊 ID：{value0}": "잘못된 갤러리 ID: {value0}", "昨日": "어제", "最低评分": "최저 등급", "杂项": "여러 가지 잡다한", "没有符合条件的画廊": "일치하는 갤러리가 없습니다.", "混合": "혼합", "游戏CG": "게임 CG", "男性": "남성", "画师CG": "화가 CG", "画廊不存在或已被删除": "갤러리가 존재하지 않거나 삭제되었습니다.", "画廊没有图片": "갤러리에 사진이 없습니다", "登录后可以访问里站 ExHentai，并解除部分画廊的访问限制。": "로그인한 후 ExHentai 사이트에 액세스하고 일부 갤러리에 대한 액세스 제한을 제거할 수 있습니다.", "私有": "사적인", "第 {value0} 页没有图片": "페이지 {value0}에 이미지가 없습니다.", "缺少 ipb_member_id 或 ipb_pass_hash": "ipb_member_id 또는 ipb_pass_hash 누락", "西方": "서쪽", "访问里站时需要": "사이트 접속 시 필수", "请求间隔": "요청 간격", "近一年": "거의 1년", "近一月": "거의 한 달", "里站 ExHentai 需要登录且账号有访问权限": "ExHentai를 이용하려면 접근 권한이 있는 계정으로 로그인해야 합니다", "重分类": "재분류", "间隔过短容易被临时封禁 IP": "간격이 너무 짧을 경우 해당 IP가 일시적으로 차단될 수 있습니다.", "非H": "H 아님", "韩文": "한국인"},
-    "en": {"0.2 秒（激进）": "0.2 seconds (aggressive)", "0.4 秒（推荐）": "0.4 seconds (recommended)", "0.8 秒（保守）": "0.8 seconds (conservative)", "2 星": "2 stars", "3 星": "3 stars", "32 位十六进制字符": "32-bit hexadecimal characters", "4 星": "4 stars", "5 星": "5 stars", "E-Hentai 只能按顺序翻页": "E-Hentai pages can only be loaded sequentially", "E-Hentai 图片配额已用尽（509），请稍后再试或登录后重置配额": "E-Hentai picture quota has been exhausted (509), please try again later or reset the quota after logging in", "E-Hentai 账号": "E-Hentai account", "E-Hentai（表站）": "E-Hentai (public site)", "ExHentai 返回空页面：请先登录，或该账号没有里站权限": "ExHentai returned an empty page: sign in first, or check that your account has access", "ExHentai（里站）": "ExHentai (restricted site)", "IP 被 E-Hentai 临时封禁，请稍后再试或更换网络": "The IP is temporarily blocked by E-Hentai, please try again later or change the network", "临时": "Temporary", "亚洲": "Asia", "会员 ID，一串数字": "Member ID, a string of numbers", "会员 {value0}": "Member {value0}", "历史最悠久的画廊站，标签体系完善；登录后可切换里站 ExHentai": "A long-established gallery site with extensive tags; sign in to switch to ExHentai if your account has access", "女性": "Female", "当前热门": "Current hot topics", "找不到第 {value0} 页": "Page {value0} not found", "支持标签语法：female:\"big breasts\"$、artist:xxx、language:chinese": "Tag syntax: female:\"big breasts\"$, artist:xxx, language:chinese", "无效的画廊 ID：{value0}": "Invalid gallery ID: {value0}", "昨日": "Yesterday", "最低评分": "lowest score", "杂项": "Miscellaneous", "没有符合条件的画廊": "No matching galleries", "混合": "Mix", "游戏CG": "Game CG", "男性": "Male", "画师CG": "Painter CG", "画廊不存在或已被删除": "The gallery does not exist or has been deleted", "画廊没有图片": "There are no pictures in the gallery", "登录后可以访问里站 ExHentai，并解除部分画廊的访问限制。": "After logging in, you can access ExHentai, and lift access restrictions on some galleries.", "私有": "Private", "第 {value0} 页没有图片": "Page {value0} has no picture", "缺少 ipb_member_id 或 ipb_pass_hash": "Missing ipb_member_id or ipb_pass_hash", "西方": "West", "访问里站时需要": "Needed when visiting the site", "请求间隔": "Request interval", "近一年": "Nearly one year", "近一月": "Nearly one month", "里站 ExHentai 需要登录且账号有访问权限": "ExHentai requires sign-in with an account that has access permission", "重分类": "Reclassification", "间隔过短容易被临时封禁 IP": "If the interval is too short, the IP will be temporarily blocked.", "非H": "Not H", "韩文": "Korean"},
-    "es": {"0.2 秒（激进）": "0,2 segundos (agresivo)", "0.4 秒（推荐）": "0,4 segundos (recomendado)", "0.8 秒（保守）": "0,8 segundos (conservador)", "2 星": "2 estrellas", "3 星": "3 estrellas", "32 位十六进制字符": "Caracteres hexadecimales de 32 bits", "4 星": "4 estrellas", "5 星": "5 estrellas", "E-Hentai 只能按顺序翻页": "Las páginas de E-Hentai solo se pueden cargar en orden", "E-Hentai 图片配额已用尽（509），请稍后再试或登录后重置配额": "La cuota de imágenes E-Hentai se ha agotado (509), inténtelo de nuevo más tarde o restablezca la cuota después de iniciar sesión", "E-Hentai 账号": "Cuenta de E-Hentai", "E-Hentai（表站）": "E-Hentai (sitio público)", "ExHentai 返回空页面：请先登录，或该账号没有里站权限": "ExHentai devolvió una página vacía: inicia sesión o comprueba los permisos de tu cuenta", "ExHentai（里站）": "ExHentai (acceso restringido)", "IP 被 E-Hentai 临时封禁，请稍后再试或更换网络": "La IP está bloqueada temporalmente por E-Hentai, inténtelo nuevamente más tarde o cambie la red", "临时": "Temporal", "亚洲": "Asia", "会员 ID，一串数字": "ID de miembro, una cadena de números", "会员 {value0}": "Miembro {value0}", "历史最悠久的画廊站，标签体系完善；登录后可切换里站 ExHentai": "Sitio de galerías de larga trayectoria con etiquetas detalladas; inicia sesión para cambiar a ExHentai si tu cuenta tiene acceso", "女性": "Mujer", "当前热门": "Temas candentes actuales", "找不到第 {value0} 页": "Página {value0} no encontrada", "支持标签语法：female:\"big breasts\"$、artist:xxx、language:chinese": "Sintaxis de etiquetas: female:\"big breasts\"$, artist:xxx, language:chinese", "无效的画廊 ID：{value0}": "ID de galería no válida: {value0}", "昨日": "Ayer", "最低评分": "puntuación más baja", "杂项": "Varios", "没有符合条件的画廊": "No hay galerías coincidentes", "混合": "Mezclar", "游戏CG": "Juego CG", "男性": "Masculino", "画师CG": "Pintor CG", "画廊不存在或已被删除": "La galería no existe o ha sido eliminada", "画廊没有图片": "No hay imágenes en la galería.", "登录后可以访问里站 ExHentai，并解除部分画廊的访问限制。": "Después de iniciar sesión, puede acceder a ExHentai y eliminar las restricciones de acceso en algunas galerías.", "私有": "Privado", "第 {value0} 页没有图片": "La página {value0} no tiene imagen", "缺少 ipb_member_id 或 ipb_pass_hash": "Falta ipb_member_id o ipb_pass_hash", "西方": "Oeste", "访问里站时需要": "Necesario al visitar el sitio", "请求间隔": "Intervalo de solicitud", "近一年": "Casi un año", "近一月": "Casi un mes", "里站 ExHentai 需要登录且账号有访问权限": "ExHentai requiere iniciar sesión con una cuenta que tenga permiso de acceso", "重分类": "Reclasificación", "间隔过短容易被临时封禁 IP": "Si el intervalo es demasiado corto, la IP se bloqueará temporalmente.", "非H": "No H", "韩文": "coreano"},
-    "ru": {"0.2 秒（激进）": "0,2 секунды (агрессивный)", "0.4 秒（推荐）": "0,4 секунды (рекомендуется)", "0.8 秒（保守）": "0,8 секунды (консервативный)", "2 星": "2 звезды", "3 星": "3 звезды", "32 位十六进制字符": "32-битные шестнадцатеричные символы", "4 星": "4 звезды", "5 星": "5 звезд", "E-Hentai 只能按顺序翻页": "Страницы E-Hentai можно загружать только последовательно", "E-Hentai 图片配额已用尽（509），请稍后再试或登录后重置配额": "Квота изображений E-Hentai исчерпана (509), повторите попытку позже или сбросьте квоту после входа в систему.", "E-Hentai 账号": "Аккаунт E-Hentai", "E-Hentai（表站）": "E-Hentai (открытый сайт)", "ExHentai 返回空页面：请先登录，或该账号没有里站权限": "ExHentai вернул пустую страницу: войдите в аккаунт или проверьте разрешение на доступ", "ExHentai（里站）": "ExHentai (ограниченный доступ)", "IP 被 E-Hentai 临时封禁，请稍后再试或更换网络": "IP-адрес временно заблокирован E-Hentai, повторите попытку позже или измените сеть.", "临时": "Временный", "亚洲": "Азия", "会员 ID，一串数字": "Идентификатор участника, строка цифр.", "会员 {value0}": "Участник {value0}", "历史最悠久的画廊站，标签体系完善；登录后可切换里站 ExHentai": "Галерея с долгой историей и развитой системой тегов; после входа можно перейти на ExHentai при наличии доступа", "女性": "Женский", "当前热门": "Текущая популярность", "找不到第 {value0} 页": "Страница {value0} не найдена", "支持标签语法：female:\"big breasts\"$、artist:xxx、language:chinese": "Синтаксис тегов: female:\"big breasts\"$, artist:xxx, language:chinese", "无效的画廊 ID：{value0}": "Неверный идентификатор галереи: {value0}.", "昨日": "Вчера", "最低评分": "самый низкий балл", "杂项": "Разное", "没有符合条件的画廊": "Нет подходящих галерей.", "混合": "Микс", "游戏CG": "Игровая компьютерная графика", "男性": "Мужчина", "画师CG": "Художник компьютерной графики", "画廊不存在或已被删除": "Галерея не существует или была удалена", "画廊没有图片": "В галерее нет фотографий", "登录后可以访问里站 ExHentai，并解除部分画廊的访问限制。": "После входа в систему вы можете получить доступ к ExHentai и снять ограничения доступа к некоторым галереям.", "私有": "Частное", "第 {value0} 页没有图片": "Страница {value0} не имеет изображения", "缺少 ipb_member_id 或 ipb_pass_hash": "Отсутствует ipb_member_id или ipb_pass_hash.", "西方": "Запад", "访问里站时需要": "Требуется при посещении сайта", "请求间隔": "Интервал запроса", "近一年": "Почти год", "近一月": "Почти месяц", "里站 ExHentai 需要登录且账号有访问权限": "Для ExHentai необходимо войти в аккаунт с разрешением на доступ", "重分类": "Реклассификация", "间隔过短容易被临时封禁 IP": "Если интервал слишком короткий, IP будет временно заблокирован.", "非H": "Не Н", "韩文": "Корейский"},
-    "ar": {"0.2 秒（激进）": "0.2 ثانية (عدوانية)", "0.4 秒（推荐）": "0.4 ثانية (مستحسن)", "0.8 秒（保守）": "0.8 ثانية (محافظ)", "2 星": "نجمتان", "3 星": "3 نجوم", "32 位十六进制字符": "أحرف سداسية عشرية 32 بت", "4 星": "4 نجوم", "5 星": "5 نجوم", "E-Hentai 只能按顺序翻页": "يمكن تحميل صفحات E-Hentai بالترتيب فقط", "E-Hentai 图片配额已用尽（509），请稍后再试或登录后重置配额": "تم استنفاد حصة صور E-Hentai (509)، يرجى المحاولة مرة أخرى لاحقًا أو إعادة ضبط الحصة بعد تسجيل الدخول", "E-Hentai 账号": "حساب E-Hentai", "E-Hentai（表站）": "E-Hentai (الموقع العام)", "ExHentai 返回空页面：请先登录，或该账号没有里站权限": "أعاد ExHentai صفحة فارغة: سجّل الدخول أولًا أو تحقق من صلاحية وصول حسابك", "ExHentai（里站）": "ExHentai (وصول مقيّد)", "IP 被 E-Hentai 临时封禁，请稍后再试或更换网络": "تم حظر عنوان IP مؤقتًا بواسطة E-Hentai، يرجى المحاولة مرة أخرى لاحقًا أو تغيير الشبكة", "临时": "مؤقت", "亚洲": "آسيا", "会员 ID，一串数字": "معرف العضو، سلسلة من الأرقام", "会员 {value0}": "عضو {value0}", "历史最悠久的画廊站，标签体系完善；登录后可切换里站 ExHentai": "موقع معارض عريق بنظام وسوم شامل؛ سجّل الدخول للتبديل إلى ExHentai إذا كان حسابك يملك صلاحية الوصول", "女性": "أنثى", "当前热门": "الشعبية الحالية", "找不到第 {value0} 页": "الصفحة {value0} غير موجودة", "支持标签语法：female:\"big breasts\"$、artist:xxx、language:chinese": "صيغة الوسوم: female:\"big breasts\"$, artist:xxx, language:chinese", "无效的画廊 ID：{value0}": "معرف المعرض غير صالح: {value0}", "昨日": "أمس", "最低评分": "أدنى درجة", "杂项": "متنوعة", "没有符合条件的画廊": "لا توجد معارض مؤهلة", "混合": "ميكس", "游戏CG": "لعبة CG", "男性": "ذكر", "画师CG": "الرسام سي جي", "画廊不存在或已被删除": "المعرض غير موجود أو تم حذفه", "画廊没有图片": "لا توجد صور في المعرض", "登录后可以访问里站 ExHentai，并解除部分画廊的访问限制。": "بعد تسجيل الدخول، يمكنك الوصول إلى ExHentai، ورفع قيود الوصول عن بعض المعارض.", "私有": "خاص", "第 {value0} 页没有图片": "الصفحة {value0} لا تحتوي على صور", "缺少 ipb_member_id 或 ipb_pass_hash": "ipb_member_id أو ipb_pass_hash مفقود", "西方": "الغرب", "访问里站时需要": "مطلوب عند زيارة الموقع", "请求间隔": "الفاصل الزمني للطلب", "近一年": "سنة واحدة تقريبًا", "近一月": "ما يقرب من شهر واحد", "里站 ExHentai 需要登录且账号有访问权限": "يتطلب ExHentai تسجيل الدخول بحساب لديه إذن الوصول", "重分类": "إعادة التصنيف", "间隔过短容易被临时封禁 IP": "إذا كان الفاصل الزمني قصيرًا جدًا، فسيتم حظر IP مؤقتًا.", "非H": "ليس ح", "韩文": "الكورية"},
-  },
   key: 'ehentai',
   name: 'E-Hentai',
-  version: '0.0.27', minAppVersion: '0.13.6',
+  version: '0.0.28', minAppVersion: '0.13.6',
   type: 'comic',
   category: 'doujin',
   color: '#9C2A2A',
   icon: 'https://e-hentai.org/favicon.ico',
-  description: '历史最悠久的画廊站，标签体系完善；登录后可切换里站 ExHentai',
+  description: 'A long-established gallery site with extensive tags; sign in to switch to ExHentai if your account has access',
   homepage: 'https://e-hentai.org',
   domains: ['e-hentai.org', 'exhentai.org'],
   language: 'multi',
@@ -109,24 +100,24 @@ Park.register({
     {
       key: 'site',
       type: 'select',
-      label: '站点',
-      description: '里站 ExHentai 需要登录且账号有访问权限',
+      label: 'Sites',
+      description: 'ExHentai requires sign-in with an account that has access permission',
       default: 'e-hentai',
       options: [
-        { value: 'e-hentai', label: 'E-Hentai（表站）' },
-        { value: 'exhentai', label: 'ExHentai（里站）' },
+        { value: 'e-hentai', label: 'E-Hentai (public site)' },
+        { value: 'exhentai', label: 'ExHentai (restricted site)' },
       ],
     },
     {
       key: 'interval',
       type: 'select',
-      label: '请求间隔',
-      description: '间隔过短容易被临时封禁 IP',
+      label: 'Request interval',
+      description: 'If the interval is too short, the IP will be temporarily blocked.',
       default: '400',
       options: [
-        { value: '200', label: '0.2 秒（激进）' },
-        { value: '400', label: '0.4 秒（推荐）' },
-        { value: '800', label: '0.8 秒（保守）' },
+        { value: '200', label: '0.2 seconds (aggressive)' },
+        { value: '400', label: '0.4 seconds (recommended)' },
+        { value: '800', label: '0.8 seconds (conservative)' },
       ],
     },
   ],
@@ -146,8 +137,8 @@ Park.register({
       if (name && !names.has(id)) names.set(id, name);
     }
     if (!names.size) {
-      if (/\blog[ -]?in\b|logged in|sign in/i.test(html)) throw Park.error('LOGIN_REQUIRED', '请先登录');
-      throw Park.error('PARSE', '原站互动数据无效');
+      if (/\blog[ -]?in\b|logged in|sign in/i.test(html)) throw Park.error('LOGIN_REQUIRED', 'Sign in first');
+      throw Park.error('PARSE', 'Invalid site interaction data');
     }
     return { html, doc, folders: Array.from(names, ([id, name]) => ({id, name})) };
   },
@@ -159,43 +150,43 @@ Park.register({
   async favorites({folder, page = 1, cursor} = {}) {
     const params = {};
     if (folder != null) {
-      if (!/^\d$/.test(folder)) throw Park.error('CONFIG', '原站互动数据无效');
+      if (!/^\d$/.test(folder)) throw Park.error('CONFIG', 'Invalid site interaction data');
       params.favcat = folder;
     }
-    if (page > 1 && !cursor) throw Park.error('UNSUPPORTED', 'E-Hentai 只能按顺序翻页');
+    if (page > 1 && !cursor) throw Park.error('UNSUPPORTED', 'E-Hentai pages can only be loaded sequentially');
     if (cursor != null) {
-      if (!/^\d+(?:-\d+)?$/.test(cursor)) throw Park.error('CONFIG', '分页链接无效');
+      if (!/^\d+(?:-\d+)?$/.test(cursor)) throw Park.error('CONFIG', 'Invalid pagination link');
       params.next = cursor;
     }
     const {html, doc, folders} = await this.favoriteListing(params);
-    if (folder != null && !folders.some(row => row.id === folder)) throw Park.error('PARSE', '原站互动数据无效');
+    if (folder != null && !folders.some(row => row.id === folder)) throw Park.error('PARSE', 'Invalid site interaction data');
     const {pairs} = this.parseListing(html);
     const link = doc.querySelector('#unext')?.getAttribute('href');
     const next = link ? new URL(link, this.base).searchParams.get('next') : null;
     if (link && (!next || !/^\d+(?:-\d+)?$/.test(next) || next === cursor)) {
-      throw Park.error('PARSE', '分页链接无效');
+      throw Park.error('PARSE', 'Invalid pagination link');
     }
     const metas = await this.gdata(pairs);
-    if (pairs.length && !metas.length) throw Park.error('PARSE', '原站互动数据无效');
+    if (pairs.length && !metas.length) throw Park.error('PARSE', 'Invalid site interaction data');
     return {items: metas.map(meta => this.toItem(meta)), page, cursor: next, hasNext: !!next};
   },
 
   async favoriteForm(url) {
     const doc = Park.html.parse(await this.page(url.href));
     const form = doc.querySelector('form:has(select[name="favcat"])') || doc.querySelector('form:has(input[name="favcat"])');
-    if (!form) throw Park.error('LOGIN_REQUIRED', '请先登录');
+    if (!form) throw Park.error('LOGIN_REQUIRED', 'Sign in first');
     const choices = [...form.querySelectorAll('select[name="favcat"] option, input[name="favcat"]')];
     const selected = choices.find(item => item.hasAttribute('selected') || item.hasAttribute('checked'));
     return {form, values: choices.map(item => item.getAttribute('value')), selected: selected?.getAttribute('value')};
   },
 
   async interaction(id, req = {}) {
-    if (req.value !== undefined && !['rating', 'favorite'].includes(req.type)) throw Park.error('CONFIG', '原站互动数据无效');
+    if (req.value !== undefined && !['rating', 'favorite'].includes(req.type)) throw Park.error('CONFIG', 'Invalid site interaction data');
     const [gid, token] = this.splitId(id);
     let html = await this.page(`${this.base}/g/${gid}/${token}/`);
     const uid = /\bapiuid\s*=\s*(-?\d+)/.exec(html);
     const key = /\bapikey\s*=\s*["']([^"']+)["']/.exec(html);
-    if (!uid || Number(uid[1]) < 0 || !key) throw Park.error('LOGIN_REQUIRED', '请先登录');
+    if (!uid || Number(uid[1]) < 0 || !key) throw Park.error('LOGIN_REQUIRED', 'Sign in first');
     let personalRating = null;
     const states = () => {
       const link = Park.html.parse(html).querySelector('#favoritelink');
@@ -205,18 +196,18 @@ Park.register({
     // display_rating may also be the average score; do not show it as the user's rating.
     if (req.value === undefined) return states();
     if (req.type === 'favorite') {
-      if (typeof req.value !== 'boolean') throw Park.error('CONFIG', '原站互动数据无效');
+      if (typeof req.value !== 'boolean') throw Park.error('CONFIG', 'Invalid site interaction data');
       const current = states().find(state => state.type === 'favorite');
-      if (!current) throw Park.error('PARSE', '原站互动数据无效');
-      if (req.folder != null && (!req.value || !/^\d$/.test(req.folder))) throw Park.error('CONFIG', '原站互动数据无效');
+      if (!current) throw Park.error('PARSE', 'Invalid site interaction data');
+      if (req.folder != null && (!req.value || !/^\d$/.test(req.folder))) throw Park.error('CONFIG', 'Invalid site interaction data');
       if (current.value === req.value && req.folder == null) return states();
       const popbase = /\bpopbase\s*=\s*["']([^"']+)["']/.exec(html);
-      if (!popbase) throw Park.error('PARSE', '原站互动数据无效');
+      if (!popbase) throw Park.error('PARSE', 'Invalid site interaction data');
       const url = new URL(popbase[1] + 'addfav', this.base);
       const {form, values, selected} = await this.favoriteForm(url);
       const action = new URL(form.getAttribute('action') || url.href, url);
       const category = req.value ? req.folder ?? values.find(value => /^\d$/.test(value)) : 'favdel';
-      if (!category || !values.includes(category)) throw Park.error('PARSE', '原站互动数据无效');
+      if (!category || !values.includes(category)) throw Park.error('PARSE', 'Invalid site interaction data');
       if (current.value && selected === category) return states().map(row =>
         row.type === 'favorite' ? {...row, folder: category} : row);
       const fields = {};
@@ -228,27 +219,27 @@ Park.register({
       fields.favcat = category;
       await this.wait();
       const response = await this.http.post(action.href, {form: fields, headers: {Referer: url.href}});
-      if (!response.ok) throw Park.error('AUTH', '原站操作未成功，请重试');
+      if (!response.ok) throw Park.error('AUTH', 'Site action failed. Please retry');
       html = await this.page(`${this.base}/g/${gid}/${token}/`);
-      if (states().find(state => state.type === 'favorite')?.value !== req.value) throw Park.error('AUTH', '原站操作未成功，请重试');
+      if (states().find(state => state.type === 'favorite')?.value !== req.value) throw Park.error('AUTH', 'Site action failed. Please retry');
       if (req.folder != null) {
         const saved = await this.favoriteForm(url);
-        if (saved.selected !== category) throw Park.error('AUTH', '原站操作未成功，请重试');
+        if (saved.selected !== category) throw Park.error('AUTH', 'Site action failed. Please retry');
         return states().map(row => row.type === 'favorite' ? {...row, folder: category} : row);
       }
       return states();
     }
     const value = req.value;
     if (typeof value !== 'number' || value < 0.5 || value > 5 || !Number.isInteger(value * 2)) {
-      throw Park.error('CONFIG', '原站互动数据无效');
+      throw Park.error('CONFIG', 'Invalid site interaction data');
     }
     await this.wait();
     const res = await this.http.json(this.apiUrl, {method: 'POST', json: {
       method: 'rategallery', apiuid: Number(uid[1]), apikey: key[1], gid, token, rating: value * 2,
     }});
-    if (res.login !== undefined) throw Park.error('LOGIN_REQUIRED', '请先登录');
+    if (res.login !== undefined) throw Park.error('LOGIN_REQUIRED', 'Sign in first');
     if (res.error || typeof res.rating_usr !== 'number' || res.rating_usr !== value) {
-      throw Park.error('AUTH', '原站操作未成功，请重试');
+      throw Park.error('AUTH', 'Site action failed. Please retry');
     }
     personalRating = res.rating_usr;
     return states();
@@ -256,25 +247,25 @@ Park.register({
 
   account: {
     type: 'cookies',
-    title: 'E-Hentai 账号',
-    hint: '登录后可以访问里站 ExHentai，并解除部分画廊的访问限制。',
+    title: 'E-Hentai account',
+    hint: 'After logging in, you can access ExHentai, and lift access restrictions on some galleries.',
     loginUrl: 'https://forums.e-hentai.org/index.php?act=Login&CODE=00',
     cookieUrl: 'https://e-hentai.org',
     requiredCookies: ['ipb_member_id', 'ipb_pass_hash'],
     fields: [
-      { key: 'ipb_member_id', label: 'ipb_member_id', hint: '会员 ID，一串数字' },
-      { key: 'ipb_pass_hash', label: 'ipb_pass_hash', hint: '32 位十六进制字符', secret: true },
-      { key: 'igneous', label: 'igneous', hint: '访问里站时需要', secret: true, optional: true },
+      { key: 'ipb_member_id', label: 'ipb_member_id', hint: 'Member ID, a string of numbers' },
+      { key: 'ipb_pass_hash', label: 'ipb_pass_hash', hint: '32-bit hexadecimal characters', secret: true },
+      { key: 'igneous', label: 'igneous', hint: 'Needed when visiting the site', secret: true, optional: true },
     ],
     async login(values) {
       const cookies = {};
       for (const k of ['ipb_member_id', 'ipb_pass_hash', 'igneous']) if (values[k]) cookies[k] = String(values[k]).trim();
-      if (!cookies.ipb_member_id || !cookies.ipb_pass_hash) throw Park.error('LOGIN_REQUIRED', '缺少 ipb_member_id 或 ipb_pass_hash');
+      if (!cookies.ipb_member_id || !cookies.ipb_pass_hash) throw Park.error('LOGIN_REQUIRED', 'Missing ipb_member_id or ipb_pass_hash');
       for (const host of ['https://e-hentai.org', 'https://exhentai.org', 'https://forums.e-hentai.org']) {
         await this.cookies.set(host, cookies);
       }
       this.store.set('account', { id: cookies.ipb_member_id, igneous: !!cookies.igneous });
-      return { name: `会员 ${cookies.ipb_member_id}` };
+      return { name: `Member ${cookies.ipb_member_id}` };
     },
     async logout() {
       for (const host of ['https://e-hentai.org', 'https://exhentai.org', 'https://forums.e-hentai.org']) {
@@ -284,25 +275,25 @@ Park.register({
     },
     async status() {
       const acc = this.store.get('account');
-      return acc ? { loggedIn: true, name: `会员 ${acc.id}` } : { loggedIn: false };
+      return acc ? { loggedIn: true, name: `Member ${acc.id}` } : { loggedIn: false };
     },
   },
 
-  rankings: [{ key: 'toplist', label: '排行榜', category: 'doujin', metric: '站内热度', feed: 'toplist' }],
+  rankings: [{ key: 'toplist', label: 'Rankings', category: 'doujin', metric: 'Site popularity', feed: 'toplist' }],
   defaultFeed: 'toplist',
   feeds: [
-    {key: 'category', label: '全部', options: browseFilters, commonFilters: {pages: {range: true}}},
-    { key: 'latest', label: '最新', options: browseFilters, commonFilters: {pages: {range: true}} },
-    { key: 'popular', label: '当前热门', options: columnFilters, commonFilters: {pages: {range: true}} },
+    {key: 'category', label: 'All', options: browseFilters, commonFilters: {pages: {range: true}}},
+    { key: 'latest', label: 'Latest', options: browseFilters, commonFilters: {pages: {range: true}} },
+    { key: 'popular', label: 'Current hot topics', options: columnFilters, commonFilters: {pages: {range: true}} },
     {
       key: 'toplist',
-      label: '排行榜',
+      label: 'Rankings',
       options: [...columnFilters, rankingPeriod],
       commonFilters: {pages: {range: true}},
     },
   ],
 
-  searchHint: '支持标签语法：female:"big breasts"$、artist:xxx、language:chinese',
+  searchHint: 'Tag syntax: female:"big breasts"$, artist:xxx, language:chinese',
   searchFilters: browseFilters,
   searchCommonFilters: {pages: {range: true}},
   CATEGORY_BITS: {
@@ -318,32 +309,32 @@ Park.register({
     Western: 512,
   },
   CATEGORY_LABELS: {
-    Doujinshi: ['同人志', '#9E2720'],
-    Manga: ['漫画', '#DB6C24'],
-    'Artist CG': ['画师CG', '#D38F1D'],
-    'Game CG': ['游戏CG', '#617C63'],
-    Western: ['西方', '#AB9F60'],
-    'Non-H': ['非H', '#5FA9CF'],
-    'Image Set': ['图集', '#325CA2'],
+    Doujinshi: ['Doujinshi', '#9E2720'],
+    Manga: ['Comics', '#DB6C24'],
+    'Artist CG': ['Painter CG', '#D38F1D'],
+    'Game CG': ['Game CG', '#617C63'],
+    Western: ['West', '#AB9F60'],
+    'Non-H': ['Not H', '#5FA9CF'],
+    'Image Set': ['Gallery', '#325CA2'],
     Cosplay: ['Cosplay', '#6A32A2'],
-    'Asian Porn': ['亚洲', '#A23282'],
-    Misc: ['杂项', '#777777'],
-    'Private': ['私有', '#777777'],
+    'Asian Porn': ['Asia', '#A23282'],
+    Misc: ['Miscellaneous', '#777777'],
+    'Private': ['Private', '#777777'],
   },
-  LANGUAGE_LABELS: { chinese: '中文', japanese: '日文', english: '英文', korean: '韩文' },
+  LANGUAGE_LABELS: { chinese: 'Chinese', japanese: 'Japanese', english: 'English', korean: 'Korean' },
   NAMESPACES: [
-    ['language', '语言'],
-    ['parody', '原作'],
-    ['character', '角色'],
-    ['artist', '作者'],
-    ['group', '社团'],
+    ['language', 'Language'],
+    ['parody', 'Parody'],
+    ['character', 'Character'],
+    ['artist', 'Author'],
+    ['group', 'Group'],
     ['cosplayer', 'Coser'],
-    ['female', '女性'],
-    ['male', '男性'],
-    ['mixed', '混合'],
-    ['other', '其他'],
-    ['reclass', '重分类'],
-    ['temp', '临时'],
+    ['female', 'Female'],
+    ['male', 'Male'],
+    ['mixed', 'Mix'],
+    ['other', 'Other'],
+    ['reclass', 'Reclassification'],
+    ['temp', 'Temporary'],
   ],
 
   init() {
@@ -369,14 +360,14 @@ Park.register({
   checkResponse(res) {
     const body = String(res.body || '');
     if (body.includes('Your IP address has been temporarily banned')) {
-      throw Park.error('BLOCKED', 'IP 被 E-Hentai 临时封禁，请稍后再试或更换网络');
+      throw Park.error('BLOCKED', 'The IP is temporarily blocked by E-Hentai, please try again later or change the network');
     }
     if (res.status === 404 || /Key missing, or incorrect key provided|This gallery has been removed/.test(body)) {
-      throw Park.error('NOT_FOUND', '画廊不存在或已被删除');
+      throw Park.error('NOT_FOUND', 'The gallery does not exist or has been deleted');
     }
     if (!res.ok) throw Park.error('HTTP', 'HTTP {status}', { params: {status: res.status}, status: res.status });
     if (!body.trim()) {
-      throw Park.error('LOGIN_REQUIRED', 'ExHentai 返回空页面：请先登录，或该账号没有里站权限');
+      throw Park.error('LOGIN_REQUIRED', 'ExHentai returned an empty page: sign in first, or check that your account has access');
     }
     return body;
   },
@@ -552,8 +543,8 @@ Park.register({
     });
     if (!response.ok) throw Park.error('HTTP', 'HTTP {status}', { params: { status: response.status }, status: response.status });
     let data;
-    try { data = JSON.parse(response.body); } catch (_) { throw Park.error('PARSE', '媒体数据无效'); }
-    if (!data?.tags || typeof data.tags !== 'object') throw Park.error('PARSE', '媒体数据无效');
+    try { data = JSON.parse(response.body); } catch (_) { throw Park.error('PARSE', 'Invalid media data'); }
+    if (!data?.tags || typeof data.tags !== 'object') throw Park.error('PARSE', 'Invalid media data');
     return Object.values(data.tags).filter(t => typeof t.ns === 'string' && typeof t.tn === 'string').slice(0, 10)
       .map(t => ({ appendable: true, keyword: keyword.slice(0, start) + (negative ? '-' : '') + t.ns + ':"' + t.tn + '"$', label: t.ns + ':' + t.tn, subtitle: '' }));
   },
@@ -562,7 +553,7 @@ Park.register({
     const page = Math.max(1, req.page || 1);
     const params = this.searchParams(req);
     if (page > 1 && !req.cursor) {
-      throw Park.error('UNSUPPORTED', 'E-Hentai 只能按顺序翻页');
+      throw Park.error('UNSUPPORTED', 'E-Hentai pages can only be loaded sequentially');
     }
     if (req.cursor) params.next = String(req.cursor);
     const minimum = minimumRating(req.filters);
@@ -597,11 +588,11 @@ Park.register({
 
   async searchLink(value, req = {}) {
     const target = this.resolveContentLink(value);
-    if (target?.type !== 'search') throw Park.error('CONFIG', '站点链接无效');
+    if (target?.type !== 'search') throw Park.error('CONFIG', 'Invalid site link');
     const url = new URL(target.url), page = Math.max(1, Math.floor(Number(req.page) || 1));
-    if (page > 1 && !req.cursor) throw Park.error('UNSUPPORTED', 'E-Hentai 只能按顺序翻页');
+    if (page > 1 && !req.cursor) throw Park.error('UNSUPPORTED', 'E-Hentai pages can only be loaded sequentially');
     if (req.cursor) {
-      if (!/^\d+$/.test(String(req.cursor))) throw Park.error('CONFIG', '分页链接无效');
+      if (!/^\d+$/.test(String(req.cursor))) throw Park.error('CONFIG', 'Invalid pagination link');
       url.searchParams.delete('prev'); url.searchParams.delete('page');
       url.searchParams.set('next', String(req.cursor));
     }
@@ -618,11 +609,11 @@ Park.register({
     const [gid, token, base] = this.splitId(id), url = `${base}/g/${gid}/${token}/`;
     await this.ensureNoWarning(base);
     const doc = Park.html.parse(await this.page(url, {hc: '1'}));
-    if (!doc.querySelector('#cdiv')) throw Park.error('PARSE', '评论数据无效');
+    if (!doc.querySelector('#cdiv')) throw Park.error('PARSE', 'Invalid comment data');
     const items = [...doc.querySelectorAll('#cdiv .c1')].map(row => {
       const content = row.querySelector('.c6'), author = row.querySelector('.c3 a'),
         commentId = (content?.getAttribute('id') || row.getAttribute('id') || '').match(/\d+/)?.[0];
-      if (!commentId || !content) throw Park.error('PARSE', '评论数据无效');
+      if (!commentId || !content) throw Park.error('PARSE', 'Invalid comment data');
       const score = Park.html.text(row.querySelector('.c5'));
       return {id: commentId, author: {name: Park.html.text(author), url: author?.getAttribute('href')},
         body: Park.comments.html(content.innerHTML, url),
@@ -637,7 +628,7 @@ Park.register({
     const params = this.searchParams(req || {});
     await this.ensureNoWarning();
     const newest = this.parseListing(await this.page(`${this.base}/`, params));
-    if (!newest.pairs.length) throw Park.error('NOT_FOUND', '没有符合条件的画廊');
+    if (!newest.pairs.length) throw Park.error('NOT_FOUND', 'No matching galleries');
     let pairs = newest.pairs;
     if (newest.next) {
       const oldest = this.parseListing(await this.page(`${this.base}/`, Object.assign({}, params, { prev: '1' })));
@@ -656,7 +647,7 @@ Park.register({
   splitId(id) {
     const url = this.contentUrl(id);
     const m = url ? /^\/g\/(\d+)\/([0-9a-f]{10})\/?$/.exec(url.pathname) : /^(\d+)[_/ ]([0-9a-f]{10})\/?$/.exec(String(id));
-    if (!m) throw Park.error('NOT_FOUND', '无效的画廊 ID：{value0}', { params: {value0: id} });
+    if (!m) throw Park.error('NOT_FOUND', 'Invalid gallery ID: {value0}', { params: {value0: id} });
     return [Number(m[1]), m[2], url ? url.origin : this.base];
   },
 
@@ -709,7 +700,7 @@ Park.register({
         const html = await this.page(`${base}/g/${gid}/${token}/`, p ? { p: String(p) } : null);
         const parsed = this.parseGalleryPage(html, gid);
         // HTTP success does not mean the gallery is valid; do not cache a block page as completed, or resumed downloads would keep reusing the bad state.
-        if (!parsed.entries.length) throw Park.error('PARSE', '媒体数据无效');
+        if (!parsed.entries.length) throw Park.error('PARSE', 'Invalid media data');
         for (const e of parsed.entries) {
           state.links.set(e.index, e.link);
           if (e.thumb) state.thumbs.set(e.index, e.thumb);
@@ -730,7 +721,7 @@ Park.register({
     const [gid, token, base] = this.splitId(id);
     const [metas, state] = await Promise.all([this.gdata([[gid, token]], base), this.galleryPage(gid, token, 0, base)]);
     const meta = metas[0];
-    if (!meta) throw Park.error('NOT_FOUND', '画廊不存在或已被删除');
+    if (!meta) throw Park.error('NOT_FOUND', 'The gallery does not exist or has been deleted');
     const item = this.toItem(meta, base);
     const groups = this.tagGroups(meta.tags);
     const known = new Set(this.NAMESPACES.map(([ns]) => ns));
@@ -782,9 +773,9 @@ Park.register({
     // Downloads only need the gallery page count and no longer depend on the extra metadata API; resuming likewise reuses the thumbnail state.
     const lengthRow = [...state.doc.querySelectorAll('#gdd tr')].find(row =>
       /^Length:\s*$/.test(row.querySelector('.gdt1')?.textContent.trim() || ''));
-    if (!lengthRow) throw Park.error('PARSE', '媒体数据无效');
+    if (!lengthRow) throw Park.error('PARSE', 'Invalid media data');
     const count = Number((lengthRow?.querySelector('.gdt2')?.textContent || '').replace(/,/g, '').match(/(\d+)\s+pages?\b/)?.[1]);
-    if (!count) throw Park.error('NOT_FOUND', '画廊没有图片');
+    if (!count) throw Park.error('NOT_FOUND', 'There are no pictures in the gallery');
     // Images are resolved lazily one page at a time by resolveImage.
     return { pages: Array.from({ length: count }, (_, i) => ({ token: String(i) })) };
   },
@@ -793,7 +784,7 @@ Park.register({
     const first = await this.galleryPage(gid, token, 0, base);
     if (!first.links.has(index)) await this.galleryPage(gid, token, Math.floor(index / (first.perPage || 20)), base);
     const link = first.links.get(index);
-    if (!link) throw Park.error('NOT_FOUND', '找不到第 {value0} 页', { params: {value0: index + 1} });
+    if (!link) throw Park.error('NOT_FOUND', 'Page {value0} not found', { params: {value0: index + 1} });
     return link;
   },
 
@@ -862,9 +853,9 @@ Park.register({
     }
     if (result.showkey) this.showkeys.set(galleryKey, result.showkey);
     if (result.nl) this.nls.set(nlKey, result.nl);
-    if (!result.url) throw Park.error('PARSE', '第 {value0} 页没有图片', { params: {value0: index + 1} });
+    if (!result.url) throw Park.error('PARSE', 'Page {value0} has no picture', { params: {value0: index + 1} });
     if (/\/509s?\.gif$/.test(result.url)) {
-      throw Park.error('BLOCKED', 'E-Hentai 图片配额已用尽（509），请稍后再试或登录后重置配额');
+      throw Park.error('BLOCKED', 'E-Hentai picture quota has been exhausted (509), please try again later or reset the quota after logging in');
     }
     return {
       url: result.url,
@@ -879,4 +870,4 @@ Park.register({
 })();
 
 // This plugin declares its own update subscription dimensions and keeps the existing browse entries.
-Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"}]});
+Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"Search keyword","hint":"Enter a work, author or topic keyword"},{"key":"filter","label":"Tag or author filter","hint":"Add from the detail page tag menu"}]});

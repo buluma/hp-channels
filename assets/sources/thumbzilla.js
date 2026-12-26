@@ -1,28 +1,19 @@
 /* Extract same-site MP4 metadata from static JSON; the player script is not executed. */
 Park.register({
-  i18n: {
-    "zh-Hant": {"成人视频，支持热门、搜索和多清晰度 MP4 播放": "成人影片，支援熱門、搜尋與多畫質 MP4 播放"},
-    "ja": {"成人视频，支持热门、搜索和多清晰度 MP4 播放": "成人動画。人気一覧、検索、複数画質の MP4 再生に対応"},
-    "ko": {"成人视频，支持热门、搜索和多清晰度 MP4 播放": "인기 목록, 검색 및 여러 화질의 MP4 재생을 지원하는 성인 동영상"},
-    "en": {"成人视频，支持热门、搜索和多清晰度 MP4 播放": "Adult videos with popular lists, search and multi-quality MP4 playback"},
-    "es": {"成人视频，支持热门、搜索和多清晰度 MP4 播放": "Vídeos para adultos con listas populares, búsqueda y reproducción MP4 en varias calidades"},
-    "ru": {"成人视频，支持热门、搜索和多清晰度 MP4 播放": "Видео для взрослых: популярное, поиск и MP4 в разных качествах"},
-    "ar": {"成人视频，支持热门、搜索和多清晰度 MP4 播放": "فيديوهات البالغين مع قوائم شائعة وبحث وتشغيل MP4 بجودات متعددة"},
-  },
-  key: 'thumbzilla', name: 'Thumbzilla', version: '0.0.15', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#FF9900',
-  description: '成人视频，支持热门、搜索和多清晰度 MP4 播放', homepage: 'https://www.thumbzilla.com',
+  key: 'thumbzilla', name: 'Thumbzilla', version: '0.0.16', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#FF9900',
+  description: 'Adult videos with popular lists, search and multi-quality MP4 playback', homepage: 'https://www.thumbzilla.com',
   domains: ['thumbzilla.com'], language: 'en',
   network: {mode: 'auto', origin: 'https://www.thumbzilla.com', vpnHint: true}, imageHeaders: {Referer: 'https://www.thumbzilla.com/'},
   media: {mode: 'native', scope: 'session', origin: 'https://www.thumbzilla.com'},
   linkPatterns: ['thumbzilla\\.com/watch/(\\d+)/'], idPattern: '^\\d{1,15}$',
-  rankings: [{key: 'popular', label: '热门', category: 'adult', metric: '最多观看', feed: 'popular'}],
+  rankings: [{key: 'popular', label: 'Popular', category: 'adult', metric: 'Most viewed', feed: 'popular'}],
   defaultFeed: 'popular', feeds: [
-    {key: 'popular', label: '热门'},
-    {key: 'categories', label: '分类', options: [{key: 'category', label: '分类', type: 'select', default: '', dynamic: true, values: []}]},
-  ], searchHint: '搜索作品名或标签',
+    {key: 'popular', label: 'Popular'},
+    {key: 'categories', label: 'Categories', options: [{key: 'category', label: 'Categories', type: 'select', default: '', dynamic: true, values: []}]},
+  ], searchHint: 'Search titles or tags',
   BASE: 'https://www.thumbzilla.com',
   validId(id) {
-    if (!/^\d{1,15}$/.test(String(id))) throw Park.error('NOT_FOUND', '影片编号无效');
+    if (!/^\d{1,15}$/.test(String(id))) throw Park.error('NOT_FOUND', 'Invalid video code');
     return String(id);
   },
   siteUrl(value) { return Park.url.site(this, value); },
@@ -30,20 +21,20 @@ Park.register({
     const u = this.siteUrl(value), path = kind === 'feed' ? '/most_viewed/' : '/search/';
     if (!u || (kind === 'search' && !/^\/search\/(?:views\/|rating\/|date\/|duration\/)?$/.test(u.pathname) && !/^\/category\/[a-z0-9_-]+\/$/i.test(u.pathname)) ||
         (kind === 'feed' && u.pathname !== path) ||
-        (u.searchParams.has('page') && !/^[1-9]\d{0,5}$/.test(u.searchParams.get('page')))) throw Park.error('CONFIG', '视频列表地址无效');
+        (u.searchParams.has('page') && !/^[1-9]\d{0,5}$/.test(u.searchParams.get('page')))) throw Park.error('CONFIG', 'Invalid video list URL');
     return u.href;
   },
   async getPage(url) {
     const r = await this.http.get(url, {timeout: 30000});
-    if (r.status === 404) throw Park.error('NOT_FOUND', '影片不存在');
-    if (!r.ok) throw Park.error('HTTP', '成人视频请求失败');
+    if (r.status === 404) throw Park.error('NOT_FOUND', 'Video not found');
+    if (!r.ok) throw Park.error('HTTP', 'Adult video request failed');
     const finalUrl = Park.url.response(this, r, url);
-    if (r.body.length > 4 * 1024 * 1024) throw Park.error('PARSE', '影片页面过大');
+    if (r.body.length > 4 * 1024 * 1024) throw Park.error('PARSE', 'The video page is too large');
     const doc = Park.html.parse(r.body);
     if (finalUrl.pathname === '/' && new URL(url).pathname !== '/') {
       const notice = Park.html.text(doc.querySelector('body'));
       if (/disable access to our website/i.test(notice) && /verify your age|age verification/i.test(notice)) {
-        throw Park.error('BLOCKED', '访问受限');
+        throw Park.error('BLOCKED', 'Access restricted');
       }
     }
     return {html: r.body, doc, url: finalUrl.href};
@@ -70,7 +61,7 @@ Park.register({
   },
   async listing(url, req, kind) {
     const page = Math.max(1, Math.floor(Number(req.page) || 1));
-    if (page > 1 && !req.cursor) throw Park.error('CONFIG', '请按顺序加载视频列表');
+    if (page > 1 && !req.cursor) throw Park.error('CONFIG', 'Load video list pages in order');
     const {doc, url: finalUrl} = await this.getPage(this.pageUrl(req.cursor || url, kind));
     let cursor;
     for (const a of doc.querySelectorAll('a[href]')) {
@@ -86,32 +77,32 @@ Park.register({
     if (key === 'categories') {
       const category = String(req.options?.category || '');
       if (!category) return this.listing(this.BASE + '/most_viewed/', req, 'feed');
-      if (!/^\/[a-z0-9_-]+$/.test(category)) throw Park.error('CONFIG', '视频分类无效');
+      if (!/^\/[a-z0-9_-]+$/.test(category)) throw Park.error('CONFIG', 'Invalid video category');
       return this.listing(this.BASE + '/category' + category + '/', req, 'search');
     }
-    if (key !== 'popular') throw Park.error('CONFIG', '未知视频列表');
+    if (key !== 'popular') throw Park.error('CONFIG', 'Unknown video list');
     return this.listing(this.BASE + '/most_viewed/', req, 'feed');
   },
   async filterOptions(request) {
     if (request.scope !== 'feed' || request.feed !== 'categories' || request.filter !== 'category') return [];
     const {doc} = await this.getPage(this.BASE + '/categories/');
-    const options = [{value: '', label: '全部'}], seen = new Set();
+    const options = [{value: '', label: 'All'}], seen = new Set();
     for (const link of doc.querySelectorAll('a[href^="/category/"]')) {
       const href = link.getAttribute('href'), match = /^\/category\/([a-z0-9_-]+)\/$/i.exec(href || '');
       const label = Park.html.text(link);
       if (!match || !label || seen.has(match[1].toLowerCase())) continue;
       seen.add(match[1].toLowerCase()); options.push({value: '/' + match[1], label});
-      if (options.length > 500) throw Park.error('PARSE', '分类列表解析失败');
+      if (options.length > 500) throw Park.error('PARSE', 'Failed to parse category list');
     }
-    if (options.length === 1) throw Park.error('PARSE', '未找到视频分类');
+    if (options.length === 1) throw Park.error('PARSE', 'No video categories found');
     return options;
   },
-  searchFilters: [{key: 'sort', label: '排序', default: '', values: [{value: '', label: '相关度'}, {value: 'views', label: '最多观看'}, {value: 'rating', label: '评分'}, {value: 'date', label: '最新'}, {value: 'duration', label: '时长'}]}],
+  searchFilters: [{key: 'sort', label: 'Sort', default: '', values: [{value: '', label: 'Relevance'}, {value: 'views', label: 'Most viewed'}, {value: 'rating', label: 'Score'}, {value: 'date', label: 'Latest'}, {value: 'duration', label: 'Duration'}]}],
   async search(req) {
     const keyword = String(req.keyword || '').trim();
     if (!keyword) return {items: [], page: 1, hasNext: false};
     const sort = String(req.filters?.sort || '');
-    if (!["", "views", "rating", "date", "duration"].includes(sort)) throw Park.error('CONFIG', '筛选参数无效');
+    if (!["", "views", "rating", "date", "duration"].includes(sort)) throw Park.error('CONFIG', 'Invalid filter parameters');
     return this.listing(this.BASE + '/search/' + (sort ? sort + '/' : '') + '?query=' + encodeURIComponent(keyword), req, 'search');
   },
   async detail(id) {
@@ -119,7 +110,7 @@ Park.register({
     const {doc, url} = await this.getPage(this.BASE + '/watch/' + id + '/');
     const title = doc.querySelector('meta[property="og:title"]')?.getAttribute('content');
     const cover = doc.querySelector('meta[property="og:image"]')?.getAttribute('content');
-    if (!title) throw Park.error('PARSE', '成人视频详情解析失败');
+    if (!title) throw Park.error('PARSE', 'Could not parse adult video details');
     return {id, title, cover: this.coverUrl(cover), coverAspect: 16/9, url, tags: [], authors: [],
       related: this.cards(doc).filter(item => item.id !== id)};
   },
@@ -136,13 +127,13 @@ Park.register({
       }
       if (endpoint) break;
     }
-    if (!endpoint) throw Park.error('UNSUPPORTED', '此影片没有可用的 MP4 清晰度');
+    if (!endpoint) throw Park.error('UNSUPPORTED', 'No MP4 quality is available for this video');
     const r = await this.http.get(endpoint, {headers: {Referer: referer}, timeout: 30000});
-    if (!r.ok) throw Park.error('HTTP', '成人视频请求失败');
-    if (!this.siteUrl(r.url || endpoint) || r.body.length > 128 * 1024) throw Park.error('PARSE', '成人视频详情解析失败');
+    if (!r.ok) throw Park.error('HTTP', 'Adult video request failed');
+    if (!this.siteUrl(r.url || endpoint) || r.body.length > 128 * 1024) throw Park.error('PARSE', 'Could not parse adult video details');
     let entries;
-    try { entries = JSON.parse(r.body); } catch (_) { throw Park.error('PARSE', '成人视频详情解析失败'); }
-    if (!Array.isArray(entries)) throw Park.error('PARSE', '成人视频详情解析失败');
+    try { entries = JSON.parse(r.body); } catch (_) { throw Park.error('PARSE', 'Could not parse adult video details'); }
+    if (!Array.isArray(entries)) throw Park.error('PARSE', 'Could not parse adult video details');
     const videos = [], seen = new Set();
     for (const entry of entries) {
       const url = entry.format === 'mp4' && this.mediaUrl(entry.videoUrl), quality = Number(entry.quality);
@@ -150,11 +141,11 @@ Park.register({
       seen.add(quality); videos.push({quality, label: quality + 'P', url, format: 'mp4', headers: {Referer: referer}});
     }
     videos.sort((a, b) => b.quality - a.quality);
-    if (!videos.length) throw Park.error('UNSUPPORTED', '此影片没有可用的 MP4 清晰度');
+    if (!videos.length) throw Park.error('UNSUPPORTED', 'No MP4 quality is available for this video');
     videos[0].preferred = true;
     return videos;
   },
 });
 
 // This plugin declares its own update subscription dimensions and keeps the existing browse entries.
-Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"}]});
+Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"Search keyword","hint":"Enter a work, author or topic keyword"},{"key":"filter","label":"Tag or author filter","hint":"Add from the detail page tag menu"}]});

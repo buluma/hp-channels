@@ -1,119 +1,12 @@
 Park.register({
-  i18n: {
-    "zh-Hant": {
-      "匿名可看公开短视频；敏感内容需登录": "匿名可觀看公開短影片；敏感內容需登入",
-      "登录 Fansly": "登入 Fansly",
-      "请先登录 Fansly 后查看此内容": "請先登入 Fansly 後查看此內容",
-      "Fansly 返回的数据无效": "Fansly 回傳的資料無效",
-      "在 Fansly 网页完成登录后返回应用；敏感内容仍由 Fansly 权限控制。": "在 Fansly 網頁完成登入後返回應用程式；敏感內容仍由 Fansly 權限控制。",
-      "Fansly 请求失败": "Fansly 請求失敗",
-      "视频编号无效": "影片編號無效",
-      "未知推荐列表": "未知推薦清單",
-      "请按顺序加载推荐": "請按順序載入推薦",
-      "请按顺序加载搜索": "請按順序載入搜尋",
-      "视频不存在或已被删除": "影片不存在或已被刪除",
-      "此视频暂无可用播放地址": "此影片暫無可用播放網址",
-      "此视频需要在 Fansly 订阅或购买后才能观看": "此影片需在 Fansly 訂閱或購買後才能觀看"
-    },
-    "ja": {
-      "匿名可看公开短视频；敏感内容需登录": "公開ショート動画は匿名で視聴できます。センシティブな動画にはログインが必要です",
-      "登录 Fansly": "Fansly にログイン",
-      "请先登录 Fansly 后查看此内容": "このコンテンツを表示するには Fansly にログインしてください",
-      "Fansly 返回的数据无效": "Fansly の応答データが無効です",
-      "在 Fansly 网页完成登录后返回应用；敏感内容仍由 Fansly 权限控制。": "Fansly のウェブページでログインしてからアプリに戻ってください。センシティブなコンテンツの閲覧権限は Fansly が管理します。",
-      "Fansly 请求失败": "Fansly へのリクエストに失敗しました",
-      "视频编号无效": "無効な動画 ID",
-      "未知推荐列表": "不明なおすすめフィード",
-      "请按顺序加载推荐": "おすすめを順番に読み込んでください",
-      "请按顺序加载搜索": "検索結果を順番に読み込んでください",
-      "视频不存在或已被删除": "動画が存在しないか削除されました",
-      "此视频暂无可用播放地址": "この動画には利用可能な再生 URL がありません",
-      "此视频需要在 Fansly 订阅或购买后才能观看": "この動画は Fansly で購読または購入すると視聴できます"
-    },
-    "ko": {
-      "匿名可看公开短视频；敏感内容需登录": "공개 짧은 동영상은 익명으로 볼 수 있으며 민감한 콘텐츠는 로그인해야 합니다",
-      "登录 Fansly": "Fansly 로그인",
-      "请先登录 Fansly 后查看此内容": "이 콘텐츠를 보려면 Fansly에 로그인하세요",
-      "Fansly 返回的数据无效": "Fansly 응답 데이터가 잘못되었습니다",
-      "在 Fansly 网页完成登录后返回应用；敏感内容仍由 Fansly 权限控制。": "Fansly 웹페이지에서 로그인한 후 앱으로 돌아오세요. 민감한 콘텐츠의 접근 권한은 Fansly에서 관리합니다.",
-      "Fansly 请求失败": "Fansly 요청 실패",
-      "视频编号无效": "잘못된 동영상 ID",
-      "未知推荐列表": "알 수 없는 추천 피드",
-      "请按顺序加载推荐": "추천 항목을 순서대로 불러오세요",
-      "请按顺序加载搜索": "검색 결과를 순서대로 불러오세요",
-      "视频不存在或已被删除": "동영상이 없거나 삭제되었습니다",
-      "此视频暂无可用播放地址": "이 동영상에 사용할 수 있는 재생 주소가 없습니다",
-      "此视频需要在 Fansly 订阅或购买后才能观看": "이 동영상은 Fansly에서 구독하거나 구매해야 볼 수 있습니다"
-    },
-    "en": {
-      "匿名可看公开短视频；敏感内容需登录": "Public short videos are available anonymously; sensitive content requires sign-in",
-      "登录 Fansly": "Sign in to Fansly",
-      "请先登录 Fansly 后查看此内容": "Sign in to Fansly to view this content",
-      "Fansly 返回的数据无效": "Fansly returned invalid data",
-      "在 Fansly 网页完成登录后返回应用；敏感内容仍由 Fansly 权限控制。": "Complete sign-in on Fansly, then return to the app. Fansly controls access to sensitive content.",
-      "Fansly 请求失败": "Fansly request failed",
-      "视频编号无效": "Invalid video ID",
-      "未知推荐列表": "Unknown recommendation feed",
-      "请按顺序加载推荐": "Load recommendations in order",
-      "请按顺序加载搜索": "Load search results in order",
-      "视频不存在或已被删除": "Video not found or deleted",
-      "此视频暂无可用播放地址": "No playback URL is available for this video",
-      "此视频需要在 Fansly 订阅或购买后才能观看": "Subscribe or purchase on Fansly to watch this video"
-    },
-    "es": {
-      "匿名可看公开短视频；敏感内容需登录": "Los vídeos cortos públicos se pueden ver de forma anónima; el contenido sensible requiere iniciar sesión",
-      "登录 Fansly": "Iniciar sesión en Fansly",
-      "请先登录 Fansly 后查看此内容": "Inicia sesión en Fansly para ver este contenido",
-      "Fansly 返回的数据无效": "Fansly devolvió datos no válidos",
-      "在 Fansly 网页完成登录后返回应用；敏感内容仍由 Fansly 权限控制。": "Inicia sesión en la web de Fansly y vuelve a la aplicación. Fansly controla el acceso al contenido sensible.",
-      "Fansly 请求失败": "Error en la solicitud a Fansly",
-      "视频编号无效": "ID de vídeo no válido",
-      "未知推荐列表": "Lista de recomendaciones desconocida",
-      "请按顺序加载推荐": "Carga las recomendaciones en orden",
-      "请按顺序加载搜索": "Carga los resultados de búsqueda en orden",
-      "视频不存在或已被删除": "El vídeo no existe o fue eliminado",
-      "此视频暂无可用播放地址": "No hay una URL de reproducción disponible para este vídeo",
-      "此视频需要在 Fansly 订阅或购买后才能观看": "Suscríbete o compra en Fansly para ver este vídeo"
-    },
-    "ru": {
-      "匿名可看公开短视频；敏感内容需登录": "Публичные короткие видео доступны анонимно; для чувствительного контента требуется вход",
-      "登录 Fansly": "Войти в Fansly",
-      "请先登录 Fansly 后查看此内容": "Войдите в Fansly, чтобы посмотреть этот материал",
-      "Fansly 返回的数据无效": "Fansly вернул неверные данные",
-      "在 Fansly 网页完成登录后返回应用；敏感内容仍由 Fansly 权限控制。": "Войдите на сайте Fansly и вернитесь в приложение. Доступ к чувствительному контенту контролирует Fansly.",
-      "Fansly 请求失败": "Ошибка запроса к Fansly",
-      "视频编号无效": "Неверный ID видео",
-      "未知推荐列表": "Неизвестная лента рекомендаций",
-      "请按顺序加载推荐": "Загружайте рекомендации по порядку",
-      "请按顺序加载搜索": "Загружайте результаты поиска по порядку",
-      "视频不存在或已被删除": "Видео не найдено или удалено",
-      "此视频暂无可用播放地址": "Для этого видео нет доступного адреса воспроизведения",
-      "此视频需要在 Fansly 订阅或购买后才能观看": "Чтобы посмотреть это видео, оформите подписку или купите его на Fansly"
-    },
-    "ar": {
-      "匿名可看公开短视频；敏感内容需登录": "يمكن مشاهدة المقاطع العامة دون تسجيل دخول؛ يتطلب المحتوى الحساس تسجيل الدخول",
-      "登录 Fansly": "تسجيل الدخول إلى Fansly",
-      "请先登录 Fansly 后查看此内容": "سجّل الدخول إلى Fansly لمشاهدة هذا المحتوى",
-      "Fansly 返回的数据无效": "أعاد Fansly بيانات غير صالحة",
-      "在 Fansly 网页完成登录后返回应用；敏感内容仍由 Fansly 权限控制。": "أكمل تسجيل الدخول على موقع Fansly ثم عد إلى التطبيق. يتحكم Fansly في صلاحيات عرض المحتوى الحساس.",
-      "Fansly 请求失败": "فشل الطلب إلى Fansly",
-      "视频编号无效": "معرّف الفيديو غير صالح",
-      "未知推荐列表": "قائمة توصيات غير معروفة",
-      "请按顺序加载推荐": "حمّل التوصيات بالترتيب",
-      "请按顺序加载搜索": "حمّل نتائج البحث بالترتيب",
-      "视频不存在或已被删除": "الفيديو غير موجود أو تم حذفه",
-      "此视频暂无可用播放地址": "لا يتوفر رابط تشغيل لهذا الفيديو",
-      "此视频需要在 Fansly 订阅或购买后才能观看": "اشترك أو اشترِ على Fansly لمشاهدة هذا الفيديو"
-    }
-  },
-  key: 'fansly', name: 'Fansly', version: '0.0.18', minAppVersion: '0.13.6', type: 'video', category: 'shortvideo',
-  color: '#00AFF0', description: '匿名可看公开短视频；敏感内容需登录', language: 'en',
+  key: 'fansly', name: 'Fansly', version: '0.0.19', minAppVersion: '0.13.6', type: 'video', category: 'shortvideo',
+  color: '#00AFF0', description: 'Public short videos are available anonymously; sensitive content requires sign-in', language: 'en',
   homepage: 'https://fansly.com/explore/foryou', domains: ['fansly.com'],
   network: {mode: 'native', vpnHint: true},
   media: {mode: 'native', scope: 'session', origin: 'https://fansly.com'},
   idPattern: '^[0-9]{15,21}$', defaultFeed: 'recommend',
-  feeds: [{key: 'recommend', label: '推荐'}],
-  searchFilters: [{key: 'tag', label: '标签', type: 'select', default: '', dynamic: true, keywordDependent: true, values: []}],
+  feeds: [{key: 'recommend', label: 'Recommended'}],
+  searchFilters: [{key: 'tag', label: 'Tags', type: 'select', default: '', dynamic: true, keywordDependent: true, values: []}],
   API: 'https://apiv3.fansly.com/api/v1', PAGE_SIZE: 10,
   apiUrl(path, params = {}) {
     const u = new URL(this.API + path);
@@ -139,7 +32,7 @@ Park.register({
     // The web app ultimately replaces the initial random timestamp with deviceService/sessionService.getNowTs;
     // anonymous requests encode the device ID, and signed-in requests encode the session ID instead.
     const identity = String((this.store.get('fanslyToken') && this.store.get('fanslySessionId')) || this.store.get('fanslyClientId') || '');
-    if (!/^[0-9]{15,21}$/.test(identity)) throw Park.error('PARSE', 'Fansly 返回的数据无效');
+    if (!/^[0-9]{15,21}$/.test(identity)) throw Park.error('PARSE', 'Fansly returned invalid data');
     const prefix = String(Date.now() + (this.serverTimeOffset_ || 0)).slice(0, -4);
     let suffix = String(Number(identity.slice(-2, -1)) ^ Number(prefix.slice(-1)));
     if (suffix.length < 2) suffix += identity.slice(-1);
@@ -155,14 +48,14 @@ Park.register({
     if (!this.clientInitialization_) this.clientInitialization_ = (async () => {
       if (!this.clockInitialized_) {
         const version = await this.api('/versioning', {}, false);
-        if (!Number.isSafeInteger(version.ts) || version.ts <= 0) throw Park.error('PARSE', 'Fansly 返回的数据无效');
+        if (!Number.isSafeInteger(version.ts) || version.ts <= 0) throw Park.error('PARSE', 'Fansly returned invalid data');
         const offset = version.ts - Date.now();
         this.serverTimeOffset_ = Math.abs(offset) > 30000 ? offset : 0;
         this.clockInitialized_ = true;
       }
       if (!/^[0-9]{15,21}$/.test(String(this.store.get('fanslyClientId') || ''))) {
         const id = await this.api('/device/id', {}, false);
-        if (typeof id !== 'string' || !/^[0-9]{15,21}$/.test(id)) throw Park.error('PARSE', 'Fansly 返回的数据无效');
+        if (typeof id !== 'string' || !/^[0-9]{15,21}$/.test(id)) throw Park.error('PARSE', 'Fansly returned invalid data');
         this.store.set('fanslyClientId', id);
       }
     })();
@@ -185,20 +78,20 @@ Park.register({
     if (initialize && typeof token === 'string' && token) headers.authorization = token;
     const r = await this.http.get(url, {timeout: 30000, headers});
     if (!r.ok) throw Park.error(r.status === 401 || r.status === 403 ? 'LOGIN_REQUIRED' : 'HTTP',
-      r.status === 401 || r.status === 403 ? '请先登录 Fansly 后查看此内容' : 'Fansly 请求失败', {status: r.status});
+      r.status === 401 || r.status === 403 ? 'Sign in to Fansly to view this content' : 'Fansly request failed', {status: r.status});
     let data;
-    try { data = r.json(); } catch (_) { throw Park.error('PARSE', 'Fansly 返回的数据无效'); }
+    try { data = r.json(); } catch (_) { throw Park.error('PARSE', 'Fansly returned invalid data'); }
     if (data?.success !== true || !data.response ||
         (typeof data.response !== 'object' && !(path === '/device/id' && typeof data.response === 'string'))) {
       const unauthorized = [401, 403].includes(Number(data?.error?.code));
       throw Park.error(unauthorized ? 'LOGIN_REQUIRED' : 'PARSE',
-        unauthorized ? '请先登录 Fansly 后查看此内容' : 'Fansly 返回的数据无效');
+        unauthorized ? 'Sign in to Fansly to view this content' : 'Fansly returned invalid data');
     }
     return data.response;
   },
   validId(value) {
     const id = String(value || '');
-    if (!/^[0-9]{15,21}$/.test(id)) throw Park.error('NOT_FOUND', '视频编号无效');
+    if (!/^[0-9]{15,21}$/.test(id)) throw Park.error('NOT_FOUND', 'Invalid video ID');
     return id;
   },
   cleanUrl(value) {
@@ -236,7 +129,7 @@ Park.register({
     const cover = this.cleanUrl(preview?.locations?.[0]?.location || '');
     const account = data?.accounts?.find(x => String(x.id) === String(media.accountId));
     // The title is single-line text; line breaks in the post body are kept in description.
-    const title = String(post?.content || account?.displayName || account?.username || 'Fansly 视频').replace(/\s+/g, ' ').trim().slice(0, 160).replace(/[\uD800-\uDBFF]$/, '');
+    const title = String(post?.content || account?.displayName || account?.username || 'Fansly video').replace(/\s+/g, ' ').trim().slice(0, 160).replace(/[\uD800-\uDBFF]$/, '');
     const tags = (suggestion.postTags || []).map(x => x?.tag).filter(x => typeof x === 'string' && x.length < 80);
     const entry = {id: offer, accountId: String(media.accountId || ''), access, paid, needsLogin, sensitive, fetchedAt: Date.now(),
       media: {id: String(raw.id || ''), type: Number(raw.type), mimetype: String(raw.mimetype || ''),
@@ -257,27 +150,27 @@ Park.register({
     const response = await this.api('/contentdiscovery/media/suggestionsnew', {
       before: 0, after, tagIds: (tagIds || []).join(','), limit, offset: 0,
     });
-    if (!Array.isArray(response.mediaOfferSuggestions)) throw Park.error('PARSE', 'Fansly 返回的数据无效');
+    if (!Array.isArray(response.mediaOfferSuggestions)) throw Park.error('PARSE', 'Fansly returned invalid data');
     if (!response.mediaOfferSuggestions.length) {
-      if (!this.store.get('fanslyToken')) throw Park.error('LOGIN_REQUIRED', '请先登录 Fansly 后查看此内容');
+      if (!this.store.get('fanslyToken')) throw Park.error('LOGIN_REQUIRED', 'Sign in to Fansly to view this content');
       this.log({action, reason: 'UPSTREAM_EMPTY'});
       return {items: [], hasNext: false};
     }
-    if (!Array.isArray(response.aggregationData?.accountMedia)) throw Park.error('PARSE', 'Fansly 返回的数据无效');
+    if (!Array.isArray(response.aggregationData?.accountMedia)) throw Park.error('PARSE', 'Fansly returned invalid data');
     // Recommendations keep only videos that are playable, or playable after sign-in; paywalled content cannot be watched in the app.
     const items = response.mediaOfferSuggestions.map(s => this.work(s, response.aggregationData))
       .filter(x => x && (x.entry.access || x.entry.needsLogin));
     if (!items.length) this.log({action, reason: 'NO_VIDEO'});
     this.remember(items.map(x => x.entry));
     const cursor = String(response.mediaOfferSuggestions[response.mediaOfferSuggestions.length - 1]?.id || '');
-    if (!/^[0-9]{15,21}$/.test(cursor)) throw Park.error('PARSE', 'Fansly 返回的数据无效');
+    if (!/^[0-9]{15,21}$/.test(cursor)) throw Park.error('PARSE', 'Fansly returned invalid data');
     // The recommendation API pages by cursor, so a short page does not mean the end; image posts must also advance the cursor.
     return {items, hasNext: true, cursor};
   },
   async feed(key, req = {}) {
-    if (key !== 'recommend') throw Park.error('CONFIG', '未知推荐列表');
+    if (key !== 'recommend') throw Park.error('CONFIG', 'Unknown recommendation feed');
     const page = Math.max(1, Math.floor(Number(req.page) || 1));
-    if (page > 1 && !req.cursor) throw Park.error('CONFIG', '请按顺序加载推荐');
+    if (page > 1 && !req.cursor) throw Park.error('CONFIG', 'Load recommendations in order');
     const cursor = req.cursor ? this.validId(req.cursor) : '0';
     const result = await this.list([], cursor, this.PAGE_SIZE, 'feed');
     return {items: result.items.map(x => x.work), page, hasNext: result.hasNext,
@@ -288,7 +181,7 @@ Park.register({
     if (!query) return [];
     const response = await this.api('/search/mediaoffersuggestiontags', {query, limit: 10, offset: 0});
     const rows = response.searchResults?.mediaOfferSuggestionTags;
-    if (!Array.isArray(rows)) throw Park.error('PARSE', 'Fansly 返回的数据无效');
+    if (!Array.isArray(rows)) throw Park.error('PARSE', 'Fansly returned invalid data');
     const seen = new Set();
     return rows.slice(0, 10).map(x => ({id: String(x.id || ''), tag: String(x.tag || x.label || '').trim(), label: String(x.label || x.tag || '').replace(/\s+/g, ' ').trim()}))
       .filter(x => /^[0-9]{15,21}$/.test(x.id) && x.tag && x.tag.length <= 100 && !/[\x00-\x1f\x7f]/.test(x.tag + x.label) && x.label && x.label.length <= 256 && !seen.has(x.tag.toLowerCase()) && seen.add(x.tag.toLowerCase()));
@@ -297,17 +190,17 @@ Park.register({
     return (await this.searchTags(keyword)).map(x => ({keyword: x.tag, label: x.label}));
   },
   async filterOptions(req) {
-    if (req.scope !== 'search' || req.filter !== 'tag') throw Park.error('CONFIG', '筛选参数无效');
-    return [{value: '', label: '默认'}, ...(await this.searchTags(req.keyword)).map(x => ({value: x.tag, label: x.label}))];
+    if (req.scope !== 'search' || req.filter !== 'tag') throw Park.error('CONFIG', 'Invalid filter parameters');
+    return [{value: '', label: 'Default'}, ...(await this.searchTags(req.keyword)).map(x => ({value: x.tag, label: x.label}))];
   },
   async search(req = {}) {
     const query = String(req.keyword || '').trim().replace(/^#/, '').slice(0, 100).replace(/[\uD800-\uDBFF]$/, '');
     if (!query) return {items: [], page: 1, hasNext: false};
-    if (Number(req.page) > 1 && !req.cursor) throw Park.error('CONFIG', '请按顺序加载搜索');
+    if (Number(req.page) > 1 && !req.cursor) throw Park.error('CONFIG', 'Load search results in order');
     const after = req.cursor ? this.validId(req.cursor) : '0';
     const rows = await this.searchTags(query), selected = String(req.filters?.tag || '');
     const match = selected ? rows.find(x => x.tag === selected) : rows.find(x => x.tag.toLowerCase() === query.toLowerCase()) || rows[0];
-    if (selected && !match) throw Park.error('CONFIG', '筛选参数无效');
+    if (selected && !match) throw Park.error('CONFIG', 'Invalid filter parameters');
     if (!match?.id) return {items: [], page: Math.max(1, Number(req.page) || 1), hasNext: false};
     const result = await this.list([String(match.id)], after, this.PAGE_SIZE, 'search');
     return {items: result.items.map(x => x.work), page: Math.max(1, Number(req.page) || 1),
@@ -318,10 +211,10 @@ Park.register({
     const previous = (this.store.get('media') || {})[id];
     if (previous && Date.now() - previous.fetchedAt < 60000) return previous;
     const rows = await this.api('/account/media', {ids: id});
-    if (!Array.isArray(rows)) throw Park.error('PARSE', 'Fansly 返回的数据无效');
+    if (!Array.isArray(rows)) throw Park.error('PARSE', 'Fansly returned invalid data');
     const media = rows.find(row => String(row.id) === id);
     const result = this.work({mediaOfferId: id}, {accountMedia: media ? [media] : []});
-    if (!result) throw Park.error('NOT_FOUND', '视频不存在或已被删除');
+    if (!result) throw Park.error('NOT_FOUND', 'Video not found or deleted');
     result.entry.preview = {...result.work, ...previous?.preview,
       cover: result.work.cover || previous?.preview?.cover || '',
       locked: !result.entry.access, loginRequired: result.entry.needsLogin};
@@ -335,7 +228,7 @@ Park.register({
   async comments(value, req = {}) {
     const mediaId = this.validId(value), page = Number(req.page || 1);
     if (!Number.isInteger(page) || page < 1 || req.cursor || !['default', ''].includes(req.sort || 'default')) {
-      throw Park.error('CONFIG', '分页参数无效');
+      throw Park.error('CONFIG', 'Invalid pagination parameters');
     }
     let contextPost = '';
     if (req.context?.url) {
@@ -345,7 +238,7 @@ Park.register({
           throw new Error();
         }
         contextPost = /^\/post\/([0-9]{15,21})\/?$/.exec(url.pathname)?.[1] || '';
-      } catch (_) { throw Park.error('CONFIG', '视频编号无效'); }
+      } catch (_) { throw Park.error('CONFIG', 'Invalid video ID'); }
     }
     // The recommendation response already confirms media ownership through post attachments. When that context is missing, mismatched or expired, still verify with the original site.
     const cached = (this.store.get('media') || {})[mediaId];
@@ -354,35 +247,35 @@ Park.register({
     const verified = postId && cached?.id === mediaId && cached.postId === postId && age >= 0 && age < 60000;
     if (!verified) {
       const locations = await this.api('/mediaoffers/mediaoffers', {locationType: 1001, mediaOfferId: mediaId});
-      if (!Array.isArray(locations?.data)) throw Park.error('PARSE', 'Fansly 返回的数据无效');
+      if (!Array.isArray(locations?.data)) throw Park.error('PARSE', 'Fansly returned invalid data');
       const location = locations.data.find(row => String(row.mediaOfferId) === mediaId &&
         row.locationType === 1001 && /^[0-9]{15,21}$/.test(String(row.correlationId || '')) &&
         (!contextPost || row.correlationId === contextPost));
-      if (!location) throw Park.error('NOT_FOUND', '视频不存在或已被删除');
+      if (!location) throw Park.error('NOT_FOUND', 'Video not found or deleted');
       postId = String(location.correlationId);
     }
     const parentId = String(req.parentId || '');
     let targetId = postId;
     if (parentId) {
       const parts = parentId.split('/');
-      if (parts.length !== 2 || parts[0] !== postId) throw Park.error('CONFIG', '视频编号无效');
+      if (parts.length !== 2 || parts[0] !== postId) throw Park.error('CONFIG', 'Invalid video ID');
       targetId = this.validId(parts[1]);
       const parent = await this.api('/post', {ids: targetId});
-      if (!Array.isArray(parent?.posts)) throw Park.error('PARSE', 'Fansly 返回的数据无效');
+      if (!Array.isArray(parent?.posts)) throw Park.error('PARSE', 'Fansly returned invalid data');
       if (!parent.posts.some(row => row.id === targetId && row.inReplyToRoot === postId)) {
-        throw Park.error('NOT_FOUND', '视频不存在或已被删除');
+        throw Park.error('NOT_FOUND', 'Video not found or deleted');
       }
     }
     // The official site returns all replies to the parent comment at once; the UI's "More" only raises the local display count.
     if (page > 1) return {items: [], page, hasNext: false};
     const data = await this.api('/post/' + targetId + '/replies');
-    if (!Array.isArray(data?.posts) || !Array.isArray(data.accounts)) throw Park.error('PARSE', 'Fansly 返回的数据无效');
+    if (!Array.isArray(data?.posts) || !Array.isArray(data.accounts)) throw Park.error('PARSE', 'Fansly returned invalid data');
     const accounts = new Map(data.accounts.map(row => [String(row.id), row])), seen = new Set();
     const items = [];
     for (const row of data.posts) {
       if (row.inReplyTo !== targetId || row.inReplyToRoot !== postId || row.id === postId || seen.has(row.id)) continue;
       const id = this.validId(row.id), user = accounts.get(String(row.accountId)) || {};
-      if (typeof row.content !== 'string' || !Array.isArray(row.attachments)) throw Park.error('PARSE', 'Fansly 返回的数据无效');
+      if (typeof row.content !== 'string' || !Array.isArray(row.attachments)) throw Park.error('PARSE', 'Fansly returned invalid data');
       seen.add(id);
       const body = Park.comments.text(row.content);
       for (const attachment of row.attachments) {
@@ -412,15 +305,15 @@ Park.register({
     id = this.validId(id);
     const entry = await this.loadMedia(id);
     if (!entry.access) {
-      if (entry.paid) throw Park.error('UNSUPPORTED', '此视频需要在 Fansly 订阅或购买后才能观看');
-      if (this.store.get('fanslyLoggedIn') !== true) throw Park.error('LOGIN_REQUIRED', '请先登录 Fansly 后查看此内容');
-      throw Park.error('UNSUPPORTED', '此视频暂无可用播放地址');
+      if (entry.paid) throw Park.error('UNSUPPORTED', 'Subscribe or purchase on Fansly to watch this video');
+      if (this.store.get('fanslyLoggedIn') !== true) throw Park.error('LOGIN_REQUIRED', 'Sign in to Fansly to view this content');
+      throw Park.error('UNSUPPORTED', 'No playback URL is available for this video');
     }
     const mp4 = entry.media.location;
-    if (!mp4) throw Park.error('UNSUPPORTED', '此视频暂无可用播放地址');
+    if (!mp4) throw Park.error('UNSUPPORTED', 'No playback URL is available for this video');
     return [{url: mp4, format: 'mp4', label: 'MP4', preferred: true, headers: {Referer: 'https://fansly.com/'}}];
   },
-  account: {type: 'cookies', title: '登录 Fansly', hint: '在 Fansly 网页完成登录后返回应用；敏感内容仍由 Fansly 权限控制。',
+  account: {type: 'cookies', title: 'Sign in to Fansly', hint: 'Complete sign-in on Fansly, then return to the app. Fansly controls access to sensitive content.',
     loginUrl: 'https://fansly.com/', cookieUrl: 'https://fansly.com/', requiredCookies: ['session_active_session'],
     loginDomains: ['twitter.com', 'x.com', 'accounts.google.com', 'id.twitch.tv', 'www.twitch.tv'],
     localStorageKeys: ['session_active_session', 'device_device_id'],
@@ -429,7 +322,7 @@ Park.register({
       try { session = JSON.parse(String(values?.session_active_session || '')); } catch (_) { session = null; }
       const token = typeof session?.token === 'string' ? session.token.trim() : '';
       if (!token || token.length > 4096 || typeof session?.id !== 'string' || !/^[0-9]{15,21}$/.test(session.id)) {
-        throw Park.error('LOGIN_REQUIRED', '请先登录 Fansly 后查看此内容');
+        throw Park.error('LOGIN_REQUIRED', 'Sign in to Fansly to view this content');
       }
       const previous = this.store.get('fanslyToken');
       const previousSessionId = this.store.get('fanslySessionId');
@@ -441,7 +334,7 @@ Park.register({
       this.store.set('fanslyClientId', /^[0-9]{15,21}$/.test(clientId) ? clientId : null);
       try {
         const status = await this.account.status.call(this);
-        if (!status.loggedIn) throw Park.error('LOGIN_REQUIRED', '请先登录 Fansly 后查看此内容');
+        if (!status.loggedIn) throw Park.error('LOGIN_REQUIRED', 'Sign in to Fansly to view this content');
         this.store.set('media', {});
         return {name: status.name};
       } catch (error) {

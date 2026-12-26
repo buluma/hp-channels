@@ -1,17 +1,17 @@
 Park.register({
-  key: 'catalog-toranoana', name: '虎之穴', version: '0.0.7', minAppVersion: '0.10.8',
+  key: 'catalog-toranoana', name: 'Toranoana', version: '0.0.8', minAppVersion: '0.10.8',
   type: 'comic', category: 'doujin', metadataOnly: true,
-  description: '排行榜与作品资料', homepage: 'https://ec.toranoana.jp/',
+  description: 'Rankings and work information', homepage: 'https://ec.toranoana.jp/',
   domains: ['toranoana.jp'], network: { vpnHint: true, headers: { 'Accept-Encoding': 'gzip' } },
   imageHeaders: { Referer: 'https://ec.toranoana.jp/' },
   defaultFeed: 'catalog',
-  feeds: [{key: 'catalog', label: '全部', options: [
-    {key: 'category', label: '分类', dynamic: true, default: ''},
-    {key: 'sort', label: '排序', dynamic: true, default: '1'},
+  feeds: [{key: 'catalog', label: 'All', options: [
+    {key: 'category', label: 'Categories', dynamic: true, default: ''},
+    {key: 'sort', label: 'Sort', dynamic: true, default: '1'},
   ]}],
   searchFilters: [
-    {key: 'category', label: '分类', dynamic: true, default: ''},
-    {key: 'sort', label: '排序', dynamic: true, default: '1'},
+    {key: 'category', label: 'Categories', dynamic: true, default: ''},
+    {key: 'sort', label: 'Sort', dynamic: true, default: '1'},
   ],
   // The list page writes one empty placeholder per result page, over 66,000 for the full catalog.
   // Nothing reads them, and parsing them alone can use up the feed's time budget.
@@ -23,18 +23,18 @@ Park.register({
     if (req.filter === 'sort') {
       const values = [...doc.querySelectorAll('#catalogListSortTypePc option[value]')]
         .map(el => ({value: el.getAttribute('value'), label: Park.html.text(el)}));
-      if (!values.length) throw Park.error('PARSE', '动态筛选选项无效');
+      if (!values.length) throw Park.error('PARSE', 'Invalid dynamic filter options');
       return values;
     }
-    if (req.filter !== 'category') throw Park.error('CONFIG', '筛选参数无效');
-    const values = new Map([['', {value: '', label: '全部'}]]);
+    if (req.filter !== 'category') throw Park.error('CONFIG', 'Invalid filter parameters');
+    const values = new Map([['', {value: '', label: 'All'}]]);
     for (const option of doc.querySelectorAll('select option[value^="searchDisplay="]')) {
       const value = option.getAttribute('value'), label = Park.html.text(option);
       const params = new URLSearchParams(value);
       if ([...params.keys()].some(key => !['searchDisplay', 'searchCategoryCode', 'searchChildrenCategoryCode'].includes(key))) continue;
       if (value !== 'searchDisplay=0' && label) values.set(value, {value, label});
     }
-    if (values.size < 2) throw Park.error('PARSE', '动态筛选选项无效');
+    if (values.size < 2) throw Park.error('PARSE', 'Invalid dynamic filter options');
     return [...values.values()];
   },
   async browse(keyword, req = {}) {
@@ -44,7 +44,7 @@ Park.register({
     url.searchParams.set('catalogListSortType', filters.sort || '1');
     if (keyword) url.searchParams.set('searchWord', keyword);
     for (const [key, value] of new URLSearchParams(filters.category || '')) {
-      if (!['searchDisplay', 'searchCategoryCode', 'searchChildrenCategoryCode'].includes(key)) throw Park.error('CONFIG', '筛选参数无效');
+      if (!['searchDisplay', 'searchCategoryCode', 'searchChildrenCategoryCode'].includes(key)) throw Park.error('CONFIG', 'Invalid filter parameters');
       url.searchParams.set(key, value);
     }
     const response = await this.http.get(url.href), doc = this.listDocument(response.body);
@@ -60,7 +60,7 @@ Park.register({
       return {id, code: id, workCode: id, title: Park.html.text(a), url: link.href,
         cover: image?.getAttribute('data-src') || image?.getAttribute('src') || ''};
     }).filter(Boolean);
-    if (!items.length) throw Park.error('PARSE', '作品资料无效');
+    if (!items.length) throw Park.error('PARSE', 'Invalid work information');
     const maxPage=Number(doc.querySelector('#pager')?.getAttribute('data-maxPage') || doc.querySelector('#pager')?.getAttribute('data-maxpage'));
     const hasNext = page < maxPage || [...doc.querySelectorAll('link[rel="next"][href], a[href]')].some(a => {
       const link = Park.url.parse(a.getAttribute('href'), this.homepage, this.domains);
@@ -70,25 +70,25 @@ Park.register({
   },
   async feed(_, req) { return this.browse('', req); },
   async search(req) { return this.browse(req.keyword, req); },
-  rankings: [{ key: 'doujin', label: '同人漫画', category: 'doujin', section: 'market', metric: '官方销量榜',
-    options: [{ key: 'period', label: '周期', default: 'weekly', values: [
-      { value: 'daily', label: '日榜' }, { value: 'weekly', label: '周榜' }, { value: 'monthly', label: '月榜' },
+  rankings: [{ key: 'doujin', label: 'Doujinshi', category: 'doujin', section: 'market', metric: 'Official sales ranking',
+    options: [{ key: 'period', label: 'Period', default: 'weekly', values: [
+      { value: 'daily', label: 'Daily' }, { value: 'weekly', label: 'Weekly' }, { value: 'monthly', label: 'Monthly' },
     ] }],
   }],
 
   async metadataSearch(keyword) {
-    if (!String(keyword || '').trim()) throw Park.error('CONFIG', '请输入关键词');
+    if (!String(keyword || '').trim()) throw Park.error('CONFIG', 'Enter a keyword');
     return (await this.browse(keyword, {page: 1})).items;
   },
   async metadataDetail(value, context = {}) {
     const id = String(value);
-    if (!/^\d{12}$/.test(id)) throw Park.error('NOT_FOUND', '作品编号无效');
+    if (!/^\d{12}$/.test(id)) throw Park.error('NOT_FOUND', 'Invalid work ID');
     let url = `${this.homepage}tora_r/ec/item/${id}/`;
     if (context.url) {
       const supplied = Park.url.parse(context.url, this.homepage, this.domains);
       const expected = new URL(url);
       if (!supplied || !supplied.pathname.includes(id) ||
-          supplied.pathname !== expected.pathname) throw Park.error('CONFIG', '作品编号无效');
+          supplied.pathname !== expected.pathname) throw Park.error('CONFIG', 'Invalid work ID');
       url = supplied.href;
     }
     const response = await this.http.get(url, {});
@@ -99,9 +99,9 @@ Park.register({
     const title = text(".product-detail-desc-title");
     if (!title) {
       if (/age[_-]?(?:check|verify)|年齢認証|年齢確認/i.test(response.url + response.body.slice(0, 20000))) {
-        throw Park.error('CONFIRM_REQUIRED', '站点验证暂未完成', { url });
+        throw Park.error('CONFIRM_REQUIRED', 'Site verification is still pending', { url });
       }
-      throw Park.error('PARSE', '作品资料无效');
+      throw Park.error('PARSE', 'Invalid work information');
     }
     const image = value => {
       if (!value) return '';
@@ -139,7 +139,7 @@ Park.register({
         cover: image?.getAttribute('data-src') || image?.getAttribute('src') || '',
         url: new URL(href, this.homepage).href };
     }).filter(Boolean);
-    if (!items.length) throw Park.error('PARSE', '排行榜解析失败');
+    if (!items.length) throw Park.error('PARSE', 'Could not parse the ranking');
     return { items, page: 1, hasNext: false };
   },
 });

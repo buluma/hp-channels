@@ -6,7 +6,7 @@
       !/^[a-z0-9-]+\/[a-z0-9-]{1,240}$/.test(String(id)) ||
       ['audio', 'erotic-poems', 'love-poems'].includes(String(id).split('/')[0])
     )
-      throw Park.error('NOT_FOUND', '作品编号无效');
+      throw Park.error('NOT_FOUND', 'Invalid work ID');
     return String(id);
   }
   function safe(url) {
@@ -18,7 +18,7 @@
       u.password ||
       (u.port && u.port !== '443')
     )
-      throw Park.error('CONFIG', '站点链接无效');
+      throw Park.error('CONFIG', 'Invalid site link');
     return u;
   }
   async function doc(source, url) {
@@ -103,37 +103,28 @@
     };
   }
   Park.register({
-    i18n: {
-      "zh-Hant": {"英文小说社区，支持推荐、搜索与正文阅读": "英文小說社群，支援推薦、搜尋與正文閱讀"},
-      "ja": {"英文小说社区，支持推荐、搜索与正文阅读": "英語の小説コミュニティ。おすすめ、検索、本文の閲覧に対応"},
-      "ko": {"英文小说社区，支持推荐、搜索与正文阅读": "영어 소설 커뮤니티. 추천, 검색 및 본문 읽기 지원"},
-      "en": {"英文小说社区，支持推荐、搜索与正文阅读": "English fiction community with recommendations, search and text reading"},
-      "es": {"英文小说社区，支持推荐、搜索与正文阅读": "Comunidad de ficción en inglés con recomendaciones, búsqueda y lectura"},
-      "ru": {"英文小说社区，支持推荐、搜索与正文阅读": "Сообщество английской прозы: рекомендации, поиск и чтение"},
-      "ar": {"英文小说社区，支持推荐、搜索与正文阅读": "مجتمع روايات إنجليزية مع توصيات وبحث وقراءة النص"},
-    },
     key: 'lushstories',
     name: 'Lush Stories',
-    version: '0.0.10', minAppVersion: '0.13.6',
+    version: '0.0.11', minAppVersion: '0.13.6',
     type: 'novel',
     category: 'novel',
     language: 'en',
     color: '#963643',
     homepage: HOME,
     domains: ['www.lushstories.com'],
-    description: '英文小说社区，支持推荐、搜索与正文阅读',
+    description: 'English fiction community with recommendations, search and text reading',
     network: { mode: 'native', vpnHint: true },
     linkPatterns: ['lushstories\\.com/stories/([^/?#]+/[^/?#]+)'],
     idPattern: '^[a-z0-9-]+/[a-z0-9-]+$',
     defaultFeed: 'recommend',
     feeds: [
-      { key: 'recommend', label: '推荐' },
-      { key: 'latest', label: '最新' },
-      {key: 'categories', label: '分类', options: [{key: 'category', label: '分类', type: 'select', default: '', dynamic: true, values: []}]},
+      { key: 'recommend', label: 'Recommended' },
+      { key: 'latest', label: 'Latest' },
+      {key: 'categories', label: 'Categories', options: [{key: 'category', label: 'Categories', type: 'select', default: '', dynamic: true, values: []}]},
     ],
     async filterOptions(req) {
       if (req.scope !== 'feed' || req.feed !== 'categories' || req.filter !== 'category') return [];
-      const d = await doc(this, HOME + '/stories'), options = [{value: '', label: '全部'}], seen = new Set();
+      const d = await doc(this, HOME + '/stories'), options = [{value: '', label: 'All'}], seen = new Set();
       const excluded = new Set(['create','audio','erotic-poems','love-poems','recommended','editors-picks','famous','legendary','competition-winners']);
       for (const a of d.querySelectorAll('a[href]')) {
         let u; try {u = safe(new URL(a.getAttribute('href'), HOME).href);} catch (_) {continue;}
@@ -141,17 +132,17 @@
         if (!m || !label || excluded.has(m[1]) || seen.has(m[1])) continue;
         seen.add(m[1]); options.push({value: m[1], label});
       }
-      if (!seen.size) throw Park.error('PARSE', '未找到分类');
+      if (!seen.size) throw Park.error('PARSE', 'No categories found');
       return options;
     },
     async feed(key, req) {
       if (key === 'categories') {
         const category = String(req.options?.category || '');
-        if (category && (!/^[a-z0-9-]{1,80}$/.test(category) || ['audio','erotic-poems','love-poems'].includes(category))) throw Park.error('CONFIG', '分类无效');
+        if (category && (!/^[a-z0-9-]{1,80}$/.test(category) || ['audio','erotic-poems','love-poems'].includes(category))) throw Park.error('CONFIG', 'Invalid category');
         return list(this, req, '/stories' + (category ? '/' + category : ''));
       }
       if (!['recommend', 'latest'].includes(key))
-        throw Park.error('CONFIG', '未知列表');
+        throw Park.error('CONFIG', 'Unknown list');
       return list(
         this,
         req,
@@ -170,7 +161,7 @@
         d = await doc(this, url),
         title = Park.html.text(d.querySelector('h1')),
         author = Park.html.text(d.querySelector('a[href*="/profiles/view/"]'));
-      if (!title) throw Park.error('NOT_FOUND', '小说不存在');
+      if (!title) throw Park.error('NOT_FOUND', 'Novel not found');
       return {
         id,
         title,
@@ -190,15 +181,15 @@
     async textChapter(value, chapterId) {
       const id = idValue(value);
       if (chapterId && chapterId !== '_' && idValue(chapterId) !== id)
-        throw Park.error('NOT_FOUND', '章节编号无效');
+        throw Park.error('NOT_FOUND', 'Invalid chapter ID');
       const d = await doc(this, HOME + '/stories/' + id),
         body = d.querySelector('#story-body'),
         paragraphs = Park.html.paragraphs(body);
-      if (!paragraphs.length) throw Park.error('PARSE', '小说正文为空或受限');
+      if (!paragraphs.length) throw Park.error('PARSE', 'Novel text is empty or restricted');
       return { title: Park.html.text(d.querySelector('h1')), paragraphs };
     },
   });
 })();
 
 // This plugin declares its own update subscription dimensions and keeps the existing browse entries.
-Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"}]});
+Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"Search keyword","hint":"Enter a work, author or topic keyword"},{"key":"filter","label":"Tag or author filter","hint":"Add from the detail page tag menu"}]});

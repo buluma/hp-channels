@@ -2,7 +2,7 @@
   'use strict';
   const HOME = 'https://canovel.com';
   let directory;
-  const categoryFilter = {key: 'category', label: '分类', type: 'select', default: '', dynamic: true, values: []};
+  const categoryFilter = {key: 'category', label: 'Categories', type: 'select', default: '', dynamic: true, values: []};
   function categoryPath(value) {
     try {
       const u = new URL(value, HOME);
@@ -21,13 +21,13 @@
       const value = categoryPath(a.getAttribute('href')), label = Park.html.text(a).replace(/\s+/g, ' ').trim();
       if (value && label && label.length <= 256 && !values.has(value)) values.set(value, label);
     }
-    if (!values.size || values.size > 499) throw Park.error('PARSE', '分类列表解析失败');
+    if (!values.size || values.size > 499) throw Park.error('PARSE', 'Failed to parse category list');
     directory = {time: Date.now(), values: [...values].map(([value, label]) => ({value, label}))};
     return directory.values;
   }
   function idValue(id) {
     if (!/^[1-9]\d{0,12}$/.test(String(id)))
-      throw Park.error('NOT_FOUND', '作品编号无效');
+      throw Park.error('NOT_FOUND', 'Invalid work ID');
     return String(id);
   }
   async function doc(source, url) {
@@ -37,7 +37,7 @@
   }
   async function list(source, req, search, category = '') {
     if (category && (!(await categories(source)).some(option => option.value === category) || categoryPath(category) !== category)) {
-      throw Park.error('CONFIG', '筛选参数无效');
+      throw Park.error('CONFIG', 'Invalid filter parameters');
     }
     const page = Math.max(1, Math.floor(Number(req.page) || 1)),
       url =
@@ -72,25 +72,16 @@
     return { items, page, hasNext: !!d.querySelector('.nextpostslink') };
   }
   Park.register({
-    i18n: {
-      "zh-Hant": {"CA情色小说":"CA情色小說","中文短篇与分篇小说，支持搜索和正文阅读": "中文短篇與分篇小說，支援搜尋和正文閱讀"},
-      "ja": {"CA情色小说":"CA官能小説","中文短篇与分篇小说，支持搜索和正文阅读": "中国語の短編・分割小説。検索と本文の閲覧に対応"},
-      "ko": {"CA情色小说":"Canovel","中文短篇与分篇小说，支持搜索和正文阅读": "중국어 단편·연작 소설. 검색 및 본문 읽기 지원"},
-      "en": {"CA情色小说":"Canovel","中文短篇与分篇小说，支持搜索和正文阅读": "Chinese short stories and serialized posts with search and text reading"},
-      "es": {"CA情色小说":"Canovel","中文短篇与分篇小说，支持搜索和正文阅读": "Relatos y entregas en chino con búsqueda y lectura"},
-      "ru": {"CA情色小说":"Canovel","中文短篇与分篇小说，支持搜索和正文阅读": "Китайские рассказы и серии публикаций: поиск и чтение"},
-      "ar": {"CA情色小说":"Canovel","中文短篇与分篇小说，支持搜索和正文阅读": "قصص صينية قصيرة ومتسلسلة مع البحث وقراءة النص"},
-    },
     key: 'canovel',
-    name: 'CA情色小说',
-    version: '0.0.12', minAppVersion: '0.9.2',
+    name: 'Canovel',
+    version: '0.0.13', minAppVersion: '0.9.2',
     type: 'novel',
     category: 'novel',
     language: 'zh',
     color: '#3875A0',
     homepage: HOME,
     domains: ['canovel.com'],
-    description: '中文短篇与分篇小说，支持搜索和正文阅读',
+    description: 'Chinese short stories and serialized posts with search and text reading',
     network: {
       mode: 'native',
       vpnHint: true,
@@ -104,15 +95,15 @@
     linkPatterns: ['canovel\\.com/article/([0-9]+)'],
     idPattern: '^[1-9]\\d+$',
     defaultFeed: 'latest',
-    feeds: [{ key: 'latest', label: '最新' }, {key: 'categories', label: '分类', options: [categoryFilter]}],
+    feeds: [{ key: 'latest', label: 'Latest' }, {key: 'categories', label: 'Categories', options: [categoryFilter]}],
     searchFilters: [categoryFilter],
     async filterOptions(request) {
-      if (request.filter !== 'category') throw Park.error('CONFIG', '筛选参数无效');
-      return [{value: '', label: '全部'}, ...await categories(this)];
+      if (request.filter !== 'category') throw Park.error('CONFIG', 'Invalid filter parameters');
+      return [{value: '', label: 'All'}, ...await categories(this)];
     },
     async feed(key, req) {
       if (key === 'categories') return list(this, req, '', String(req.options?.category || ''));
-      if (key !== 'latest') throw Park.error('CONFIG', '未知列表');
+      if (key !== 'latest') throw Park.error('CONFIG', 'Unknown list');
       return list(this, req, '');
     },
     async search(req) {
@@ -130,7 +121,7 @@
       const body = main?.querySelector('.entry')?.cloneNode(true);
       body?.querySelectorAll('.page-links,.post-tags,script,style').forEach(n => n.remove());
       const excerpt = Park.html.paragraphs(body).find(p => p.trim()) || '';
-      if (!title) throw Park.error('NOT_FOUND', '小说不存在');
+      if (!title) throw Park.error('NOT_FOUND', 'Novel not found');
       return {
         id,
         title,
@@ -141,14 +132,14 @@
         authors: author ? [author] : [],
         uploaded: main?.querySelector('time.published')?.getAttribute('datetime') || '',
         chapters: null,
-        tags: labels.length ? [{namespace: 'tag', label: '标签', tags: [...new Set(labels)].map(name => ({name, keyword: name}))}] : [],
+        tags: labels.length ? [{namespace: 'tag', label: 'Tags', tags: [...new Set(labels)].map(name => ({name, keyword: name}))}] : [],
         description: excerpt.length > 400 ? excerpt.slice(0, 400).replace(/[\uD800-\uDBFF]$/, '') + '…' : excerpt,
       };
     },
     async textChapter(value, chapterId) {
       const id = idValue(value);
       if (chapterId && chapterId !== '_' && idValue(chapterId) !== id)
-        throw Park.error('NOT_FOUND', '章节编号无效');
+        throw Park.error('NOT_FOUND', 'Invalid chapter ID');
       const url = HOME + '/article/' + id,
         paragraphs = [],
         seen = new Set(),
@@ -157,7 +148,7 @@
       while (pending.length) {
         const pageUrl = pending.shift();
         if (seen.has(pageUrl)) continue;
-        if (seen.size >= 100) throw Park.error('PARSE', '小说正文分页无效');
+        if (seen.size >= 100) throw Park.error('PARSE', 'Invalid novel text pagination');
         seen.add(pageUrl);
         const d = await doc(this, pageUrl);
         title ||= Park.html.text(d.querySelector('h1.post-title'));
@@ -174,7 +165,7 @@
         const body = d.querySelector('article .entry')?.cloneNode(true);
         body?.querySelectorAll('.page-links').forEach((n) => n.remove());
         const part = Park.html.paragraphs(body);
-        if (!part.length) throw Park.error('PARSE', '小说正文为空或受限');
+        if (!part.length) throw Park.error('PARSE', 'Novel text is empty or restricted');
         paragraphs.push(...part);
       }
       return { title, paragraphs };
@@ -183,4 +174,4 @@
 })();
 
 // This plugin declares its own update subscription dimensions and keeps the existing browse entries.
-Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"}]});
+Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"Search keyword","hint":"Enter a work, author or topic keyword"},{"key":"filter","label":"Tag or author filter","hint":"Add from the detail page tag menu"}]});

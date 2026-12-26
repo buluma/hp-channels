@@ -1,45 +1,36 @@
 Park.register({
-  i18n: {
-    "zh-Hant": {"官方女优榜": "官方女優榜"},
-    ja: {"官方女优榜": "公式女優ランキング"},
-    ko: {"官方女优榜": "공식 배우 순위"},
-    en: {"官方女优榜": "Official actress ranking"},
-    es: {"官方女优榜": "Ranking oficial de actrices"},
-    ru: {"官方女优榜": "Официальный рейтинг актрис"},
-    ar: {"官方女优榜": "ترتيب الممثلات الرسمي"},
-  },
-  key: 'catalog-studios', name: '无码厂商', version: '0.0.14', minAppVersion: '0.13.6',
+  key: 'catalog-studios', name: 'Uncensored studios', version: '0.0.16', minAppVersion: '0.13.6',
   type: 'video', category: 'jav', metadataOnly: true,
-  description: '排行榜与作品资料', homepage: 'https://www.1pondo.tv/',
+  description: 'Rankings and work information', homepage: 'https://www.1pondo.tv/',
   domains: ['1pondo.tv', '10musume.com', 'pacopacomama.com', 'caribbeancom.com'],
   network: { vpnHint: true },
   rankings: [
-    ['10musume', '天然むすめ'],
-    ['pacopacomama', 'パコパコママ'], ['caribbeancom', '加勒比'],
-    ['caribbean-actresses', '加勒比'], ['1pondo', '一本道'],
+    ['10musume', '10musume'],
+    ['pacopacomama', 'パコパコママ'], ['caribbeancom', 'Caribbeancom'],
+    ['caribbean-actresses', 'Caribbeancom'], ['1pondo', '1Pondo'],
   ].map(([key, label]) => ({ key, label, category: 'jav', section: 'market',
     ...(key === 'caribbean-actresses'
-      ? { kind: 'actress', metric: '官方女优榜' }
-      : { metric: '官方人气榜', options: [
-        { key: 'period', label: '周期', default: 'weekly', values: [
-          { value: 'weekly', label: '周榜' }, { value: 'monthly', label: '月榜' },
+      ? { kind: 'actress', metric: 'Official actress ranking' }
+      : { metric: 'Official popularity ranking', options: [
+        { key: 'period', label: 'Period', default: 'weekly', values: [
+          { value: 'weekly', label: 'Weekly' }, { value: 'monthly', label: 'Monthly' },
         ] },
       ] }),
   })),
 
   defaultFeed: '1pondo',
-  feeds: [['1pondo', '一本道'], ['10musume', '天然むすめ'], ['pacopacomama', 'パコパコママ'], ['caribbeancom', '加勒比']].map(([key,label]) => ({key,label,
+  feeds: [['1pondo', '1Pondo'], ['10musume', '10musume'], ['pacopacomama', 'パコパコママ'], ['caribbeancom', 'Caribbeancom']].map(([key,label]) => ({key,label,
     options: [
-      {key:'category',label:'分类',dynamic:true,default:''},
-      ...(key === 'caribbeancom' ? [] : [{key:'sort',label:'排序',default:'newest',values:[{value:'newest',label:'最新'},{value:'oldest',label:'从旧到新'}]}]),
+      {key:'category',label:'Categories',dynamic:true,default:''},
+      ...(key === 'caribbeancom' ? [] : [{key:'sort',label:'Sort',default:'newest',values:[{value:'newest',label:'Latest'},{value:'oldest',label:'Oldest first'}]}]),
     ]})),
-  searchFilters: [{key:'site',label:'站点',default:'1pondo',values:[
-    {value:'1pondo',label:'一本道'},{value:'10musume',label:'天然むすめ'},
-    {value:'pacopacomama',label:'パコパコママ'},{value:'caribbeancom',label:'加勒比'},
-  ]}, {key:'category',label:'分类',dynamic:true,dependsOn:['site'],default:''}],
+  searchFilters: [{key:'site',label:'Sites',default:'1pondo',values:[
+    {value:'1pondo',label:'1Pondo'},{value:'10musume',label:'10musume'},
+    {value:'pacopacomama',label:'パコパコママ'},{value:'caribbeancom',label:'Caribbeancom'},
+  ]}, {key:'category',label:'Categories',dynamic:true,dependsOn:['site'],default:''}],
   origin(site) {
     const base = {'1pondo':'https://www.1pondo.tv','10musume':'https://www.10musume.com',pacopacomama:'https://www.pacopacomama.com',caribbeancom:'https://www.caribbeancom.com'}[site];
-    if (!base) throw Park.error('CONFIG', '未知列表');
+    if (!base) throw Park.error('CONFIG', 'Unknown list');
     return base;
   },
   async caribbeanDocument(url) {
@@ -60,35 +51,35 @@ Park.register({
     return [...String(value).normalize('NFKC')].map(c=>{
       if(c.charCodeAt(0)<128)return encodeURIComponent(c);
       const bytes=this._eucCharacters.get(c);
-      if(!bytes)throw Park.error('CONFIG','搜索关键词无效');
+      if(!bytes)throw Park.error('CONFIG','Invalid search keyword');
       return bytes.map(b=>'%'+b.toString(16).toUpperCase()).join('');
     }).join('');
   },
   async filterOptions(req) {
-    if (req.filter !== 'category') throw Park.error('CONFIG','筛选参数无效');
+    if (req.filter !== 'category') throw Park.error('CONFIG','Invalid filter parameters');
     const site=req.scope==='search' ? req.values?.site || '1pondo' : req.feed;
     const base = this.origin(site);
     if (site === 'caribbeancom') {
-      if (req.scope==='search') return [{value:'',label:'全部'}];
-      const doc = await this.caribbeanDocument(base+'/listpages/all1.htm'), values = new Map([['',{value:'',label:'全部'}]]);
+      if (req.scope==='search') return [{value:'',label:'All'}];
+      const doc = await this.caribbeanDocument(base+'/listpages/all1.htm'), values = new Map([['',{value:'',label:'All'}]]);
       for (const a of doc.querySelectorAll('a[href^="/listpages/"]')) {
         const path = a.getAttribute('href');
         if (!/^\/listpages\/[a-z_]+1\.htm$/.test(path) || path === '/listpages/all1.htm') continue;
         const label=Park.html.text(a).replace(/\s*\(\d+\)\s*$/,'');
         if (label) values.set(path,{value:path,label});
       }
-      if (values.size < 2) throw Park.error('PARSE','动态筛选选项无效');
+      if (values.size < 2) throw Park.error('PARSE','Invalid dynamic filter options');
       return [...values.values()];
     }
     const data=await this.http.json(base+'/dyn/phpauto/category.json');
     const values=Object.values(data).filter(row=>/^\d+$/.test(String(row.category_id)) && row.name?.ja)
       .map(row=>({value:String(row.category_id),label:row.name.ja}));
-    if (!values.length) throw Park.error('PARSE','动态筛选选项无效');
-    return [{value:'',label:'全部'},...values];
+    if (!values.length) throw Park.error('PARSE','Invalid dynamic filter options');
+    return [{value:'',label:'All'},...values];
   },
   catalogItem(site,row) {
     const id=String(row.MovieID || '');
-    if (!/^\d{6}_\d{2,3}$/.test(id) || !row.Title) throw Park.error('PARSE','作品资料无效');
+    if (!/^\d{6}_\d{2,3}$/.test(id) || !row.Title) throw Park.error('PARSE','Invalid work information');
     return {id:site+':'+id,code:id,workCode:id,title:row.Title,cover:row.ThumbHigh || row.MovieThumb || '',
       url:this.origin(site)+'/movies/'+id+'/',authors:row.ActressesJa || [],tags:row.UCNAME || [],uploaded:row.Release || ''};
   },
@@ -97,8 +88,9 @@ Park.register({
     const cache=this._catalogChunks || (this._catalogChunks=new Map()),key=site+':'+sort+':'+offset;
     let entry=cache.get(key);
     if (!entry || Date.now()-entry.time>600000) {
-      const data=await this.http.json(this.origin(site)+'/dyn/phpauto/movie_lists/list_'+sort+'_'+offset+'.json');
-      if (!Array.isArray(data.Rows) || !Number.isInteger(data.SplitSize) || data.SplitSize<=0 || !Number.isInteger(data.TotalRows)) throw Park.error('PARSE','作品资料无效');
+      const data=await this.http.json(this.origin(site)+'/dyn/phpauto/movie_lists/list_'+sort+'_'+offset+'.json',
+        {headers:{'Accept-Encoding':'gzip'}});
+      if (!Array.isArray(data.Rows) || !Number.isInteger(data.SplitSize) || data.SplitSize<=0 || !Number.isInteger(data.TotalRows)) throw Park.error('PARSE','Invalid work information');
       entry={time:Date.now(),data:{TotalRows:data.TotalRows,SplitSize:data.SplitSize,Rows:data.Rows.map(row=>({
         MovieID:row.MovieID,Title:row.Title,Desc:row.Desc,ActressesJa:row.ActressesJa,UC:row.UC,UCNAME:row.UCNAME,
         ThumbHigh:row.ThumbHigh,MovieThumb:row.MovieThumb,Release:row.Release,
@@ -108,27 +100,31 @@ Park.register({
     }
     return entry.data;
   },
-  async catalog(site,keyword,req) {
+  // HP-231: one page reads at most this many shards, so a rare word returns in time; the cursor continues with the next shard.
+  // Shards are counted, not downloads or seconds, so the same search and cursor always give the same page.
+  pageShards: 32,
+  async catalog(site,keyword,req,shards=this.pageShards) {
     const page=Math.max(1,Number(req.page)||1),options=req.filters || req.options || {},sort=options.sort || 'newest',category=options.category || '';
-    if (!['newest','oldest'].includes(sort) || (category && !/^\d+$/.test(category))) throw Park.error('CONFIG','筛选参数无效');
+    if (!['newest','oldest'].includes(sort) || (category && !/^\d+$/.test(category))) throw Park.error('CONFIG','Invalid filter parameters');
     const words=String(keyword||'').normalize('NFKC').toLocaleLowerCase().split(/\s+/).filter(Boolean);
     const first=await this.catalogChunk(site,sort,0),size=first.SplitSize,total=first.TotalRows;
     let offset=0;
     if (req.cursor) {
       const c=JSON.parse(req.cursor);
-      if (c.site!==site || c.sort!==sort || c.category!==category || c.keyword!==keyword || !Number.isInteger(c.offset) || c.offset<0 || c.offset>total) throw Park.error('CONFIG','分页游标无效');
+      if (c.site!==site || c.sort!==sort || c.category!==category || c.keyword!==keyword || !Number.isInteger(c.offset) || c.offset<0 || c.offset>total) throw Park.error('CONFIG','Invalid page cursor');
       offset=c.offset;
-    } else if (page>1) throw Park.error('CONFIG','分页游标无效');
-    const items=[];
-    while (offset<total && items.length<24) {
+    } else if (page>1) throw Park.error('CONFIG','Invalid page cursor');
+    const items=[],end=Math.min(total,(Math.floor(offset/size)+shards)*size);
+    while (offset<end && items.length<24) {
       const start=Math.floor(offset/size)*size;
       // Limited concurrency, consumed in catalog order; every shard is reachable, so the search scope is not truncated.
-      const starts=[start,start+size,start+2*size,start+3*size].filter(n=>n<total);
+      // The first shard is already here and often fills the page alone.
+      const starts=start===0 ? [0] : [start,start+size,start+2*size,start+3*size].filter(n=>n<end);
       const chunks=await Promise.all(starts.map(n=>this.catalogChunk(site,sort,n)));
       for (let i=0;i<chunks.length && items.length<24;i++) {
         const chunk=chunks[i];
         // Missing shards must not be skipped, or works would be missed and the last shard could keep offset from ever advancing.
-        if (chunk.SplitSize!==size || chunk.Rows.length!==Math.min(size,total-starts[i])) throw Park.error('PARSE','作品资料无效');
+        if (chunk.SplitSize!==size || chunk.Rows.length!==Math.min(size,total-starts[i])) throw Park.error('PARSE','Invalid work information');
         for (let j=Math.max(0,offset-starts[i]);j<chunk.Rows.length;j++) {
           const row=chunk.Rows[j];offset=starts[i]+j+1;
           if (category && !(row.UC||[]).some(v=>String(v)===category)) continue;
@@ -147,15 +143,15 @@ Park.register({
     if (keyword) {
       if (req.cursor) {
         const next=Park.url.parse(req.cursor,base,['caribbeancom.com']);
-        if (!next) throw Park.error('CONFIG','分页游标无效');
+        if (!next) throw Park.error('CONFIG','Invalid page cursor');
         url=next.href;
       } else {
-        if (page>1) throw Park.error('CONFIG','分页游标无效');
+        if (page>1) throw Park.error('CONFIG','Invalid page cursor');
         url=base+'/search/?q='+this.caribbeanQuery(keyword);
       }
     } else {
       const category=req.options?.category || '/listpages/all1.htm';
-      if (!/^\/listpages\/[a-z_]+1\.htm$/.test(category)) throw Park.error('CONFIG','筛选参数无效');
+      if (!/^\/listpages\/[a-z_]+1\.htm$/.test(category)) throw Park.error('CONFIG','Invalid filter parameters');
       url=base+category.replace(/1\.htm$/,page+'.htm');
     }
     const doc=await this.caribbeanDocument(url),seen=new Set();
@@ -168,13 +164,13 @@ Park.register({
       return {id:'caribbeancom:'+id,code:id,workCode:id,title:Park.html.text(a),url:link.href,
         cover:(img?.getAttribute('src')||'').trim()};
     }).filter(Boolean);
-    if (!items.length && !/\(0件\)|見つかりません|該当する.*ありません/.test(Park.html.text(doc.body))) throw Park.error('PARSE','作品资料无效');
+    if (!items.length && !/\(0件\)|見つかりません|該当する.*ありません/.test(Park.html.text(doc.body))) throw Park.error('PARSE','Invalid work information');
     const next=[...doc.querySelectorAll('.pagination a[href]')].map(a=>Park.url.parse(a.getAttribute('href'),base,['caribbeancom.com']))
       .find(u=>u && (keyword ? new RegExp('/'+(page+1)+'\\.html$').test(u.pathname) : u.pathname===new URL(url).pathname.replace(new RegExp(page+'\\.htm$'),(page+1)+'.htm')));
     return {items,page,hasNext:!!next,...(next?{cursor:next.href}:{})};
   },
   async feed(site,req) {this.origin(site);return site==='caribbeancom'?this.caribbean('',req):this.catalog(site,'',req);},
-  async search(req) {
+  async search(req,shards) {
     const site=req.filters?.site || '1pondo';this.origin(site);
     const code=String(req.keyword||'').trim().match(/^(\d{6})[-_](\d{2,3})$/);
     if (code) {
@@ -185,10 +181,11 @@ Park.register({
         return {items:[{...detail,workCode:detail.code}],page:1,hasNext:false};
       } catch(e) {if (e.code==='NOT_FOUND' || e.code==='HTTP' && e.status===404) return {items:[],page:1,hasNext:false};throw e;}
     }
-    return site==='caribbeancom'?this.caribbean(req.keyword,req):this.catalog(site,req.keyword,req);
+    return site==='caribbeancom'?this.caribbean(req.keyword,req):this.catalog(site,req.keyword,req,shards);
   },
   async metadataSearch(keyword) {
-    const pages=await Promise.all(['1pondo','10musume','pacopacomama','caribbeancom'].map(site=>this.search({keyword,page:1,filters:{site}})));
+    // This lookup returns no cursor, so it reads on until it has a page of matches or the catalog ends.
+    const pages=await Promise.all(['1pondo','10musume','pacopacomama','caribbeancom'].map(site=>this.search({keyword,page:1,filters:{site}},Infinity)));
     return pages.flatMap(p=>p.items).slice(0,100);
   },
 
@@ -200,15 +197,15 @@ Park.register({
       const url = Park.comments.url(req.context.url);
       if (url) board = Object.keys(bases).find(key => new URL(url).origin === bases[key]);
     }
-    if (!bases[board]) throw Park.error('UNSUPPORTED', '此内容暂不支持评论');
-    if (!/^\d{6}_\d{2,3}$/.test(id)) throw Park.error('NOT_FOUND', '作品编号无效');
+    if (!bases[board]) throw Park.error('UNSUPPORTED', 'Comments are unavailable for this content');
+    if (!/^\d{6}_\d{2,3}$/.test(id)) throw Park.error('NOT_FOUND', 'Invalid work ID');
     if (req.parentId || Number(req.page) > 1) return {items: [], hasNext: false};
     const response = await this.http.get(bases[board] + '/dyn/phpauto/new_movie_reviews/movie_id/' + id + '.json');
     if (response.status === 404) return {items: [], hasNext: false};
     const data = this.http.ensureOk(response).json();
-    if (!Array.isArray(data.Rows)) throw Park.error('PARSE', '评论数据无效');
+    if (!Array.isArray(data.Rows)) throw Park.error('PARSE', 'Invalid comment data');
     const items = data.Rows.map(c => {
-      if (!c.ReviewID || String(c.MovieID) !== id || typeof c.UserComment !== 'string') throw Park.error('PARSE', '评论数据无效');
+      if (!c.ReviewID || String(c.MovieID) !== id || typeof c.UserComment !== 'string') throw Park.error('PARSE', 'Invalid comment data');
       return {id: String(c.ReviewID), author: {name: String(c.Nickname || '')}, body: Park.comments.text(c.UserComment),
         date: c.Created, rating: Number(c.UserRating) || undefined};
     }).filter(c => c.body.length);
@@ -218,23 +215,23 @@ Park.register({
   async metadataDetail(value, context = {}) {
     const identity=String(value), scoped=identity.split(':');
     const id=scoped.length===2?scoped[1]:identity;
-    if (!/^\d{6}[_-]\d{2,3}$/.test(id)) throw Park.error('NOT_FOUND', '作品编号无效');
+    if (!/^\d{6}[_-]\d{2,3}$/.test(id)) throw Park.error('NOT_FOUND', 'Invalid work ID');
     const origins = { '1pondo': 'https://www.1pondo.tv', '10musume': 'https://www.10musume.com',
       pacopacomama: 'https://www.pacopacomama.com', caribbeancom: 'https://www.caribbeancom.com' };
     const board = (scoped.length===2?scoped[0]:'') || context.board || Object.keys(origins).find(key => {
       try { return new URL(context.url).origin === origins[key]; } catch (_) { return false; }
     });
     const base = origins[board];
-    if (!base) throw Park.error('CONFIG', '作品编号无效');
+    if (!base) throw Park.error('CONFIG', 'Invalid work ID');
     const expected=board==='caribbeancom'?base+'/moviepages/'+id+'/index.html':base+'/movies/'+id+'/';
-    if (context.url && context.url!==expected) throw Park.error('CONFIG','作品编号无效');
+    if (context.url && context.url!==expected) throw Park.error('CONFIG','Invalid work ID');
     if (board === 'caribbeancom') {
       const url = `${base}/moviepages/${id}/index.html`;
       const response = this.http.ensureOk(await this.http.get(url, {responseType: 'base64'}));
       const bytes = Uint8Array.from(atob(response.body), c => c.charCodeAt(0));
       const doc = Park.html.parse(new TextDecoder('euc-jp').decode(bytes));
       const title = Park.html.text(doc.querySelector('.heading .heading-title, h1[itemprop="name"], #movie-info h1'));
-      if (!title) throw Park.error('PARSE', '作品资料无效');
+      if (!title) throw Park.error('PARSE', 'Invalid work information');
       const text = selector => Park.html.text(doc.querySelector(selector));
       // Only read links explicitly marked as public samples; exclude member images and guessed image URLs.
       const publicImage = value => {
@@ -260,7 +257,7 @@ Park.register({
 
     }
     const work = await this.http.json(`${base}/dyn/phpauto/movie_details/movie_id/${id}.json`);
-    if (work.MovieID !== id || !work.Title) throw Park.error('PARSE', '作品资料无效');
+    if (work.MovieID !== id || !work.Title) throw Park.error('PARSE', 'Invalid work information');
     return { id:identity, code: id, title: work.Title, url: `${base}/movies/${id}/`,
       cover: work.ThumbHigh || work.MovieThumb || '', description: work.Desc || '',
       releaseDate: work.Release || '', duration: work.Duration == null ? '' : String(work.Duration),
@@ -299,9 +296,9 @@ Park.register({
       }).filter(Boolean);
     } else {
       const base = { '1pondo': 'https://www.1pondo.tv', '10musume': 'https://www.10musume.com', 'pacopacomama': 'https://www.pacopacomama.com' }[studio];
-      if (!base) throw Park.error('CONFIG', '未知列表');
+      if (!base) throw Park.error('CONFIG', 'Unknown list');
       const data = await this.http.json(`${base}/dyn/phpauto/movie_lists/list_${period}_0.json`);
-      if (!Array.isArray(data.Rows)) throw Park.error('PARSE', '排行榜解析失败');
+      if (!Array.isArray(data.Rows)) throw Park.error('PARSE', 'Could not parse the ranking');
       items = data.Rows.map((row, index) => {
         const id = String(row.MovieID || '');
         if (!/^\d{6}_\d{2,3}$/.test(id)) return null;
@@ -311,7 +308,7 @@ Park.register({
       }).filter(Boolean);
     }
     items = items.filter(row => row.title && row.rank > 0);
-    if (!items.length) throw Park.error('PARSE', '排行榜解析失败');
+    if (!items.length) throw Park.error('PARSE', 'Could not parse the ranking');
     return { items, page: 1, hasNext: false };
   },
 });

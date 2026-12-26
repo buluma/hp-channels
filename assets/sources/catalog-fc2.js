@@ -1,32 +1,23 @@
 Park.register({
-  i18n: {
-    "zh-Hant": {"上月": "上月", "官方卖家榜": "官方賣家榜"},
-    ja: {"上月": "先月", "官方卖家榜": "公式販売者ランキング"},
-    ko: {"上月": "지난달", "官方卖家榜": "공식 판매자 순위"},
-    en: {"上月": "Last month", "官方卖家榜": "Official seller ranking"},
-    es: {"上月": "Mes pasado", "官方卖家榜": "Ranking oficial de vendedores"},
-    ru: {"上月": "Прошлый месяц", "官方卖家榜": "Официальный рейтинг продавцов"},
-    ar: {"上月": "الشهر الماضي", "官方卖家榜": "ترتيب البائعين الرسمي"},
-  },
-  key: 'catalog-fc2', name: 'FC2', version: '0.0.15', minAppVersion: '0.11.0',
+  key: 'catalog-fc2', name: 'FC2', version: '0.0.16', minAppVersion: '0.11.0',
   type: 'video', category: 'jav', metadataOnly: true,
-  description: '排行榜与作品资料', homepage: 'https://adult.contents.fc2.com/',
+  description: 'Rankings and work information', homepage: 'https://adult.contents.fc2.com/',
   domains: ['fc2.com'],
   network: { mode: 'browser', origin: 'https://adult.contents.fc2.com', vpnHint: true,
     confirmation: { selector: '[data-modal="agecheck"][aria-hidden="false"]',
       readySelector: '[data-form="search"], form[action="/search/"], .items_article_headerInfo, .items_article_MainitemNameTitle',
       requiredCookies: ['wei6H'],
       auto: { clickSelector: '[data-modal="agecheck"] [data-button="yes"]' },
-      message: '站点年龄确认未自动完成，请重试' },
+      message: 'Automatic age confirmation did not complete. Please try again.' },
   },
   account: {
-    type: 'cookies', title: '登录', required: false, fields: [],
+    type: 'cookies', title: 'Sign in', required: false, fields: [],
     loginUrl: 'https://adult.contents.fc2.com/lk/services/id/login',
     cookieUrl: 'https://adult.contents.fc2.com/',
     async login(values) {
       await this.cookies.set(this.homepage, values);
       const state=await this.account.status.call(this);
-      if (!state.loggedIn) throw Park.error('LOGIN_REQUIRED','请先登录');
+      if (!state.loggedIn) throw Park.error('LOGIN_REQUIRED','Sign in first');
       return {name:state.name};
     },
     async logout() { await this.cookies.clear(this.homepage); },
@@ -34,22 +25,22 @@ Park.register({
       const doc=Park.html.parse(await this.http.text(this.homepage+'ranking/article/weekly'));
       if (doc.querySelector('a[data-tag="login"]')) return {loggedIn:false};
       const logout=doc.querySelector('a[href*="/logout"], a[data-tag="logout"]');
-      if (!logout) throw Park.error('PARSE','账号状态无效');
+      if (!logout) throw Park.error('PARSE','Unable to verify account status');
       return {loggedIn:true,name:''};
     },
   },
   defaultFeed: 'sales',
-  feeds: [{key:'sales',label:'官方销量榜',options:[{key:'period',label:'周期',default:'weekly',values:[
-    {value:'realtime',label:'实时'},{value:'daily',label:'日榜'},{value:'weekly',label:'周榜'},
-    {value:'monthly',label:'月榜'},{value:'yearly',label:'年榜'},
+  feeds: [{key:'sales',label:'Official sales ranking',options:[{key:'period',label:'Period',default:'weekly',values:[
+    {value:'realtime',label:'Real time'},{value:'daily',label:'Daily'},{value:'weekly',label:'Weekly'},
+    {value:'monthly',label:'Monthly'},{value:'yearly',label:'Yearly'},
   ]}]}],
-  searchFilters: [{key:'type',label:'类型',default:'',dynamic:true}],
+  searchFilters: [{key:'type',label:'Type',default:'',dynamic:true}],
   async filterOptions(req) {
-    if (req.filter!=='type') throw Park.error('CONFIG','筛选参数无效');
+    if (req.filter!=='type') throw Park.error('CONFIG','Invalid filter parameters');
     const doc=Park.html.parse(await this.http.text(this.homepage+'ranking/article/weekly'));
     const values=[...doc.querySelectorAll('form[action="/search/"] select[name="type"] option[value]')]
       .map(e=>({value:e.getAttribute('value'),label:Park.html.text(e)}));
-    if (!values.length) throw Park.error('PARSE','动态筛选选项无效');
+    if (!values.length) throw Park.error('PARSE','Invalid dynamic filter options');
     return values;
   },
   async feed(_,req) {
@@ -67,15 +58,15 @@ Park.register({
       }
       const location=response.headers?.location || response.headers?.Location;
       const target=location && Park.url.parse(location,current,this.domains);
-      if (!target || target.protocol!=='https:') throw Park.error('BLOCKED','访问受限');
+      if (!target || target.protocol!=='https:') throw Park.error('BLOCKED','Access restricted');
       if (target.origin+target.pathname===this.account.loginUrl ||
           (target.hostname==='fc2.com' && /\/login\.php$/.test(target.pathname))) {
-        throw Park.error('LOGIN_REQUIRED','请先登录');
+        throw Park.error('LOGIN_REQUIRED','Sign in first');
       }
-      if (target.origin!==new URL(this.homepage).origin) throw Park.error('BLOCKED','访问受限');
+      if (target.origin!==new URL(this.homepage).origin) throw Park.error('BLOCKED','Access restricted');
       current=target.href;
     }
-    throw Park.error('NETWORK','加载失败');
+    throw Park.error('NETWORK',"Couldn't load");
   },
   async search(req) {
     const page=Math.max(1,Number(req.page)||1),url=new URL('search/',this.homepage);
@@ -92,7 +83,7 @@ Park.register({
       const image=img?.getAttribute('data-src') || img?.getAttribute('src');
       return {id,code:'FC2-PPV-'+id,workCode:'FC2-PPV-'+id,title,cover:image?new URL(image,this.homepage).href:'',url:this.homepage+'article/'+id+'/'};
     }).filter(Boolean);
-    if (!items.length && !/検索結果[\s\S]{0,40}0件|没有找到|該当する商品はありません/.test(Park.html.text(doc.body))) throw Park.error('PARSE','作品资料无效');
+    if (!items.length && !/検索結果[\s\S]{0,40}0件|没有找到|該当する商品はありません/.test(Park.html.text(doc.body))) throw Park.error('PARSE','Invalid work information');
     const hasNext=[...doc.querySelectorAll('a[href]')].some(a=>{
       const u=Park.url.parse(a.getAttribute('href'),this.homepage,this.domains);
       return u?.pathname===url.pathname && u.searchParams.get('q')===req.keyword && Number(u.searchParams.get('page'))===page+1;
@@ -100,29 +91,29 @@ Park.register({
     return {items,page,hasNext};
   },
   async metadataSearch(keyword) {return (await this.search({keyword,page:1})).items;},
-  rankings: [{ key: 'sales', label: 'FC2', category: 'jav', section: 'market', metric: '官方销量榜',
-    options: [{ key: 'period', label: '周期', default: 'weekly', values: [
-      { value: 'realtime', label: '实时' }, { value: 'daily', label: '日榜' },
-      { value: 'weekly', label: '周榜' }, { value: 'monthly', label: '月榜' },
-      { value: 'yearly', label: '年榜' },
+  rankings: [{ key: 'sales', label: 'FC2', category: 'jav', section: 'market', metric: 'Official sales ranking',
+    options: [{ key: 'period', label: 'Period', default: 'weekly', values: [
+      { value: 'realtime', label: 'Real time' }, { value: 'daily', label: 'Daily' },
+      { value: 'weekly', label: 'Weekly' }, { value: 'monthly', label: 'Monthly' },
+      { value: 'yearly', label: 'Yearly' },
     ] }],
-  }, { key: 'sellers', label: '卖家榜', kind: 'seller', category: 'jav', section: 'market', metric: '官方卖家榜',
-    options: [{ key: 'period', label: '周期', default: 'monthly', values: [
-      { value: 'monthly', label: '上月' }, { value: 'yearly', label: '年榜' },
+  }, { key: 'sellers', label: 'Seller rankings', kind: 'seller', category: 'jav', section: 'market', metric: 'Official seller ranking',
+    options: [{ key: 'period', label: 'Period', default: 'monthly', values: [
+      { value: 'monthly', label: 'Last month' }, { value: 'yearly', label: 'Yearly' },
     ] }],
   }],
   async comments(value, req = {}) {
     const id = String(value);
-    if (req.context?.board === 'sellers' || req.parentId) throw Park.error('UNSUPPORTED', '此内容暂不支持评论');
-    if (!/^\d{2,9}$/.test(id)) throw Park.error('NOT_FOUND', '作品编号无效');
+    if (req.context?.board === 'sellers' || req.parentId) throw Park.error('UNSUPPORTED', 'Comments are unavailable for this content');
+    if (!/^\d{2,9}$/.test(id)) throw Park.error('NOT_FOUND', 'Invalid work ID');
     // The public server currently repeats its first page even when page=2 is requested.
     if (Number(req.page) > 1) return {items: [], hasNext: false};
     const url = this.homepage + 'article/' + id + '/review', doc = Park.html.parse((await this.contentPage(url)).body);
-    if (!doc.querySelector('.items_comment_reviewComp')) throw Park.error('PARSE', '评论数据无效');
+    if (!doc.querySelector('.items_comment_reviewComp')) throw Park.error('PARSE', 'Invalid comment data');
     const items = [...doc.querySelectorAll('.userIdreview')].map(author => {
       const row = author.closest('ul'), reviewer = row?.querySelector('[data-reviewer-id]')?.getAttribute('data-reviewer-id');
       const content = row?.children[0]?.cloneNode(true);
-      if (!content || !/^\d+$/.test(reviewer || '')) throw Park.error('PARSE', '评论数据无效');
+      if (!content || !/^\d+$/.test(reviewer || '')) throw Park.error('PARSE', 'Invalid comment data');
       // Rating-only reviews have an explicit empty-title placeholder; do not display it as a comment.
       for (const empty of content.querySelectorAll('.items_comment_notTitle')) empty.remove();
       const body = Park.comments.html(content.innerHTML, url);
@@ -136,13 +127,13 @@ Park.register({
 
   async metadataDetail(value, context = {}) {
     const id = String(value);
-    if (!/^\d{2,9}$/.test(id)) throw Park.error('NOT_FOUND', '作品编号无效');
+    if (!/^\d{2,9}$/.test(id)) throw Park.error('NOT_FOUND', 'Invalid work ID');
     let url = `${this.homepage}article/${id}/`;
     if (context.url) {
       const supplied = Park.url.parse(context.url, this.homepage, this.domains);
       const expected = new URL(url);
       if (!supplied || !supplied.pathname.includes(id) ||
-          supplied.pathname !== expected.pathname) throw Park.error('CONFIG', '作品编号无效');
+          supplied.pathname !== expected.pathname) throw Park.error('CONFIG', 'Invalid work ID');
       url = supplied.href;
     }
     const response = await this.contentPage(url);
@@ -153,9 +144,9 @@ Park.register({
     const title = text(".items_article_headerInfo h3, .items_article_MainitemNameTitle");
     if (!title) {
       if (/age[_-]?(?:check|verify)|年齢認証|年齢確認/i.test(response.url + response.body.slice(0, 20000))) {
-        throw Park.error('CONFIRM_REQUIRED', '站点验证暂未完成', { url });
+        throw Park.error('CONFIRM_REQUIRED', 'Site verification is still pending', { url });
       }
-      throw Park.error('PARSE', '作品资料无效');
+      throw Park.error('PARSE', 'Invalid work information');
     }
     const image = value => {
       if (!value) return '';
@@ -225,7 +216,7 @@ Park.register({
         url: `${this.homepage}article/${id}/`,
       };
     }).filter(Boolean);
-    if (!items.length) throw Park.error('PARSE', '排行榜解析失败');
+    if (!items.length) throw Park.error('PARSE', 'Could not parse the ranking');
     return { items, page, hasNext: page < 5 && rows.length === 20 };
   },
 });

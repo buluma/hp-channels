@@ -1,17 +1,8 @@
 Park.register({
-  key: 'google_lens', name: '谷歌智能镜头', version: '0.0.14', minAppVersion: '0.9.2', apiVersion: 2,
+  key: 'google_lens', name: 'Google Lens', version: '0.0.15', minAppVersion: '0.9.2', apiVersion: 2,
   type: 'comic', category: 'other', reverseSearchCategory: 'general', homepage: 'https://lens.google.com/',
-  description: '综合图片反搜；在应用内浏览器上传并查找完全匹配出处',
+  description: 'General reverse image search; upload in the in-app browser and find exact sources',
   domains: ['google.com'], network: { vpnHint: true },
-  i18n: {
-    'zh-Hant': {"谷歌智能镜头":"Google 智慧鏡頭", '综合图片反搜；在应用内浏览器上传并查找完全匹配出处': '綜合圖片反搜；在應用程式內瀏覽器上傳並查找完全相符出處' },
-    en: {"谷歌智能镜头":"Google Lens", '综合图片反搜；在应用内浏览器上传并查找完全匹配出处': 'General reverse image search; upload in the in-app browser and find exact sources' },
-    ja: {"谷歌智能镜头":"Google レンズ", '综合图片反搜；在应用内浏览器上传并查找完全匹配出处': '総合画像検索。アプリ内ブラウザでアップロードし、完全一致の出典を検索' },
-    ko: {"谷歌智能镜头":"Google 렌즈", '综合图片反搜；在应用内浏览器上传并查找完全匹配出处': '종합 이미지 역검색, 앱 내 브라우저에서 업로드하여 정확한 출처 검색' },
-    es: {"谷歌智能镜头":"Google Lens", '综合图片反搜；在应用内浏览器上传并查找完全匹配出处': 'Búsqueda inversa general; sube la imagen en el navegador integrado y busca fuentes exactas' },
-    ru: {"谷歌智能镜头":"Google Объектив", '综合图片反搜；在应用内浏览器上传并查找完全匹配出处': 'Обратный поиск изображений: загрузка во встроенном браузере и поиск точных источников' },
-    ar: {"谷歌智能镜头":"عدسة Google", '综合图片反搜；在应用内浏览器上传并查找完全匹配出处': 'بحث عكسي شامل؛ ارفع الصورة في المتصفح المدمج للعثور على مصادر مطابقة' },
-  },
   reverseSearch() {
     return { browser: {
       url: 'https://www.google.com/?hl=en',
@@ -31,17 +22,17 @@ Park.register({
     for (const node of parsed.querySelectorAll('script, style, noscript, template')) node.remove();
     const text = Park.html.text(parsed.querySelector('body') || parsed.documentElement);
     if (!/^https:\/\/www\.google\.com\/search\?/.test(page.url) || !/[?&]vsrid=/.test(page.url)) {
-      throw Park.error('PARSE', '反搜服务返回无效数据');
+      throw Park.error('PARSE', 'Reverse search service returned invalid data');
     }
     if (/unusual traffic|expired visual search|enable javascript/i.test(text)) {
-      throw Park.error('PARSE', '反搜服务返回无效数据');
+      throw Park.error('PARSE', 'Reverse search service returned invalid data');
     }
     const candidates = [], seen = new Map();
     for (const anchor of parsed.querySelectorAll('#rso a[href], #search a[href]')) {
       const raw = Park.html.attr(anchor, 'href');
       const thumbnail = anchor.querySelector('img');
       const title = (Park.html.text(anchor) || Park.html.attr(anchor, 'aria-label') || Park.html.attr(thumbnail, 'alt')).trim();
-      if (title.length > 4096) throw Park.error('PARSE', '反搜服务返回无效数据');
+      if (title.length > 4096) throw Park.error('PARSE', 'Reverse search service returned invalid data');
       let url = '', redirect = '';
       if (/^\/(goto|url|imgres)\?/.test(raw)) {
         for (const name of ['imgrefurl', 'url', 'q']) {
@@ -66,17 +57,17 @@ Park.register({
       }
       const candidate = { title: title || key, url, redirect, images: image ? [image] : [], titles: title ? [title] : [] };
       seen.set(key, candidate); candidates.push(candidate);
-      if (candidates.length > 1000) throw Park.error('PARSE', '反搜服务返回无效数据');
+      if (candidates.length > 1000) throw Park.error('PARSE', 'Reverse search service returned invalid data');
     }
     if (!candidates.length) {
       if (/No matches for your search|No exact matches found|No results found|No matching images found|couldn't find any results/i.test(text)) return [];
-      throw Park.error('PARSE', '反搜服务返回无效数据');
+      throw Park.error('PARSE', 'Reverse search service returned invalid data');
     }
     return this.reverseSearchMore({ candidates, matches: [] }, { batchSize: 20 });
   },
   async reverseSearchMore(continuation, options = {}) {
     if (!Array.isArray(continuation?.candidates) || !Array.isArray(continuation.matches)) {
-      throw Park.error('PARSE', '反搜服务返回无效数据');
+      throw Park.error('PARSE', 'Reverse search service returned invalid data');
     }
     const { candidates, matches } = continuation;
     if (!options.batchSize) return this.resolveCandidates(candidates, matches);
@@ -103,7 +94,7 @@ Park.register({
           let url = candidate.url, indirect = false;
           if (!url) {
             if (!/^https:\/\/www\.google\.com\/(goto|url|imgres)\?[^\s#]+$/.test(candidate.redirect)) {
-              throw Park.error('PARSE', '反搜服务返回无效数据');
+              throw Park.error('PARSE', 'Reverse search service returned invalid data');
             }
             const response = await this.http.get(candidate.redirect, { followRedirects: false, timeout: 8000 });
             if ([301, 302, 303, 307, 308].includes(response.status)) url = response.headers.location || '';
@@ -126,7 +117,7 @@ Park.register({
       const url = candidate.url;
       if (!/^https?:\/\/(?![^/]*@)[^/\s?#]+(?:[/?#]|$)/i.test(url) ||
           (!candidate.indirect && /^https?:\/\/(?:[^/]+\.)?google\.com(?:[/:?#]|$)/i.test(url))) {
-        throw Park.error('PARSE', '反搜服务返回无效数据');
+        throw Park.error('PARSE', 'Reverse search service returned invalid data');
       }
       const images = candidate.images.filter(image => /^(https?:\/\/|data:image\/(?:png|jpeg|webp|gif);base64,)/i.test(image)).map(url => ({ url }));
       if (urls.has(url)) {
@@ -146,7 +137,7 @@ Park.register({
       urls.set(url, match); matches.push(match);
     }
     if (failure) throw failure;
-    if (!matches.length) throw failure || Park.error('PARSE', '反搜服务返回无效数据');
+    if (!matches.length) throw failure || Park.error('PARSE', 'Reverse search service returned invalid data');
     return matches;
   },
 });

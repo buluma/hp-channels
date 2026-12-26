@@ -1,7 +1,7 @@
 Park.register({
-  key: 'metadata-javdb', name: 'JavDB', version: '0.0.8', minAppVersion: '0.11.0',
+  key: 'metadata-javdb', name: 'JavDB', version: '0.0.9', minAppVersion: '0.11.0',
   type: 'video', category: 'jav', metadataOnly: true,
-  description: '作品资料与磁链', homepage: 'https://javdb.com/',
+  description: 'Work information and magnet links', homepage: 'https://javdb.com/',
   domains: ['javdb.com'],
   network: {
     mode: 'browser', origin: 'https://javdb.com', vpnHint: true,
@@ -10,26 +10,17 @@ Park.register({
       readySelector: 'html:not(:has(.over18-modal.is-active)) :is(.movie-list, .movie-panel-info, .empty-message, form[action="/user_sessions"])',
       requiredCookies: ['over18'],
       auto: { clickSelector: '.over18-modal.is-active a[href^="/over18?respond=1"]' },
-      message: '站点年龄确认未自动完成，请重试',
+      message: 'Automatic age confirmation did not complete. Please try again.',
     },
   },
   imageHeaders: { Referer: 'https://javdb.com/' },
-  i18n: {
-    'zh-Hant': { '欧美': '歐美', '作品资料与磁链': '作品資料與磁鏈' },
-    ja: { '作品资料与磁链': '作品情報とマグネットリンク' },
-    ko: { '作品资料与磁链': '작품 정보 및 마그넷 링크' },
-    en: { '作品资料与磁链': 'Work information and magnet links' },
-    es: { '作品资料与磁链': 'Información de obras y enlaces magnet' },
-    ru: { '作品资料与磁链': 'Сведения о произведениях и magnet-ссылки' },
-    ar: { '作品资料与磁链': 'معلومات الأعمال وروابط ماغنت' },
-  },
 
   defaultFeed: 'latest',
-  feeds: [['latest', '全部'], ['censored', '有码'], ['uncensored', '无码'], ['western', '欧美'], ['fc2', 'FC2']]
-    .map(([key, label]) => ({key, label, options: [{key: 'native', label: '筛选', dynamic: true, default: ''}]})),
-  searchFilters: [{ key: 'native', label: '筛选', dynamic: true, keywordDependent: true, default: '' }],
+  feeds: [['latest', 'All'], ['censored', 'Censored'], ['uncensored', 'Uncensored'], ['western', 'Western'], ['fc2', 'FC2']]
+    .map(([key, label]) => ({key, label, options: [{key: 'native', label: 'Filter', dynamic: true, default: ''}]})),
+  searchFilters: [{ key: 'native', label: 'Filter', dynamic: true, keywordDependent: true, default: '' }],
   nativeFilters(doc, keyword = '') {
-    const values = new Map([['', {value: '', label: '全部'}]]);
+    const values = new Map([['', {value: '', label: 'All'}]]);
     for (const row of doc.querySelectorAll('.filters a[href], .filter-panel a[href], .video-filter a[href], .tabs a[href], .filter a[href], .buttons.has-addons a[href]')) {
       const url = Park.url.parse(row.getAttribute('href'), this.homepage, this.domains);
       const label = Park.html.text(row);
@@ -44,7 +35,7 @@ Park.register({
       values.set(value, {value, label: label.slice(0, 256)});
     }
     // Do not fake support for the original site's filters with empty options; verification or structure changes raise an error directly.
-    if (values.size < 2) throw Park.error('PARSE', '动态筛选选项无效');
+    if (values.size < 2) throw Park.error('PARSE', 'Invalid dynamic filter options');
     return [...values.values()].slice(0, 500);
   },
   async filterOptions(req) {
@@ -74,20 +65,20 @@ Park.register({
     if (selected) {
       const doc = await this.page(url.href);
       const allowed = this.nativeFilters(doc, keyword);
-      if (!allowed.some(row => row.value === selected)) throw Park.error('CONFIG', '筛选条件无效');
+      if (!allowed.some(row => row.value === selected)) throw Park.error('CONFIG', 'Invalid filter conditions');
       for (const [key, value] of new URLSearchParams(selected)) url.searchParams.set(key, value);
     }
     url.searchParams.set('page', String(page));
     const doc = await this.page(url.href, {empty404: true});
     if (!doc) return {items: [], page, hasNext: false};
     const items = this.listItems(doc);
-    if (!items.length && !doc.querySelector('.empty-message, .movie-list')) throw Park.error('PARSE', '作品资料无效');
+    if (!items.length && !doc.querySelector('.empty-message, .movie-list')) throw Park.error('PARSE', 'Invalid work information');
     return {items, page, hasNext: !!doc.querySelector('a.pagination-next:not([disabled]), a[rel="next"]')};
   },
   async feed(key, req = {}) { return this.list(req, '', key); },
   async search(req = {}) {
     const keyword = String(req.keyword || '').trim();
-    if (!keyword || keyword.length > 256) throw Park.error('CONFIG', '请输入关键词');
+    if (!keyword || keyword.length > 256) throw Park.error('CONFIG', 'Enter a keyword');
     return this.list(req, keyword);
   },
   image(value) {
@@ -101,7 +92,7 @@ Park.register({
   },
   identity(value) {
     const id = String(value || '').trim();
-    if (!/^[a-z0-9]{2,32}$/i.test(id)) throw Park.error('NOT_FOUND', '作品编号无效');
+    if (!/^[a-z0-9]{2,32}$/i.test(id)) throw Park.error('NOT_FOUND', 'Invalid work ID');
     return id;
   },
   async page(url, { empty404 = false } = {}) {
@@ -110,30 +101,30 @@ Park.register({
     this.http.ensureOk(response);
     const doc = Park.html.parse(response.body);
     if (doc.querySelector('.over18-modal.is-active')) {
-      throw Park.error('CONFIRM_REQUIRED', '站点年龄确认未自动完成，请重试', { url: response.url || url });
+      throw Park.error('CONFIRM_REQUIRED', 'Automatic age confirmation did not complete. Please try again.', { url: response.url || url });
     }
     // Some sections only return an instruction to open the login dialog. Only recognize complete responses and do not run site scripts.
     if (/^\s*(?:window\.openAuthModal\s*\?\s*window\.openAuthModal\(\s*['"]signin['"]\s*\)\s*:\s*)?window\.location\.href\s*=\s*['"]\/login['"];?\s*$/.test(response.body)) {
-      throw Park.error('LOGIN_REQUIRED', '需要登录', {url: new URL('/login', this.homepage).href});
+      throw Park.error('LOGIN_REQUIRED', 'Sign-in required', {url: new URL('/login', this.homepage).href});
     }
     if (doc.querySelector('form[action="/user_sessions"] input[type="password"]') && !doc.querySelector('.movie-list, .movie-panel-info')) {
-      throw Park.error('LOGIN_REQUIRED', '需要登录', { url: response.url || url });
+      throw Park.error('LOGIN_REQUIRED', 'Sign-in required', { url: response.url || url });
     }
     if (!doc.querySelector('.movie-panel-info, .movie-list, .empty-message')) {
       const notices = doc.querySelectorAll('.notification.is-warning, .notification.is-danger, .message.is-warning, .message.is-danger, .alert-danger');
       if ([...notices].some(node => /\blog\s*in\b.{0,40}\bview\b|(?:登入|登錄|登录).{0,16}(?:查看|觀看|观看)/i.test(Park.html.text(node).replace(/\s+/g, ' ')))) {
-        throw Park.error('LOGIN_REQUIRED', '需要登录', { url: new URL('/login', this.homepage).href });
+        throw Park.error('LOGIN_REQUIRED', 'Sign-in required', { url: new URL('/login', this.homepage).href });
       }
     }
     return doc;
   },
   async metadataSearch(value) {
     const keyword = String(value || '').trim();
-    if (!keyword || keyword.length > 256) throw Park.error('CONFIG', '请输入关键词');
+    if (!keyword || keyword.length > 256) throw Park.error('CONFIG', 'Enter a keyword');
     const doc = await this.page(`${this.homepage}search?q=${encodeURIComponent(keyword)}&f=all`, { empty404: true });
     if (!doc) return [];
     const items = this.listItems(doc);
-    if (!items.length && !doc.querySelector('.empty-message, .movie-list')) throw Park.error('PARSE', '作品资料无效');
+    if (!items.length && !doc.querySelector('.empty-message, .movie-list')) throw Park.error('PARSE', 'Invalid work information');
     return items.slice(0, 100);
   },
   async metadataDetail(value) {
@@ -147,7 +138,7 @@ Park.register({
     const code = Park.html.text(doc.querySelector('.movie-panel-info .first-block .value')) || fields['番號'] || fields['番号'] || fields.ID;
     const title = Park.html.text(doc.querySelector('.video-detail .origin-title')) ||
       Park.html.text(doc.querySelector('.video-detail .current-title'));
-    if (!code || !title) throw Park.error('PARSE', '作品资料无效');
+    if (!code || !title) throw Park.error('PARSE', 'Invalid work information');
     const names = selector => [...new Set([...doc.querySelectorAll(selector)].map(Park.html.text).filter(Boolean))];
     const detail = { id, code, title, url,
       cover: this.image(doc.querySelector('.video-cover')?.getAttribute('src')),
@@ -190,7 +181,7 @@ Park.register({
     const id = this.identity(value);
     if (!this.details?.has(id)) await this.metadataDetail(id);
     const result = this.details.get(id);
-    if (result.error) throw Park.error(result.error, result.error === 'LOGIN_REQUIRED' ? '需要登录' : '作品资料无效', { url: `${this.homepage}v/${id}` });
+    if (result.error) throw Park.error(result.error, result.error === 'LOGIN_REQUIRED' ? 'Sign-in required' : 'Invalid work information', { url: `${this.homepage}v/${id}` });
     return result.magnets;
   },
 });

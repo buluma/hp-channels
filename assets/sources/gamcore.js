@@ -5,15 +5,15 @@
     popular: '/best', games: '/games', html: '/html_games', flash: '/flash',
     chinese: '/chinese', hentai: '/hentai_games', rpg: '/rpg_maker',
   };
-  const fail = () => Park.error('PARSE', '加载失败');
+  const fail = () => Park.error('PARSE', "Couldn't load");
   function pageOf(value) {
     const page = Number(value || 1);
-    if (!Number.isSafeInteger(page) || page < 1 || page > 100000) throw Park.error('CONFIG', '访问受限');
+    if (!Number.isSafeInteger(page) || page < 1 || page > 100000) throw Park.error('CONFIG', 'Access restricted');
     return page;
   }
   function idOf(value) {
     const id = String(value || '');
-    if (!/^[a-z0-9_]{1,150}$/i.test(id)) throw Park.error('NOT_FOUND', '内容不存在');
+    if (!/^[a-z0-9_]{1,150}$/i.test(id)) throw Park.error('NOT_FOUND', 'Content not found');
     return id;
   }
   function siteUrl(value) {
@@ -56,28 +56,19 @@
     return {items: rows, page, hasNext};
   }
   Park.register({
-    key: 'gamcore', name: 'Gamcore', version: '0.0.3', minAppVersion: '0.13.0',
+    key: 'gamcore', name: 'Gamcore', version: '0.0.4', minAppVersion: '0.13.0',
     type: 'game', category: 'onlineGame', color: '#F5681B',
-    description: '在线 HTML 与 Flash 游戏，支持分类和搜索', homepage: BASE, language: 'multi',
+    description: 'Online HTML and Flash games with categories and search', homepage: BASE, language: 'multi',
     domains: ['gamcore.com'], network: {mode: 'auto', vpnHint: true},
     linkPatterns: ['https?://(?:www\\.)?gamcore\\.com/games/([a-z0-9_]+)'],
     idPattern: '^([a-z0-9_]+)$', idExample: 'orbeffect',
     defaultFeed: 'popular',
     feeds: [
-      {key: 'popular', label: '热门'}, {key: 'games', label: '全部'},
+      {key: 'popular', label: 'Popular'}, {key: 'games', label: 'All'},
       {key: 'html', label: 'HTML'}, {key: 'flash', label: 'Flash'},
-      {key: 'chinese', label: '中文'}, {key: 'hentai', label: 'Hentai'},
+      {key: 'chinese', label: 'Chinese'}, {key: 'hentai', label: 'Hentai'},
       {key: 'rpg', label: 'RPG Maker'},
     ],
-    i18n: {
-      'zh-Hant': {'在线 HTML 与 Flash 游戏，支持分类和搜索': '線上 HTML 與 Flash 遊戲，支援分類和搜尋'},
-      ja: {'在线 HTML 与 Flash 游戏，支持分类和搜索': 'HTML と Flash のオンラインゲーム、カテゴリと検索に対応'},
-      ko: {'在线 HTML 与 Flash 游戏，支持分类和搜索': 'HTML 및 Flash 온라인 게임, 분류와 검색 지원'},
-      en: {'在线 HTML 与 Flash 游戏，支持分类和搜索': 'Online HTML and Flash games with categories and search'},
-      es: {'在线 HTML 与 Flash 游戏，支持分类和搜索': 'Juegos HTML y Flash en línea con categorías y búsqueda'},
-      ru: {'在线 HTML 与 Flash 游戏，支持分类和搜索': 'Онлайн-игры HTML и Flash с категориями и поиском'},
-      ar: {'在线 HTML 与 Flash 游戏，支持分类和搜索': 'ألعاب HTML وFlash عبر الإنترنت مع تصنيفات وبحث'},
-    },
     async document(url) {
       const response = this.http.ensureOk(await this.http.get(url));
       if (!siteUrl(response.url || url)) throw fail();
@@ -85,7 +76,7 @@
     },
     async feed(key, {page = 1} = {}) {
       page = pageOf(page);
-      if (!Object.hasOwn(feeds, key)) throw Park.error('CONFIG', '访问受限');
+      if (!Object.hasOwn(feeds, key)) throw Park.error('CONFIG', 'Access restricted');
       const url = new URL(feeds[key], BASE);
       if (page > 1) url.searchParams.set('page', page);
       return results(await this.document(url.href), page);
@@ -93,7 +84,7 @@
     async search({keyword, page = 1} = {}) {
       page = pageOf(page);
       const q = String(keyword || '').trim();
-      if (!q || q.length > 200) throw Park.error('CONFIG', '访问受限');
+      if (!q || q.length > 200) throw Park.error('CONFIG', 'Access restricted');
       const url = new URL('/search', BASE);
       url.searchParams.set('q', q);
       if (page > 1) url.searchParams.set('page', page);
@@ -118,7 +109,7 @@
       const ruffle = scripts.map(script => script.getAttribute('src')).find(src => /\/ruffle[^/]*\/ruffle\.js(?:\?|$)/i.test(src || ''));
       const url = gameUrl(swf || ''), player = gameUrl(ruffle || '');
       if (url && player) return {kind: 'flash', url, player};
-      throw Park.error('UNSUPPORTED', '该游戏暂不支持，请在原站打开');
+      throw Park.error('UNSUPPORTED', 'This game is not supported; open it on the original site');
     },
   });
 })();

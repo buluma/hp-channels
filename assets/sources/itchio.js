@@ -1,19 +1,19 @@
 (function () {
   'use strict';
   const BASE = 'https://itch.io';
-  const fail = () => Park.error('PARSE', '加载失败');
+  const fail = () => Park.error('PARSE', "Couldn't load");
   const options = [
-    {key: 'language', label: '语言', default: '', values: [{value: '', label: '全部'}, {value: 'zh', label: '中文'}, {value: 'en', label: '英文'}]},
-    {key: 'tag', label: '标签', default: '', values: [{value: '', label: '全部'}, {value: 'adult', label: 'Adult'}, {value: 'hentai', label: 'Hentai'}, {value: 'eroge', label: 'Eroge'}]},
+    {key: 'language', label: 'Language', default: '', values: [{value: '', label: 'All'}, {value: 'zh', label: 'Chinese'}, {value: 'en', label: 'English'}]},
+    {key: 'tag', label: 'Tags', default: '', values: [{value: '', label: 'All'}, {value: 'adult', label: 'Adult'}, {value: 'hentai', label: 'Hentai'}, {value: 'eroge', label: 'Eroge'}]},
   ];
   function pageOf(value) {
     const page = Number(value || 1);
-    if (!Number.isSafeInteger(page) || page < 1 || page > 10000) throw Park.error('CONFIG', '访问受限');
+    if (!Number.isSafeInteger(page) || page < 1 || page > 10000) throw Park.error('CONFIG', 'Access restricted');
     return page;
   }
   function idOf(value) {
     const id = String(value || '');
-    if (!/^[a-z0-9][a-z0-9-]{0,62}\/[a-z0-9][a-z0-9-]{0,127}$/i.test(id)) throw Park.error('NOT_FOUND', '内容不存在');
+    if (!/^[a-z0-9][a-z0-9-]{0,62}\/[a-z0-9][a-z0-9-]{0,127}$/i.test(id)) throw Park.error('NOT_FOUND', 'Content not found');
     return id.toLowerCase();
   }
   function idFromUrl(value) {
@@ -62,9 +62,9 @@
     return {items: rows, page, hasNext: next};
   }
   Park.register({
-    key: 'itchio', name: 'itch.io', version: '0.0.5', minAppVersion: '0.13.2',
+    key: 'itchio', name: 'itch.io', version: '0.0.6', minAppVersion: '0.13.2',
     type: 'game', category: 'onlineGame', color: '#FA5C5C',
-    description: '独立网页游戏，支持语言和标签浏览', homepage: BASE, language: 'multi',
+    description: 'Independent browser games with language and tag browsing', homepage: BASE, language: 'multi',
     domains: ['itch.io'], network: {mode: 'auto', vpnHint: true, confirmation: {
       selector: '.content_warning_widget form[action="/content-warning"]',
       readySelector: '.browse_games_page, .facet_explorer_page_page, .view_game_page, .game_grid_widget .game_cell, .results_column .game_cell',
@@ -80,24 +80,15 @@
       },
     }},
     linkPatterns: ['https?://([a-z0-9-]+\\.itch\\.io/[a-z0-9-]+)'],
-    defaultFeed: 'popular', feeds: [{key: 'popular', label: '热门', options}],
+    defaultFeed: 'popular', feeds: [{key: 'popular', label: 'Popular', options}],
     searchFilters: [
-      {key: 'author', label: '作者', type: 'text', default: ''},
-      {key: 'genre', label: '类型', default: '', values: [
-        {value: '', label: '全部'},
+      {key: 'author', label: 'Author', type: 'text', default: ''},
+      {key: 'genre', label: 'Type', default: '', values: [
+        {value: '', label: 'All'},
         ...['Action','Adventure','Card Game','Educational','Fighting','Interactive Fiction','Platformer','Puzzle','Rhythm','Role Playing','Racing','Shooter','Simulation','Sports','Strategy','Survival','Visual Novel'].map(value => ({value, label: value})),
       ]},
     ],
-    searchHint: '原站搜索可能包含非成人网页作品',
-    i18n: {
-      'zh-Hant': {'独立网页游戏，支持语言和标签浏览': '獨立網頁遊戲，支援語言和標籤瀏覽', '原站搜索可能包含非成人网页作品': '原站搜尋可能包含非成人網頁作品'},
-      ja: {'独立网页游戏，支持语言和标签浏览': '独立系ブラウザゲーム、言語とタグで閲覧', '原站搜索可能包含非成人网页作品': 'サイトの検索には成人向け以外の作品も含まれる場合があります'},
-      ko: {'独立网页游戏，支持语言和标签浏览': '독립 웹 게임, 언어 및 태그 탐색 지원', '原站搜索可能包含非成人网页作品': '원본 사이트 검색에는 성인용이 아닌 웹 작품도 포함될 수 있습니다'},
-      en: {'独立网页游戏，支持语言和标签浏览': 'Independent browser games with language and tag browsing', '原站搜索可能包含非成人网页作品': 'Site search may include non-adult browser titles'},
-      es: {'独立网页游戏，支持语言和标签浏览': 'Juegos independientes de navegador con idiomas y etiquetas', '原站搜索可能包含非成人网页作品': 'La búsqueda del sitio puede incluir obras de navegador no adultas'},
-      ru: {'独立网页游戏，支持语言和标签浏览': 'Независимые браузерные игры с выбором языка и тегов', '原站搜索可能包含非成人网页作品': 'Поиск сайта может включать браузерные работы не для взрослых'},
-      ar: {'独立网页游戏，支持语言和标签浏览': 'ألعاب متصفح مستقلة مع تصفح حسب اللغة والوسوم', '原站搜索可能包含非成人网页作品': 'قد يتضمن بحث الموقع أعمال متصفح غير مخصصة للبالغين'},
-    },
+    searchHint: 'Site search may include non-adult browser titles',
     async document(url) {
       let response = this.http.ensureOk(await this.http.get(url));
       let doc = Park.html.parse(response.body);
@@ -109,13 +100,13 @@
         doc = Park.html.parse(response.body);
       }
       if (doc.querySelector(gate)) {
-        throw Park.error('CONFIRM_REQUIRED', '请在站点页面完成年龄确认后重试', {url});
+        throw Park.error('CONFIRM_REQUIRED', 'Confirm your age on the site and try again', {url});
       }
       return doc;
     },
     async feed(key, {page = 1, options: selected = {}} = {}) {
       page = pageOf(page);
-      if (key !== 'popular' || !['', 'zh', 'en'].includes(selected.language || '') || !['', 'adult', 'hentai', 'eroge'].includes(selected.tag || '')) throw Park.error('CONFIG', '访问受限');
+      if (key !== 'popular' || !['', 'zh', 'en'].includes(selected.language || '') || !['', 'adult', 'hentai', 'eroge'].includes(selected.tag || '')) throw Park.error('CONFIG', 'Access restricted');
       let path = '/games/html5' + (selected.language ? '/lang-' + selected.language : '') + '/nsfw';
       if (selected.tag) path += '/tag-' + selected.tag;
       const url = new URL(path, BASE);
@@ -125,7 +116,7 @@
     async search({keyword, page = 1, filters = {}} = {}) {
       page = pageOf(page);
       const q = String(keyword || '').trim();
-      if (!q || q.length > 200) throw Park.error('CONFIG', '访问受限');
+      if (!q || q.length > 200) throw Park.error('CONFIG', 'Access restricted');
       const url = new URL('/search', BASE);
       url.searchParams.set('q', q);
       url.searchParams.set('facets', 'p.web');
@@ -142,7 +133,7 @@
     },
     async resolveLink(value) {
       const id = idFromUrl('https://' + String(value || ''));
-      if (!id) throw Park.error('NOT_FOUND', '内容不存在');
+      if (!id) throw Park.error('NOT_FOUND', 'Content not found');
       return id;
     },
     async detail(value, preview) {
@@ -161,8 +152,8 @@
       const encoded = doc.querySelector('.html_embed_widget .iframe_placeholder[data-iframe]')?.getAttribute('data-iframe');
       const iframe = encoded ? Park.html.parse(encoded).querySelector('iframe#game_drop') : doc.querySelector('.html_embed_widget iframe#game_drop');
       let url;
-      try { url = new URL(iframe?.getAttribute('src') || ''); } catch (_) { throw Park.error('UNSUPPORTED', '该游戏暂不支持，请在原站打开'); }
-      if (url.protocol !== 'https:' || url.port || url.username || url.password || !['html-classic.itch.zone', 'html.itch.zone'].includes(url.hostname)) throw Park.error('UNSUPPORTED', '该游戏暂不支持，请在原站打开');
+      try { url = new URL(iframe?.getAttribute('src') || ''); } catch (_) { throw Park.error('UNSUPPORTED', 'This game is not supported; open it on the original site'); }
+      if (url.protocol !== 'https:' || url.port || url.username || url.password || !['html-classic.itch.zone', 'html.itch.zone'].includes(url.hostname)) throw Park.error('UNSUPPORTED', 'This game is not supported; open it on the original site');
       // Some uploads are wrappers around a publisher-hosted game. Load the actual
       // game as a first-party document so IndexedDB/CacheStorage remain available
       // without granting third-party cookies to arbitrary embedded frames.

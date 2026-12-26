@@ -1,43 +1,6 @@
 Park.register({
-  i18n: {
-    'zh-Hant': {
-      '韩国主播录播，支持热门、分页、搜索与原生播放': '韓國主播錄播，支援熱門、分頁、搜尋與原生播放', '录播暂无可用播放地址': '錄播暫無可用播放位址',
-      'KoreanBJ.club 录播': 'KoreanBJ.club 錄播', '热门': '熱門', '最新': '最新',
-      '录播请求失败': '錄播請求失敗', '录播数据无效': '錄播資料無效', '录播不存在': '錄播不存在',
-    },
-    ja: {
-      '韩国主播录播，支持热门、分页、搜索与原生播放': '韓国配信者の録画。人気・ページ送り・検索・ネイティブ再生に対応', '录播暂无可用播放地址': '再生可能な録画がありません',
-      'KoreanBJ.club 录播': 'KoreanBJ.club 録画', '热门': '人気', '最新': '最新',
-      '录播请求失败': '録画の取得に失敗しました', '录播数据无效': '録画データが無効です', '录播不存在': '録画が見つかりません',
-    },
-    ko: {
-      '韩国主播录播，支持热门、分页、搜索与原生播放': '한국 BJ 다시보기 인기 목록, 페이지 이동, 검색 및 네이티브 재생 지원', '录播暂无可用播放地址': '재생 가능한 다시보기가 없습니다',
-      'KoreanBJ.club 录播': 'KoreanBJ.club 다시보기', '热门': '인기', '最新': '최신',
-      '录播请求失败': '다시보기 요청에 실패했습니다', '录播数据无效': '다시보기 데이터가 올바르지 않습니다', '录播不存在': '다시보기를 찾을 수 없습니다',
-    },
-    en: {
-      '韩国主播录播，支持热门、分页、搜索与原生播放': 'Korean creator recordings with popular feeds, pagination, search and native playback', '录播暂无可用播放地址': 'No playable recording is available',
-      'KoreanBJ.club 录播': 'KoreanBJ.club Recordings', '热门': 'Popular', '最新': 'Latest',
-      '录播请求失败': 'Recording request failed', '录播数据无效': 'Invalid recording data', '录播不存在': 'Recording not found',
-    },
-    es: {
-      '韩国主播录播，支持热门、分页、搜索与原生播放': 'Grabaciones de creadores coreanos con populares, páginas, búsqueda y reproducción nativa', '录播暂无可用播放地址': 'No hay una grabación reproducible',
-      'KoreanBJ.club 录播': 'Grabaciones de KoreanBJ.club', '热门': 'Popular', '最新': 'Más recientes',
-      '录播请求失败': 'Error al solicitar la grabación', '录播数据无效': 'Datos de grabación no válidos', '录播不存在': 'Grabación no encontrada',
-    },
-    ru: {
-      '韩国主播录播，支持热门、分页、搜索与原生播放': 'Записи корейских авторов: популярное, страницы, поиск и встроенное воспроизведение', '录播暂无可用播放地址': 'Нет доступной записи для воспроизведения',
-      'KoreanBJ.club 录播': 'Записи KoreanBJ.club', '热门': 'Популярные', '最新': 'Новые',
-      '录播请求失败': 'Ошибка запроса записи', '录播数据无效': 'Некорректные данные записи', '录播不存在': 'Запись не найдена',
-    },
-    ar: {
-      '韩国主播录播，支持热门、分页、搜索与原生播放': 'تسجيلات منشئي المحتوى الكوريين مع قوائم شائعة وصفحات وبحث وتشغيل أصلي', '录播暂无可用播放地址': 'لا يوجد تسجيل متاح للتشغيل',
-      'KoreanBJ.club 录播': 'تسجيلات KoreanBJ.club', '热门': 'الأكثر شعبية', '最新': 'الأحدث',
-      '录播请求失败': 'فشل طلب التسجيل', '录播数据无效': 'بيانات التسجيل غير صالحة', '录播不存在': 'التسجيل غير موجود',
-    },
-  },
-  key: 'koreanbj_recording', name: 'KoreanBJ.club 录播', version: '0.0.11', minAppVersion: '0.13.6', type: 'video', category: 'recording',
-  color: '#8d2738', description: '韩国主播录播，支持热门、分页、搜索与原生播放', language: 'ko',
+  key: 'koreanbj_recording', name: 'KoreanBJ.club Recordings', version: '0.0.12', minAppVersion: '0.13.6', type: 'video', category: 'recording',
+  color: '#8d2738', description: 'Korean creator recordings with popular feeds, pagination, search and native playback', language: 'ko',
   homepage: 'https://ww1.koreanbj.club/', domains: ['koreanbj.club'],
   network: {mode: 'auto', vpnHint: true},
   media: {mode: 'native', scope: 'session', origin: 'https://ww1.koreanbj.club',
@@ -46,13 +9,13 @@ Park.register({
   idPattern: '^[A-Za-z0-9%._~-]{1,220}$',
   linkPatterns: ['koreanbj\\.club/video/([^/?#]+)'],
   defaultFeed: 'popular', feeds: [
-    {key: 'popular', label: '热门'},
-    {key: 'latest', label: '最新'},
+    {key: 'popular', label: 'Popular'},
+    {key: 'latest', label: 'Latest'},
   ],
   BASE: 'https://ww1.koreanbj.club',
   validId(value) {
     const id = String(value || '');
-    if (!/^[A-Za-z0-9%._~-]{1,220}$/.test(id)) throw Park.error('NOT_FOUND', '录播不存在');
+    if (!/^[A-Za-z0-9%._~-]{1,220}$/.test(id)) throw Park.error('NOT_FOUND', 'Recording not found');
     return id;
   },
   safeSiteUrl(value) {
@@ -65,8 +28,8 @@ Park.register({
   },
   async text(path) {
     const response = await this.http.get(this.BASE + path, {timeout: 20000, document: true});
-    if (!response.ok) throw Park.error('HTTP', '录播请求失败', {status: response.status});
-    if (!response.body || response.body.length > 4 * 1024 * 1024) throw Park.error('PARSE', '录播数据无效');
+    if (!response.ok) throw Park.error('HTTP', 'Recording request failed', {status: response.status});
+    if (!response.body || response.body.length > 4 * 1024 * 1024) throw Park.error('PARSE', 'Invalid recording data');
     return response.body;
   },
   document(html) { return Park.html.parse(html); },
@@ -99,34 +62,34 @@ Park.register({
     const items = [...doc.querySelectorAll('article.loop-video')].map(article => this.card(article)).filter(Boolean);
     const sitePage = doc.querySelector('#searchform, .videos-list, article.loop-video') &&
       /korean\s*bj/i.test(String(doc.querySelector('title')?.textContent || ''));
-    if (!sitePage || (!items.length && page === 1)) throw Park.error('PARSE', '录播数据无效');
+    if (!sitePage || (!items.length && page === 1)) throw Park.error('PARSE', 'Invalid recording data');
     const hasNext = !!doc.querySelector('link[rel="next"], .pagination a.next, a.next.page-numbers');
     return {items, page, hasNext: hasNext && items.length > 0};
   },
   async feed(key, req = {}) {
-    if (!this.feeds.some(feed => feed.key === key)) throw Park.error('CONFIG', '录播数据无效');
+    if (!this.feeds.some(feed => feed.key === key)) throw Park.error('CONFIG', 'Invalid recording data');
     const page = Math.max(1, Math.floor(Number(req.page) || 1));
     const path = key === 'popular' ? '/?filter=most-viewed' : '/?filter=latest';
     return this.list(path, page);
   },
-  searchFilters: [{key: 'sort', label: '排序', default: 'latest', values: [{value: 'latest', label: '最新'}, {value: 'most-viewed', label: '最多观看'}, {value: 'longest', label: '时长'}]}],
+  searchFilters: [{key: 'sort', label: 'Sort', default: 'latest', values: [{value: 'latest', label: 'Latest'}, {value: 'most-viewed', label: 'Most viewed'}, {value: 'longest', label: 'Duration'}]}],
   async search(req = {}) {
     const keyword = String(req.keyword || '').trim().slice(0, 80);
     if (!keyword) return {items: [], page: 1, hasNext: false};
     const page = Math.max(1, Math.floor(Number(req.page) || 1));
     const sort = String(req.filters?.sort || 'latest');
-    if (!["latest", "most-viewed", "longest"].includes(sort)) throw Park.error('CONFIG', '筛选参数无效');
+    if (!["latest", "most-viewed", "longest"].includes(sort)) throw Park.error('CONFIG', 'Invalid filter parameters');
     const params = new URLSearchParams({s: keyword, filter: sort});
     if (page > 1) params.set('paged', String(page));
     return this.list('/?' + params.toString(), page);
   },
   async comments(value, req = {}) {
     const id = this.validId(value), page = Math.max(1, Math.floor(Number(req.page) || 1));
-    if (req.sort && req.sort !== 'default') throw Park.error('UNSUPPORTED', '评论暂不支持此操作');
+    if (req.sort && req.sort !== 'default') throw Park.error('UNSUPPORTED', 'This comment operation is unavailable');
     if (page > 1) return {items: [], page, hasNext: false};
     const url = this.BASE + '/video/' + id + '/', doc = this.document(await this.text('/video/' + id + '/'));
     const area = doc.querySelector('#comments');
-    if (!area) throw Park.error('PARSE', '评论数据无效');
+    if (!area) throw Park.error('PARSE', 'Invalid comment data');
     const items = [], map = new Map();
     for (const row of area.querySelectorAll('li.comment[id]')) {
       // Take only the current article; do not read li.textContent, which includes children.
@@ -140,7 +103,7 @@ Park.register({
     }
     for (const item of map.values()) { const parent = map.get(item.parentId); if (parent) parent.replies.push(item); else items.push(item); }
     for (const item of map.values()) {item.replyCount = item.replies.length; item.repliesAvailable = item.replies.length > 0;}
-    if (!items.length) throw Park.error('PARSE', '评论数据无效');
+    if (!items.length) throw Park.error('PARSE', 'Invalid comment data');
     return {items: req.parentId ? map.get(String(req.parentId))?.replies || [] : items, page, hasNext: false};
   },
   async detail(value, preview) {
@@ -149,7 +112,7 @@ Park.register({
     const doc = this.document(await this.text('/video/' + id + '/'));
     const title = String(doc.querySelector('h1')?.textContent || preview?.title || '').trim();
     let cover = this.safeSiteUrl(doc.querySelector('meta[property="og:image"]')?.getAttribute('content') || preview?.cover);
-    if (!title || !cover) throw Park.error('NOT_FOUND', '录播不存在');
+    if (!title || !cover) throw Park.error('NOT_FOUND', 'Recording not found');
     const duration = String(doc.querySelector('[itemprop="duration"]')?.getAttribute('content') || preview?.duration || '').trim();
     const tags = [...doc.querySelectorAll('.tags-list a')]
       .map(node => String(node.textContent || '').trim()).filter(Boolean)
@@ -157,13 +120,13 @@ Park.register({
     return {
       id, title, url, cover: cover.href, coverAspect: 16 / 9, mediaKind: 'video', chapters: null,
       ...(duration ? {duration} : {}),
-      ...(tags.length ? {tags: [{namespace: 'tag', label: '标签', tags}]} : {}),
+      ...(tags.length ? {tags: [{namespace: 'tag', label: 'Tags', tags}]} : {}),
     };
   },
   async webVideo(value) {
     const id = this.validId(value);
     const url = new URL('/video/' + id + '/', this.BASE);
-    if (url.pathname !== '/video/' + id + '/') throw Park.error('NOT_FOUND', '录播不存在');
+    if (url.pathname !== '/video/' + id + '/') throw Park.error('NOT_FOUND', 'Recording not found');
     return {url: url.href, frameDomains: ['io12379storege.xyz']};
   },
   async videos(value) {
@@ -176,7 +139,7 @@ Park.register({
       try { media = new URL(source.getAttribute('src')); } catch (_) { continue; }
       if (media.protocol === 'https:' && !media.username && !media.password && !media.port && !media.hash &&
           Park.url.parse(media.href, detailUrl, [media.hostname]) && /^\/videos\/[0-9]+\.mp4$/i.test(media.pathname)) {
-        return [{url: media.href, format: 'mp4', label: '原画', preferred: true, headers: {Referer: detailUrl}}];
+        return [{url: media.href, format: 'mp4', label: 'Original quality', preferred: true, headers: {Referer: detailUrl}}];
       }
     }
     let embed;
@@ -203,13 +166,13 @@ Park.register({
       }
     }
     if (!embed) {
-      throw Park.error('UNSUPPORTED', '录播暂无可用播放地址');
+      throw Park.error('UNSUPPORTED', 'No playable recording is available');
     }
     const response = await this.http.get(embed.href, {timeout: 20000, headers: {
       'User-Agent': 'Mozilla/5.0', Referer: detailUrl,
     }});
     if (!response.ok || !response.body || response.body.length > 1024 * 1024) {
-      throw Park.error('HTTP', '录播请求失败', {status: response.status});
+      throw Park.error('HTTP', 'Recording request failed', {status: response.status});
     }
     const player = this.document(response.body);
     if (embed.hostname === 'io12379storege.xyz') {
@@ -223,37 +186,37 @@ Park.register({
         const shifted = Array.from(atob(encoded), char =>
           String.fromCharCode(char.charCodeAt(0) - 3)).reverse().join('');
         config = JSON.parse(atob(shifted));
-      } catch (_) { throw Park.error('PARSE', '录播数据无效'); }
+      } catch (_) { throw Park.error('PARSE', 'Invalid recording data'); }
       let media;
-      try { media = new URL(config.source); } catch (_) { throw Park.error('PARSE', '录播数据无效'); }
+      try { media = new URL(config.source); } catch (_) { throw Park.error('PARSE', 'Invalid recording data'); }
       if (media.protocol !== 'https:' || media.username || media.password || media.port || media.hash ||
           !Park.url.parse(media.href, embed.href, [media.hostname]) || !/\.m3u8$/i.test(media.pathname)) {
-        throw Park.error('UNSUPPORTED', '录播暂无可用播放地址');
+        throw Park.error('UNSUPPORTED', 'No playable recording is available');
       }
-      return [{url: media.href, format: 'hls', label: '原画', preferred: true,
+      return [{url: media.href, format: 'hls', label: 'Original quality', preferred: true,
         headers: {Referer: embed.href}}];
     }
     const scripts = [...player.querySelectorAll('script:not([src])')]
       .map(node => String(node.textContent || ''))
       .filter(script => /jwplayer\s*\(\s*["']player["']\s*\)\s*\.\s*setup\s*\(/.test(script)).join('\n');
     const fileMatch = scripts.match(/\bfile\s*:\s*["']((?:https?:\\?\/\\?\/)[^"']+)["']/i);
-    if (!fileMatch) throw Park.error('UNSUPPORTED', '录播暂无可用播放地址');
+    if (!fileMatch) throw Park.error('UNSUPPORTED', 'No playable recording is available');
     const mediaText = fileMatch[1].replace(/\\\//g, '/');
     let media;
-    try { media = new URL(mediaText); } catch (_) { throw Park.error('PARSE', '录播数据无效'); }
+    try { media = new URL(mediaText); } catch (_) { throw Park.error('PARSE', 'Invalid recording data'); }
     if (media.protocol !== 'https:' || media.username || media.password || media.port || media.hash) {
-      throw Park.error('UNSUPPORTED', '录播暂无可用播放地址');
+      throw Park.error('UNSUPPORTED', 'No playable recording is available');
     }
     // Direct-link and manifest CDNs change hosts, so authorize per session and identify them by path only.
     if (/^\/self\/data\/[A-Za-z0-9_-]+\.mp4$/i.test(media.pathname)) {
-      return [{url: media.href, format: 'mp4', label: '原画', preferred: true,
+      return [{url: media.href, format: 'mp4', label: 'Original quality', preferred: true,
         headers: {Referer: detailUrl}}];
     }
     if (!/\.(?:m3u8|txt)$/i.test(media.pathname)) {
-      throw Park.error('UNSUPPORTED', '录播暂无可用播放地址');
+      throw Park.error('UNSUPPORTED', 'No playable recording is available');
     }
     // CDN hosts rotate; the manifest and TS segments with disguised extensions are authorized for this session only, without widening the site's cookie permissions.
-    return [{url: media.href, format: 'hls', label: '原画', preferred: true,
+    return [{url: media.href, format: 'hls', label: 'Original quality', preferred: true,
       headers: {Referer: detailUrl}}];
   },
 });

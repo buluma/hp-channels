@@ -8,7 +8,7 @@
 
   function identity(value) {
     const match = /^(?:(character|lorebook):)?([A-Fa-f0-9-]{16,100})$/.exec(String(value || ''));
-    if (!match || !idPattern.test(match[2])) throw Park.error('NOT_FOUND', '内容不存在');
+    if (!match || !idPattern.test(match[2])) throw Park.error('NOT_FOUND', 'Content not found');
     return {kind: match[1] || 'character', id: match[2].toLowerCase()};
   }
 
@@ -97,7 +97,7 @@
   async function html(source, url) {
     const response = await source.http.get(url);
     source.http.ensureOk(response);
-    if (response.body.length > 6 * 1024 * 1024) throw Park.error('PARSE', '站点返回了无效结果');
+    if (response.body.length > 6 * 1024 * 1024) throw Park.error('PARSE', 'The site returned an invalid result');
     return {doc: Park.html.parse(response.body), body: response.body};
   }
 
@@ -113,7 +113,7 @@
 
   async function list(source, keyword, kind, page, includeNsfw = source.config?.nsfw === true) {
     if (!Number.isInteger(page) || page < 1 || page > 1) {
-      throw Park.error('UNSUPPORTED', '该站点只公开第一页搜索结果');
+      throw Park.error('UNSUPPORTED', 'This site only shows the first page of search results');
     }
     const url = searchUrl(keyword, kind, includeNsfw);
     const {doc, body} = await html(source, url.href);
@@ -126,7 +126,7 @@
       items.push(item);
     }
     if (!items.length && body.length > 10000) {
-      throw Park.error('PARSE', '站点返回了无效结果');
+      throw Park.error('PARSE', 'The site returned an invalid result');
     }
     return {items, page: 1, hasNext: false};
   }
@@ -140,7 +140,7 @@
       String(heading.getAttribute('class') || '').includes('font-semibold'),
     ) || headings[1] || headings[0];
     const title = Park.html.text(titleHeading);
-    if (!title || title === 'RisuRealm') throw Park.error('PARSE', '站点返回了无效结果');
+    if (!title || title === 'RisuRealm') throw Park.error('PARSE', 'The site returned an invalid result');
     const tags = tagsOf(doc);
     const body = Park.html.text(doc);
     const coverCandidate = [...doc.querySelectorAll('img')]
@@ -173,51 +173,14 @@
   }
 
   function jsonDownload(text) {
-    if (text.length > 12 * 1024 * 1024) throw Park.error('PARSE', '酒馆资源过大');
-    try { return JSON.parse(text); } catch (_) { throw Park.error('PARSE', '酒馆资源格式无效'); }
+    if (text.length > 12 * 1024 * 1024) throw Park.error('PARSE', 'Tavern resource is too large');
+    try { return JSON.parse(text); } catch (_) { throw Park.error('PARSE', 'Invalid tavern resource'); }
   }
 
   Park.register({
-    i18n: {
-      'zh-Hant': {
-        '匿名角色卡与世界书': '匿名角色卡與世界書',
-        '支持官方搜索语法和 NSFW 筛选，保留原站成人标记': '支援官方搜尋語法和 NSFW 篩選，保留原站成人標記', '显示 NSFW 内容': '顯示 NSFW 內容',
-        '角色卡': '角色卡', '世界书': '世界書', '类型': '類型', '全部': '全部', '推荐': '推薦', '最新': '最新',
-      },
-      ja: {
-        '匿名角色卡与世界书': '匿名のキャラクターカードと世界設定集',
-        '支持官方搜索语法和 NSFW 筛选，保留原站成人标记': '公式検索構文と NSFW フィルターに対応し、原サイトの成人表示を保持します', '显示 NSFW 内容': 'NSFW コンテンツを表示',
-        '角色卡': 'キャラクターカード', '世界书': '世界設定集', '类型': '種類', '全部': 'すべて', '推荐': 'おすすめ', '最新': '最新',
-      },
-      ko: {
-        '匿名角色卡与世界书': '익명 캐릭터 카드와 세계관 설정집',
-        '支持官方搜索语法和 NSFW 筛选，保留原站成人标记': '공식 검색 문법과 NSFW 필터를 지원하며 원 사이트의 성인 표시를 유지합니다', '显示 NSFW 内容': 'NSFW 콘텐츠 표시',
-        '角色卡': '캐릭터 카드', '世界书': '세계관 설정집', '类型': '유형', '全部': '전체', '推荐': '추천', '最新': '최신',
-      },
-      en: {
-        '匿名角色卡与世界书': 'Anonymous character cards and lorebooks',
-        '支持官方搜索语法和 NSFW 筛选，保留原站成人标记': 'Uses the documented search syntax and an NSFW filter while preserving original adult markers', '显示 NSFW 内容': 'Show NSFW content',
-        '角色卡': 'Character cards', '世界书': 'Lorebooks', '类型': 'Type', '全部': 'All', '推荐': 'Recommended', '最新': 'Latest',
-      },
-      es: {
-        '匿名角色卡与世界书': 'Tarjetas y libros de mundo anónimos',
-        '支持官方搜索语法和 NSFW 筛选，保留原站成人标记': 'Usa la sintaxis de búsqueda documentada y un filtro NSFW, conservando las marcas de adultos originales', '显示 NSFW 内容': 'Mostrar contenido NSFW',
-        '角色卡': 'Tarjetas', '世界书': 'Libros de mundo', '类型': 'Tipo', '全部': 'Todos', '推荐': 'Recomendado', '最新': 'Último',
-      },
-      ru: {
-        '匿名角色卡与世界书': 'Анонимные карточки персонажей и книги мира',
-        '支持官方搜索语法和 NSFW 筛选，保留原站成人标记': 'Поддерживает документированный синтаксис поиска и фильтр NSFW, сохраняя исходные отметки для взрослых', '显示 NSFW 内容': 'Показывать контент NSFW',
-        '角色卡': 'Карточки персонажей', '世界书': 'Книги мира', '类型': 'Тип', '全部': 'Все', '推荐': 'Рекомендуемое', '最新': 'Новое',
-      },
-      ar: {
-        '匿名角色卡与世界书': 'بطاقات شخصيات وكتب عالم مجهولة',
-        '支持官方搜索语法和 NSFW 筛选，保留原站成人标记': 'يستخدم صيغة البحث الموثقة ومرشح NSFW مع الحفاظ على علامات المحتوى الأصلي للبالغين', '显示 NSFW 内容': 'إظهار محتوى NSFW',
-        '角色卡': 'بطاقات الشخصيات', '世界书': 'كتب العالم', '类型': 'النوع', '全部': 'الكل', '推荐': 'موصى به', '最新': 'الأحدث',
-      },
-    },
     key: 'risu_realm',
     name: 'RisuRealm',
-    version: '0.0.8',
+    version: '0.0.9',
     minAppVersion: '0.14.0',
     type: 'tavern',
     category: 'tavern',
@@ -228,19 +191,19 @@
     network: {mode: 'auto', origin: SITE, vpnHint: true},
     linkPatterns: ['realm\\.risuai\\.net/character/([A-Fa-f0-9-]{16,100})'],
     idPattern: '^(?:(?:character|lorebook):)?[A-Fa-f0-9-]{16,100}$',
-    description: '匿名角色卡与世界书',
-    searchHint: '支持官方搜索语法和 NSFW 筛选，保留原站成人标记',
-    settings: [{key: 'nsfw', label: '显示 NSFW 内容', type: 'switch', default: true}],
+    description: 'Anonymous character cards and lorebooks',
+    searchHint: 'Uses the documented search syntax and an NSFW filter while preserving original adult markers',
+    settings: [{key: 'nsfw', label: 'Show NSFW content', type: 'switch', default: true}],
     defaultFeed: 'characters',
     feeds: [
-      {key: 'characters', label: '角色卡'},
-      {key: 'lorebooks', label: '世界书'},
+      {key: 'characters', label: 'Character cards'},
+      {key: 'lorebooks', label: 'Lorebooks'},
     ],
     searchFilters: [
-      {key: 'kind', label: '类型', default: 'character', values: [
-        {value: 'character', label: '角色卡'},
-        {value: 'lorebook', label: '世界书'},
-        {value: 'all', label: '全部'},
+      {key: 'kind', label: 'Type', default: 'character', values: [
+        {value: 'character', label: 'Character cards'},
+        {value: 'lorebook', label: 'Lorebooks'},
+        {value: 'all', label: 'All'},
       ]},
     ],
     async feed(key, {page = 1} = {}) {
@@ -248,7 +211,7 @@
     },
     async search({keyword = '', page = 1, filters = {}} = {}) {
       const kind = filters.kind === 'lorebook' || filters.kind === 'all' ? filters.kind : 'character';
-      if (String(keyword).length > 200) throw Park.error('CONFIG', '访问受限');
+      if (String(keyword).length > 200) throw Park.error('CONFIG', 'Access restricted');
       return list(this, String(keyword).trim(), kind, page);
     },
     async detail(id) {
@@ -272,14 +235,14 @@
         }
         const data = jsonDownload(this.http.ensureOk(response).body);
         if (!data || typeof data !== 'object' || !data.data || typeof data.data.name !== 'string') {
-          throw Park.error('PARSE', '酒馆资源格式无效');
+          throw Park.error('PARSE', 'Invalid tavern resource');
         }
         return {kind: 'character', format: 'json', data};
       }
       const data = jsonDownload(await this.http.text(downloadUrl('module-v1', entry.id)));
       const book = data && data.data && data.data.character_book;
       if (!book || !Array.isArray(book.entries) || !book.entries.length) {
-        throw Park.error('PARSE', '酒馆资源格式无效');
+        throw Park.error('PARSE', 'Invalid tavern resource');
       }
       return {kind: 'lorebook', format: 'json', data: {...data, entries: book.entries}};
     },

@@ -2,7 +2,7 @@
   'use strict';
   const HOME='https://www.reddit.com';
   const API=HOME;
-  const FAIL='Reddit 接口已变化，请稍后重试';
+  const FAIL='The Reddit interface has changed. Try again later.';
   let embeddedToken, embeddedAuth;
   function redgifsId(value){
     const url=Park.url.parse(value,HOME,['redgifs.com']);
@@ -25,7 +25,7 @@
     if(!r.ok)throw Park.error('HTTP',FAIL,{status:r.status});
     const urls=r.json()?.gif?.urls;
     const media=Park.url.parse(urls?.hd||urls?.sd,HOME,['redgifs.com']);
-    if(!media)throw Park.error('UNSUPPORTED','此影片暂无可用播放地址');
+    if(!media)throw Park.error('UNSUPPORTED','No playable URL is available for this video');
     return [{url:media.href,format:'mp4',preferred:true,headers:{Referer:'https://www.redgifs.com/'}}];
   }
   const banned=new Set(['about','account','admin','api','comments','login','message','mod','prefs','search','settings','submit','user','users']);
@@ -33,19 +33,19 @@
     let s=String(input||'').trim();
     if(/^https?:\/\//i.test(s)){
       const u=new URL(s);
-      if(u.protocol!=='https:'||!['reddit.com','www.reddit.com','old.reddit.com'].includes(u.hostname)||u.username||u.password)throw Park.error('CONFIG','订阅目标无效');
-      const p=u.pathname.split('/').filter(Boolean); if(p[0]?.toLowerCase()!=='r'||p.length!==2)throw Park.error('CONFIG','订阅目标无效'); s=p[1];
+      if(u.protocol!=='https:'||!['reddit.com','www.reddit.com','old.reddit.com'].includes(u.hostname)||u.username||u.password)throw Park.error('CONFIG','Invalid subscription target');
+      const p=u.pathname.split('/').filter(Boolean); if(p[0]?.toLowerCase()!=='r'||p.length!==2)throw Park.error('CONFIG','Invalid subscription target'); s=p[1];
     }
     s=s.replace(/^r\//i,'').replace(/^u\//i,'').trim();
-    if(!/^[A-Za-z0-9][A-Za-z0-9_-]{2,20}$/.test(s)||banned.has(s.toLowerCase()))throw Park.error('CONFIG','订阅目标无效');
+    if(!/^[A-Za-z0-9][A-Za-z0-9_-]{2,20}$/.test(s)||banned.has(s.toLowerCase()))throw Park.error('CONFIG','Invalid subscription target');
     return {id:s.toLowerCase(),label:'r/'+s};
   }
-  function logged(source){if(!source.store.get('account'))throw Park.error('LOGIN_REQUIRED','请先登录 Reddit');}
+  function logged(source){if(!source.store.get('account'))throw Park.error('LOGIN_REQUIRED','Sign in to Reddit first');}
   async function json(source,path,options={}){
     const r=await source.http.get(API+path,{headers:{Accept:'application/json',...options.headers},params:options.params});
-    if(r.status===401){source.store.set('account',null);throw Park.error('LOGIN_REQUIRED','Reddit 登录信息无效，请重新登录');}
-    if(r.status===403)throw Park.error('BLOCKED','访问受限，请在原站检查权限或手动关注、加入');
-    if(r.status===429)throw Park.error('BLOCKED','请求过于频繁，请稍后重试');
+    if(r.status===401){source.store.set('account',null);throw Park.error('LOGIN_REQUIRED','Your Reddit sign-in is no longer valid. Sign in again.');}
+    if(r.status===403)throw Park.error('BLOCKED','Access restricted. Check your permissions on the site, or follow or join there.');
+    if(r.status===429)throw Park.error('BLOCKED','Too many requests. Try again later.');
     if(!r.ok)throw Park.error('HTTP',FAIL,{status:r.status});
     try{return r.json();}catch{throw Park.error('PARSE',FAIL);}
   }
@@ -53,11 +53,11 @@
   async function me(source){const d=await json(source,'/api/me.json');return d?.data?.name?d.data:null;}
   async function post(source,path,form){
     const account=await me(source);
-    if(!account?.modhash)throw Park.error('LOGIN_REQUIRED','Reddit 登录信息无效，请重新登录');
+    if(!account?.modhash)throw Park.error('LOGIN_REQUIRED','Your Reddit sign-in is no longer valid. Sign in again.');
     const r=await source.http.post(API+path,{form:{...form,uh:account.modhash},headers:{Accept:'application/json','X-Modhash':account.modhash}});
-    if(r.status===401){source.store.set('account',null);throw Park.error('LOGIN_REQUIRED','Reddit 登录信息无效，请重新登录');}
-    if(r.status===403)throw Park.error('BLOCKED','访问受限，请在原站检查权限或手动关注、加入');
-    if(!r.ok)throw Park.error('AUTH','Reddit 操作未成功，请重试');
+    if(r.status===401){source.store.set('account',null);throw Park.error('LOGIN_REQUIRED','Your Reddit sign-in is no longer valid. Sign in again.');}
+    if(r.status===403)throw Park.error('BLOCKED','Access restricted. Check your permissions on the site, or follow or join there.');
+    if(!r.ok)throw Park.error('AUTH','The Reddit action failed. Try again.');
     return r;
   }
   function media(item, depth=0){
@@ -140,12 +140,12 @@
     let path='/r/'+target.id+'/';
     if(options.cursor){
       const next=Park.url.parse(options.cursor,HOME,['reddit.com']);
-      if(!next)throw Park.error('CONFIG','Reddit 分页数据无效');
+      if(!next)throw Park.error('CONFIG','Invalid Reddit pagination data');
       path=next.pathname+next.search;
     }
     const r=await source.http.get(HOME+path,{mode:'browser'});
-    if(r.status===401)throw Park.error('LOGIN_REQUIRED','请先登录 Reddit');
-    if(r.status===403||r.status===429)throw Park.error('BLOCKED','访问受限，请在原站检查权限或手动关注、加入');
+    if(r.status===401)throw Park.error('LOGIN_REQUIRED','Sign in to Reddit first');
+    if(r.status===403||r.status===429)throw Park.error('BLOCKED','Access restricted. Check your permissions on the site, or follow or join there.');
     if(!r.ok)throw Park.error('HTTP',FAIL,{status:r.status});
     const page=communityPage(r.body,target);
     if(page.cursor===options.cursor)return {...page,cursor:null,hasNext:false};
@@ -157,7 +157,7 @@
   function commentChildren(node) {
     const value = node?.data?.replies;
     if (!value) return [];
-    if (!Array.isArray(value.data?.children)) throw Park.error('PARSE', '评论数据无效');
+    if (!Array.isArray(value.data?.children)) throw Park.error('PARSE', 'Invalid comment data');
     return value.data.children;
   }
   function commentCount(nodes) {
@@ -169,7 +169,7 @@
     if (node.kind !== 't1') return null;
     const row = node.data;
     if (!row || !commentId.test(row.id) || row.link_id !== 't3_' + workId ||
-        !/^t[13]_[a-z0-9]{1,32}$/.test(row.parent_id || '')) throw Park.error('PARSE', '评论数据无效');
+        !/^t[13]_[a-z0-9]{1,32}$/.test(row.parent_id || '')) throw Park.error('PARSE', 'Invalid comment data');
     const children = commentChildren(node), name = String(row.author || '');
     const replies = depth < 3 ? children.map(child => commentItem(child, workId, depth + 1)).filter(Boolean) : [];
     return {id: row.id, parentId: row.parent_id.startsWith('t1_') ? row.parent_id.slice(3) : undefined,
@@ -187,7 +187,7 @@
     const value = await json(source, '/comments/' + id + '.json', {params: {
       raw_json: 1, sort: 'confidence', limit, depth: 4, ...(focus ? {comment: focus, context: 0} : {})}});
     if (value?.[0]?.data?.children?.[0]?.data?.id !== id || !Array.isArray(value?.[1]?.data?.children)) {
-      throw Park.error('PARSE', '评论数据无效');
+      throw Park.error('PARSE', 'Invalid comment data');
     }
     return {nodes: value[1].data.children, total: value[0].data.children[0].data.num_comments};
   }
@@ -202,7 +202,7 @@
         if(id&&!seen.has(id)){seen.add(id);targets.push({id,label:'r/'+name,kind:'community'});}
       }
       after=d?.data?.after||null;
-      if(after){if(cursors.has(after))throw Park.error('PARSE','Reddit 分页数据无效');cursors.add(after);}
+      if(after){if(cursors.has(after))throw Park.error('PARSE','Invalid Reddit pagination data');cursors.add(after);}
     }while(after);
     return targets;
   }
@@ -219,26 +219,25 @@
     return {targets,queryApplied:!!query,cursor,hasNext:!!cursor&&cursor!==options.cursor};
   }
   Park.register({
-    i18n:{'zh-Hant':{"红迪":"Reddit",'请先登录 Reddit':'請先登入 Reddit','Reddit 登录信息无效，请重新登录':'Reddit 登入資訊無效，請重新登入','Reddit 推荐、社区浏览与已加入社区':'Reddit 推薦、社群瀏覽與已加入社群'},ja:{"红迪":"Reddit",'请先登录 Reddit':'Reddit にログインしてください'},ko:{"红迪":"레딧",'请先登录 Reddit':'Reddit에 로그인하세요'},en:{"红迪":"Reddit",'请先登录 Reddit':'Sign in to Reddit first'},es:{"红迪":"Reddit",'请先登录 Reddit':'Inicia sesión en Reddit primero'},ru:{"红迪":"Reddit",'请先登录 Reddit':'Сначала войдите в Reddit'},ar:{"红迪":"ريديت",'请先登录 Reddit':'سجّل الدخول إلى Reddit أولاً'}},
-    key:'reddit',name:'红迪',version: '0.0.18', minAppVersion: '0.13.6',postShortVideos:true,type:'comic',category:'other',homepage:HOME,domains:['reddit.com','www.reddit.com','old.reddit.com','accounts.reddit.com','oauth.reddit.com'],network:{vpnHint:true},media:{mode:'native',scope:'session',origin:HOME,referrerDomains:['redgifs.com']},description:'Reddit 推荐、社区浏览与已加入社区',idExample:'r/AskReddit',defaultFeed:'recommended',feeds:[{key:'recommended',label:'推荐'},{key:'popular',label:'热门'}],
+    key:'reddit',name:'Reddit',version: '0.0.19', minAppVersion: '0.13.6',postShortVideos:true,type:'comic',category:'other',homepage:HOME,domains:['reddit.com','www.reddit.com','old.reddit.com','accounts.reddit.com','oauth.reddit.com'],network:{vpnHint:true},media:{mode:'native',scope:'session',origin:HOME,referrerDomains:['redgifs.com']},description:'Reddit recommendations, community browsing and joined communities',idExample:'r/AskReddit',defaultFeed:'recommended',feeds:[{key:'recommended',label:'Recommended'},{key:'popular',label:'Popular'}],
     async comments(value, req = {}) {
       logged(this);
       const id = String(value), parent = req.parentId == null ? null : String(req.parentId);
       if (!commentId.test(id) || (parent && !commentId.test(parent)) ||
-          !['default', 'confidence'].includes(req.sort || 'default')) throw Park.error('CONFIG', '评论数据无效');
+          !['default', 'confidence'].includes(req.sort || 'default')) throw Park.error('CONFIG', 'Invalid comment data');
       const parentKey = parent ? 't1_' + parent : 't3_' + id;
       let nodes, pending, total, snapshotKey, offset = 0;
       if (req.cursor) {
         let cursor;
-        try { cursor = JSON.parse(String(req.cursor)); } catch { throw Park.error('CONFIG', '评论数据无效'); }
+        try { cursor = JSON.parse(String(req.cursor)); } catch { throw Park.error('CONFIG', 'Invalid comment data'); }
         if (String(req.cursor).length > 512 || cursor?.id !== id || cursor.parent !== parent ||
             typeof cursor.snapshot !== 'string' || !/^[a-z0-9]+-[a-z0-9]+$/.test(cursor.snapshot) ||
-            !Number.isSafeInteger(cursor.offset) || cursor.offset < 0) throw Park.error('CONFIG', '评论数据无效');
+            !Number.isSafeInteger(cursor.offset) || cursor.offset < 0) throw Park.error('CONFIG', 'Invalid comment data');
         const snapshot = commentSnapshots.get(cursor.snapshot);
         if (!snapshot || Date.now() - snapshot.time > 600000) {
           return {...await this.comments(value, {...req, cursor: null, page: 1}), reset: true, page: 1};
         }
-        if (snapshot.id !== id || snapshot.parent !== parent || cursor.offset > snapshot.pending.length) throw Park.error('CONFIG', '评论数据无效');
+        if (snapshot.id !== id || snapshot.parent !== parent || cursor.offset > snapshot.pending.length) throw Park.error('CONFIG', 'Invalid comment data');
         snapshotKey = cursor.snapshot;
         pending = snapshot.pending;
         offset = cursor.offset;
@@ -249,15 +248,15 @@
         for (const focus of batch) {
           const result = await commentThread(this, id, focus, 20);
           const node = result.nodes.find(item => item.kind === 't1' && item.data?.id === focus);
-          if (!node || node.data.parent_id !== parentKey) throw Park.error('PARSE', '评论数据无效');
+          if (!node || node.data.parent_id !== parentKey) throw Park.error('PARSE', 'Invalid comment data');
           nodes.push(node);
         }
       } else {
-        if (Number(req.page || 1) !== 1) throw Park.error('CONFIG', '评论数据无效');
+        if (Number(req.page || 1) !== 1) throw Park.error('CONFIG', 'Invalid comment data');
         const result = await commentThread(this, id, parent, 100);
         if (parent) {
           const node = result.nodes.find(item => item.kind === 't1' && item.data?.id === parent);
-          if (!node) throw Park.error('NOT_FOUND', '内容不存在或已被删除');
+          if (!node) throw Park.error('NOT_FOUND', "This content doesn't exist or was removed");
           nodes = commentChildren(node);
         } else { nodes = result.nodes; total = result.total; }
         pending = commentPending(nodes, parentKey);
@@ -276,24 +275,24 @@
       return {items, total: Number.isSafeInteger(total) && total >= 0 ? total : undefined,
         hasNext, cursor};
     },
-    async feed(key,req={}){logged(this);if(!['recommended','popular'].includes(key))throw Park.error('CONFIG','未知推荐列表');const path=key==='popular'?'/r/popular/hot.json':'/best.json';return listing(await json(this,path,{params:{limit:25,after:req.cursor||undefined}}),{id:'推荐'});},
-    searchFilters:[{key:'sort',label:'排序',type:'select',default:'relevance',values:[{value:'relevance',label:'相关度'},{value:'new',label:'最新'}]}],
-    async search(req={}){logged(this);const q=String(req.keyword||'').trim();if(!q)return {items:[],page:1,hasNext:false};return listing(await json(this,'/search.json',{params:{q,limit:25,after:req.cursor||undefined,sort:req.filters?.sort==='new'?'new':'relevance',restrict_sr:false}}),{id:'搜索'});},
-    async detail(id){logged(this);const d=await json(this,'/comments/'+encodeURIComponent(String(id))+'.json',{params:{limit:1}});const p=d?.[0]?.data?.children?.[0]?.data;const target=normalize(p?.subreddit_name_prefixed||'r/unknown');const w=work(p,target);if(!w)throw Park.error('NOT_FOUND','内容不存在或已被删除');return {...w,description:w.text,chapters:[]};},
+    async feed(key,req={}){logged(this);if(!['recommended','popular'].includes(key))throw Park.error('CONFIG','Unknown recommendation list');const path=key==='popular'?'/r/popular/hot.json':'/best.json';return listing(await json(this,path,{params:{limit:25,after:req.cursor||undefined}}),{id:'Recommended'});},
+    searchFilters:[{key:'sort',label:'Sort',type:'select',default:'relevance',values:[{value:'relevance',label:'Relevance'},{value:'new',label:'Latest'}]}],
+    async search(req={}){logged(this);const q=String(req.keyword||'').trim();if(!q)return {items:[],page:1,hasNext:false};return listing(await json(this,'/search.json',{params:{q,limit:25,after:req.cursor||undefined,sort:req.filters?.sort==='new'?'new':'relevance',restrict_sr:false}}),{id:'Search'});},
+    async detail(id){logged(this);const d=await json(this,'/comments/'+encodeURIComponent(String(id))+'.json',{params:{limit:1}});const p=d?.[0]?.data?.children?.[0]?.data;const target=normalize(p?.subreddit_name_prefixed||'r/unknown');const w=work(p,target);if(!w)throw Park.error('NOT_FOUND',"This content doesn't exist or was removed");return {...w,description:w.text,chapters:[]};},
     async chapter(id){const d=await this.detail(id);return {pages:d.media.filter(x=>x.type==='image').map(x=>({url:x.url}))};},
     async videos(id,episodeId){
       logged(this);
       if(episodeId&&episodeId!=='_'){
-        if(!/^redgifs:[a-z0-9]{4,80}$/.test(episodeId))throw Park.error('CONFIG','媒体数据无效');
+        if(!/^redgifs:[a-z0-9]{4,80}$/.test(episodeId))throw Park.error('CONFIG','Invalid media data');
         return redgifsVideo(this,episodeId.slice('redgifs:'.length));
       }
       const detail=await this.detail(id),video=detail.media.find(m=>m.type==='video');
       if(video?.episodeId)return this.videos(id,video.episodeId);
-      if(!video?.url)throw Park.error('UNSUPPORTED','此影片暂无可用播放地址');
+      if(!video?.url)throw Park.error('UNSUPPORTED','No playable URL is available for this video');
       return [{url:video.url,format:video.format||'mp4',preferred:true}];
     },
-    account:{type:'cookies',title:'登录 Reddit',hint:'请在 Reddit 页面完成登录；需允许第三方 OAuth 页面和回调。',loginUrl:HOME+'/login/',loginDomains:['reddit.com','www.reddit.com','old.reddit.com','accounts.reddit.com','oauth.reddit.com','accounts.google.com','appleid.apple.com','account.apple.com'],cookieUrl:HOME+'/',required:true,requiredCookies:['reddit_session'],fields:[{key:'reddit_session',label:'reddit_session',secret:true}],async login(values){await this.cookies.set(HOME+'/',{reddit_session:values.reddit_session});try{const d=await me(this);if(!d)throw Park.error('LOGIN_REQUIRED','Reddit 登录信息无效，请重新登录');this.store.set('account',{name:d.name});return {name:d.name};}catch(e){await this.cookies.clear(HOME+'/');throw e;}},async logout(){await this.cookies.clear(HOME+'/');this.store.set('account',null);},async status(){const cookies=await this.cookies.get(HOME+'/');if(!cookies.reddit_session){this.store.set('account',null);return {loggedIn:false};}const a=await me(this);this.store.set('account',a?{name:a.name}:null);return {loggedIn:!!a,name:a?.name||''};}},
-    subscription:{communities:true,hint:'可先订阅；匿名访问可能受限。需要关注时请到原站手动操作。',normalize,async targets(options={}){return options.mode==='page'?joinedPage(this,options):joined(this);},async resolve(input){const t=normalize(input);await communityPosts(this,t);return t;},async posts(input,options){return communityPosts(this,normalize(input),options);},async media(scope,options={}){
+    account:{type:'cookies',title:'Sign in to Reddit',hint:'Finish signing in on the Reddit page; third-party OAuth pages and callbacks must be allowed.',loginUrl:HOME+'/login/',loginDomains:['reddit.com','www.reddit.com','old.reddit.com','accounts.reddit.com','oauth.reddit.com','accounts.google.com','appleid.apple.com','account.apple.com'],cookieUrl:HOME+'/',required:true,requiredCookies:['reddit_session'],fields:[{key:'reddit_session',label:'reddit_session',secret:true}],async login(values){await this.cookies.set(HOME+'/',{reddit_session:values.reddit_session});try{const d=await me(this);if(!d)throw Park.error('LOGIN_REQUIRED','Your Reddit sign-in is no longer valid. Sign in again.');this.store.set('account',{name:d.name});return {name:d.name};}catch(e){await this.cookies.clear(HOME+'/');throw e;}},async logout(){await this.cookies.clear(HOME+'/');this.store.set('account',null);},async status(){const cookies=await this.cookies.get(HOME+'/');if(!cookies.reddit_session){this.store.set('account',null);return {loggedIn:false};}const a=await me(this);this.store.set('account',a?{name:a.name}:null);return {loggedIn:!!a,name:a?.name||''};}},
+    subscription:{communities:true,hint:'You can subscribe first; anonymous access may be limited. To follow, do it manually on the original site.',normalize,async targets(options={}){return options.mode==='page'?joinedPage(this,options):joined(this);},async resolve(input){const t=normalize(input);await communityPosts(this,t);return t;},async posts(input,options){return communityPosts(this,normalize(input),options);},async media(scope,options={}){
       const result=scope.search?await this.search({...options,...scope.search}):scope.target
         ?await this.subscription.posts.call(this,scope.target,options)
         :await this.feed(scope.feed,{...options,options:scope.options});
@@ -302,4 +301,4 @@
   });
 })();
 
-Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"posts","label":"频道或博主","hint":"用户名、频道名或主页链接"},{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"}],"searchFilters":{"sort":"new"}});
+Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"posts","label":"Channel or creator","hint":"Username, channel name or profile link"},{"key":"search","label":"Search keyword","hint":"Enter a work, author or topic keyword"},{"key":"filter","label":"Tag or author filter","hint":"Add from the detail page tag menu"}],"searchFilters":{"sort":"new"}});

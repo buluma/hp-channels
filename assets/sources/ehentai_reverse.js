@@ -6,57 +6,34 @@ const ehUrl = (value, base = 'https://e-hentai.org/', image = false) => {
 };
 
 Park.register({
-  i18n: {
-    "zh-Hant": {
-      "成人画廊图片反搜；返回匹配画廊与原站标签": "成人畫廊圖片反搜；傳回相符畫廊與原站標籤"
-    },
-    "ja": {
-      "成人画廊图片反搜；返回匹配画廊与原站标签": "成人向けギャラリーの逆検索。一致するギャラリーと元のタグを表示"
-    },
-    "ko": {
-      "成人画廊图片反搜；返回匹配画廊与原站标签": "성인 갤러리 이미지 역검색, 일치하는 갤러리와 원본 태그 표시"
-    },
-    "en": {
-      "成人画廊图片反搜；返回匹配画廊与原站标签": "Reverse search adult galleries with matching galleries and original tags"
-    },
-    "es": {
-      "成人画廊图片反搜；返回匹配画廊与原站标签": "Búsqueda inversa de galerías para adultos con coincidencias y etiquetas originales"
-    },
-    "ru": {
-      "成人画廊图片反搜；返回匹配画廊与原站标签": "Обратный поиск галерей для взрослых с исходными тегами"
-    },
-    "ar": {
-      "成人画廊图片反搜；返回匹配画廊与原站标签": "بحث عكسي في معارض البالغين مع المعارض المطابقة والوسوم الأصلية"
-    }
-  },
-  key: 'ehentai_reverse', name: 'E-Hentai', version: '0.0.6', minAppVersion: '0.9.2', apiVersion: 2,
+  key: 'ehentai_reverse', name: 'E-Hentai', version: '0.0.7', minAppVersion: '0.9.2', apiVersion: 2,
   type: 'comic', category: 'other', reverseSearchCategory: 'gallery',
   homepage: 'https://e-hentai.org/',
-  description: '成人画廊图片反搜；返回匹配画廊与原站标签',
+  description: 'Reverse search adult galleries with matching galleries and original tags',
   domains: ['e-hentai.org'], network: { vpnHint: true },
   parseResults(html) {
     const doc = Park.html.parse(html);
     if (/No hits found|No unfiltered results/i.test(html)) return [];
     const nodes = [...doc.querySelectorAll('.itg tr, .itg > .gl1t, .itg > .gl1e')], results = [];
-    if (!nodes.length) throw Park.error('PARSE', '反搜服务返回无效数据');
+    if (!nodes.length) throw Park.error('PARSE', 'Reverse search service returned invalid data');
     for (const node of nodes) {
       const titleNode = node.querySelector('.glink');
       const title = Park.html.text(titleNode);
       const linkNode = titleNode?.closest('a') || node.querySelector('a[href*="/g/"]');
       const url = ehUrl(Park.html.attr(linkNode, 'href'));
       if (!titleNode) continue;
-      if (!title || !/^https:\/\/e-hentai\.org\/g\/\d+\/[a-f0-9]+\/$/i.test(url)) throw Park.error('PARSE', '反搜服务返回无效数据');
+      if (!title || !/^https:\/\/e-hentai\.org\/g\/\d+\/[a-f0-9]+\/$/i.test(url)) throw Park.error('PARSE', 'Reverse search service returned invalid data');
       const image = node.querySelector('.glthumb img, .gl1e img, .gl3t img');
       const thumbnail = ehUrl(Park.html.attr(image, 'data-src') || Park.html.attr(image, 'src'), 'https://e-hentai.org/', true);
       const tags = [...node.querySelectorAll('.gt[title], .gtl[title]')].map(el => Park.html.attr(el, 'title')).filter(Boolean);
       results.push({ title, url, images: thumbnail ? [{ url: thumbnail }] : [], details: { title, tags, category: Park.html.text(node.querySelector('.cs, .cn')), date: Park.html.text(node.querySelector('[id^="posted"]')) } });
     }
-    if (!results.length) throw Park.error('PARSE', '反搜服务返回无效数据');
-    if (results.length > 1000) throw Park.error('PARSE', '反搜服务返回无效数据');
+    if (!results.length) throw Park.error('PARSE', 'Reverse search service returned invalid data');
+    if (results.length > 1000) throw Park.error('PARSE', 'Reverse search service returned invalid data');
     return results;
   },
   async reverseSearch(image) {
-    if (this._searching) throw Park.error('CONFIG', '反搜请求仍在处理中，请稍后重试');
+    if (this._searching) throw Park.error('CONFIG', 'A reverse search is still running. Try again shortly');
     this._searching = true;
     try {
       // The original site allows one search every three seconds; time from the end of the last response so consecutive uploads do not trigger empty responses.
@@ -76,9 +53,9 @@ Park.register({
     // The upload API does not keep the checked options in Location, so the results page must explicitly carry the verified similarity search parameters.
     if ([302, 303].includes(response.status)) {
       const location = ehUrl(response.headers.location);
-      if (!location) throw Park.error('PARSE', '反搜服务返回无效数据');
+      if (!location) throw Park.error('PARSE', 'Reverse search service returned invalid data');
       const url = new URL(location);
-      if (url.hostname !== 'e-hentai.org' || url.pathname !== '/' || !/^[a-f0-9]{40}$/i.test(url.searchParams.get('f_shash') || '')) throw Park.error('PARSE', '反搜服务返回无效数据');
+      if (url.hostname !== 'e-hentai.org' || url.pathname !== '/' || !/^[a-f0-9]{40}$/i.test(url.searchParams.get('f_shash') || '')) throw Park.error('PARSE', 'Reverse search service returned invalid data');
       url.searchParams.set('fs_similar', 'on');
       const result = await this.http.get(url.href, {timeout:90000});
       this.http.ensureOk(result);
@@ -90,7 +67,7 @@ Park.register({
         await new Promise(resolve => setTimeout(resolve, 4500));
         return this.searchImage(image, true);
       }
-      throw Park.error('HTTP', '请求过于频繁，请稍后重试', {status: 429});
+      throw Park.error('HTTP', 'Too many requests. Try again later.', {status: 429});
     }
     return this.parseResults(response.body);
   },

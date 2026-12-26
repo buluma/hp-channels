@@ -1,106 +1,6 @@
 Park.register({
-  i18n: {
-    "zh-Hant": {
-      "直播请求失败": "直播請求失敗",
-      "直播数据无效": "直播資料無效",
-      "未知直播列表": "未知直播列表",
-      "直播间不存在或已下线": "直播間不存在或已下線",
-      "直播间需要原站认证或订阅": "直播間需要原站認證或訂閱",
-      "直播间需要密码": "直播間需要密碼",
-      "直播间暂无可用播放地址": "直播間暫無可用播放位址",
-      "韩国性感舞蹈与比基尼直播，按原站标签筛选": "韓國性感舞蹈與比基尼直播，依原站標籤篩選",
-      "性感直播": "性感直播",
-      "性感舞蹈": "性感舞蹈",
-      "比基尼": "比基尼",
-      "直播内容不符合本站点范围": "直播內容不符合本站點範圍"
-    },
-    "ja": {
-      "直播请求失败": "ライブ配信の取得に失敗しました",
-      "直播数据无效": "ライブデータが無効です",
-      "未知直播列表": "不明なライブ一覧",
-      "直播间不存在或已下线": "ライブ配信が終了したか見つかりません",
-      "直播间需要原站认证或订阅": "この配信には元サイトでの認証または登録が必要です",
-      "直播间需要密码": "この配信にはパスワードが必要です",
-      "直播间暂无可用播放地址": "再生可能なライブ配信がありません",
-      "韩国性感舞蹈与比基尼直播，按原站标签筛选": "韓国のセクシーダンス・ビキニ配信。元サイトのタグで絞り込み",
-      "性感直播": "セクシー配信",
-      "性感舞蹈": "セクシーダンス",
-      "比基尼": "ビキニ",
-      "直播内容不符合本站点范围": "この配信はソースの対象外です"
-    },
-    "ko": {
-      "直播请求失败": "라이브 요청에 실패했습니다",
-      "直播数据无效": "라이브 데이터가 올바르지 않습니다",
-      "未知直播列表": "알 수 없는 라이브 목록",
-      "直播间不存在或已下线": "라이브 방송이 종료되었거나 없습니다",
-      "直播间需要原站认证或订阅": "원본 사이트의 인증 또는 구독이 필요한 방송입니다",
-      "直播间需要密码": "비밀번호가 필요한 방송입니다",
-      "直播间暂无可用播放地址": "재생 가능한 라이브 방송이 없습니다",
-      "韩国性感舞蹈与比基尼直播，按原站标签筛选": "원본 태그로 선별한 한국 섹시 댄스·비키니 방송",
-      "性感直播": "섹시 방송",
-      "性感舞蹈": "섹시 댄스",
-      "比基尼": "비키니",
-      "直播内容不符合本站点范围": "이 방송은 소스의 콘텐츠 범위에 맞지 않습니다"
-    },
-    "en": {
-      "直播请求失败": "Live request failed",
-      "直播数据无效": "Invalid live data",
-      "未知直播列表": "Unknown live feed",
-      "直播间不存在或已下线": "Live room is offline or unavailable",
-      "直播间需要原站认证或订阅": "This room requires verification or a subscription on the original site",
-      "直播间需要密码": "This room requires a password",
-      "直播间暂无可用播放地址": "No playable live stream is available",
-      "韩国性感舞蹈与比基尼直播，按原站标签筛选": "Korean sexy dance and bikini streams filtered by original tags",
-      "性感直播": "Sexy streams",
-      "性感舞蹈": "Sexy dance",
-      "比基尼": "Bikini",
-      "直播内容不符合本站点范围": "This stream is outside the source content scope"
-    },
-    "es": {
-      "直播请求失败": "Error al solicitar el directo",
-      "直播数据无效": "Datos de directo no válidos",
-      "未知直播列表": "Lista de directos desconocida",
-      "直播间不存在或已下线": "La sala no existe o está desconectada",
-      "直播间需要原站认证或订阅": "Esta sala requiere verificación o suscripción en el sitio original",
-      "直播间需要密码": "Esta sala requiere una contraseña",
-      "直播间暂无可用播放地址": "No hay una emisión reproducible disponible",
-      "韩国性感舞蹈与比基尼直播，按原站标签筛选": "Directos coreanos de baile sexy y bikini filtrados por etiquetas originales",
-      "性感直播": "Directos sensuales",
-      "性感舞蹈": "Baile sexy",
-      "比基尼": "Bikini",
-      "直播内容不符合本站点范围": "Este directo queda fuera del contenido de la fuente"
-    },
-    "ru": {
-      "直播请求失败": "Ошибка запроса эфира",
-      "直播数据无效": "Некорректные данные эфира",
-      "未知直播列表": "Неизвестный список эфиров",
-      "直播间不存在或已下线": "Эфир недоступен или завершён",
-      "直播间需要原站认证或订阅": "Для эфира нужна проверка или подписка на исходном сайте",
-      "直播间需要密码": "Для эфира нужен пароль",
-      "直播间暂无可用播放地址": "Нет доступного потока для воспроизведения",
-      "韩国性感舞蹈与比基尼直播，按原站标签筛选": "Корейские эфиры с соблазнительными танцами и бикини, отобранные по тегам",
-      "性感直播": "Соблазнительные эфиры",
-      "性感舞蹈": "Соблазнительные танцы",
-      "比基尼": "Бикини",
-      "直播内容不符合本站点范围": "Этот эфир не соответствует тематике источника"
-    },
-    "ar": {
-      "直播请求失败": "فشل طلب البث",
-      "直播数据无效": "بيانات البث غير صالحة",
-      "未知直播列表": "قائمة بث غير معروفة",
-      "直播间不存在或已下线": "غرفة البث غير متاحة أو غير متصلة",
-      "直播间需要原站认证或订阅": "تتطلب هذه الغرفة التحقق أو الاشتراك في الموقع الأصلي",
-      "直播间需要密码": "تتطلب هذه الغرفة كلمة مرور",
-      "直播间暂无可用播放地址": "لا يوجد بث متاح للتشغيل",
-      "韩国性感舞蹈与比基尼直播，按原站标签筛选": "بث كوري للرقص المثير والبيكيني حسب وسوم الموقع الأصلية",
-      "性感直播": "بث مثير",
-      "性感舞蹈": "رقص مثير",
-      "比基尼": "بيكيني",
-      "直播内容不符合本站点范围": "هذا البث خارج نطاق محتوى المصدر"
-    }
-  },
-  key: 'soop', name: 'SOOP', version: '0.0.12', minAppVersion: '0.9.2', type: 'video', category: 'live', language: 'ko',
-  color: '#0569FF', description: '韩国性感舞蹈与比基尼直播，按原站标签筛选',
+  key: 'soop', name: 'SOOP', version: '0.0.13', minAppVersion: '0.9.2', type: 'video', category: 'live', language: 'ko',
+  color: '#0569FF', description: 'Korean sexy dance and bikini streams filtered by original tags',
   homepage: 'https://www.sooplive.co.kr/', domains: ['sooplive.co.kr', 'sooplive.com'],
   network: {mode: 'auto', origin: 'https://play.sooplive.co.kr', vpnHint: true},
   chat: {domains: ['*.sooplive.com:8001', '*.sooplive.com:8041']},
@@ -110,21 +10,21 @@ Park.register({
   linkPatterns: ['play\\.sooplive\\.(?:co\\.kr|com)/([A-Za-z0-9_]{1,64}/[1-9]\\d{0,11})(?:[/?#]|$)'],
   defaultFeed: 'sexy',
   feeds: [
-    {key: 'sexy', label: '性感直播'}, {key: 'sexyDance', label: '性感舞蹈'},
-    {key: 'bikini', label: '比基尼'},
+    {key: 'sexy', label: 'Sexy streams'}, {key: 'sexyDance', label: 'Sexy dance'},
+    {key: 'bikini', label: 'Bikini'},
   ],
   BASE: 'https://live.sooplive.co.kr', PLAY: 'https://play.sooplive.co.kr/',
 
   validId(value) {
     const id = String(value || '');
-    if (!/^[A-Za-z0-9_]{1,64}\/[1-9]\d{0,11}$/.test(id)) throw Park.error('NOT_FOUND', '直播间不存在或已下线');
+    if (!/^[A-Za-z0-9_]{1,64}\/[1-9]\d{0,11}$/.test(id)) throw Park.error('NOT_FOUND', 'Live room is offline or unavailable');
     return id;
   },
   async json(url, options = {}, post = false) {
     const request = {...options, readOnly: true, headers: {Referer: this.PLAY, ...options.headers}, timeout: 15000};
     const r = post ? await this.http.post(url, request) : await this.http.get(url, request);
-    if (!r.ok) throw Park.error('HTTP', '直播请求失败', {status: r.status});
-    try { return r.json(); } catch (_) { throw Park.error('PARSE', '直播数据无效'); }
+    if (!r.ok) throw Park.error('HTTP', 'Live request failed', {status: r.status});
+    try { return r.json(); } catch (_) { throw Park.error('PARSE', 'Invalid live data'); }
   },
   cover(value) {
     // The live screenshot CDN changes hosts; only require a public HTTPS URL.
@@ -133,7 +33,7 @@ Park.register({
   tags(values) {
     const tags = (Array.isArray(values) ? values : []).filter(x => typeof x === 'string' && x.trim())
       .map(x => ({name: x.trim(), keyword: x.trim()}));
-    return tags.length ? [{namespace: 'tag', label: '标签', tags}] : [];
+    return tags.length ? [{namespace: 'tag', label: 'Tags', tags}] : [];
   },
   matchesFocus(row) {
     // The site's keyword search already selects the topic, so accept every room in the real-person webcam and music/dance categories. Requiring tag combinations as well left most pages empty (HP-167).
@@ -155,20 +55,20 @@ Park.register({
     return row.is_password !== 'Y' && !(Number(row.subscription_only) > 0) && !(Number(row.broad_grade) > 0);
   },
   list(rows, page, hasNext) {
-    if (!Array.isArray(rows)) throw Park.error('PARSE', '直播数据无效');
+    if (!Array.isArray(rows)) throw Park.error('PARSE', 'Invalid live data');
     // Empty pages are allowed after filtering; keep paging by the original site's hasNext and do not report no matches as a parse failure.
     if (rows.some(row => !row || typeof row !== 'object' || !row.user_id || !row.broad_no || !row.broad_title)) {
-      throw Park.error('PARSE', '直播数据无效');
+      throw Park.error('PARSE', 'Invalid live data');
     }
     const items = rows.map(row => this.item(row)).filter(Boolean);
     if (rows.length && !items.length && rows.some(row => this.matchesFocus(row) && this.anonymous(row))) {
-      throw Park.error('PARSE', '直播数据无效');
+      throw Park.error('PARSE', 'Invalid live data');
     }
     return {items, page, hasNext};
   },
   async feed(key, req = {}) {
     const queries = {sexy: '섹시', sexyDance: '섹시댄스', bikini: '비키니'};
-    if (!Object.prototype.hasOwnProperty.call(queries, key)) throw Park.error('CONFIG', '未知直播列表');
+    if (!Object.prototype.hasOwnProperty.call(queries, key)) throw Park.error('CONFIG', 'Unknown live feed');
     return this.search({...req, keyword: queries[key]});
   },
   async search(req = {}) {
@@ -177,16 +77,16 @@ Park.register({
     const data = await this.json('https://sch.sooplive.co.kr/api.php', {params: {
       m: 'liveSearch', v: '2.0', szKeyword: keyword, szOrder: 'view_cnt', nPageNo: page, nListCnt: 20,
     }});
-    if (String(data?.RESULT) !== '1' || typeof data.HAS_MORE_LIST !== 'boolean') throw Park.error('PARSE', '直播数据无效');
+    if (String(data?.RESULT) !== '1' || typeof data.HAS_MORE_LIST !== 'boolean') throw Park.error('PARSE', 'Invalid live data');
     return this.list(data.REAL_BROAD, page, data.HAS_MORE_LIST);
   },
   checkChannel(channel) {
-    if (!channel || typeof channel !== 'object') throw Park.error('PARSE', '直播数据无效');
-    if (Number(channel.RESULT) === 0) throw Park.error('NOT_FOUND', '直播间不存在或已下线', {diagnostics: {reason: 'OFFLINE'}});
-    if (Number(channel.RESULT) === -6) throw Park.error('LOGIN_REQUIRED', '直播间需要原站认证或订阅');
-    if (Number(channel.RESULT) < 0) throw Park.error('UNSUPPORTED', '直播间暂无可用播放地址');
-    if (Number(channel.RESULT) !== 1) throw Park.error('PARSE', '直播数据无效');
-    if (channel.BPWD === 'Y') throw Park.error('AUTH', '直播间需要密码');
+    if (!channel || typeof channel !== 'object') throw Park.error('PARSE', 'Invalid live data');
+    if (Number(channel.RESULT) === 0) throw Park.error('NOT_FOUND', 'Live room is offline or unavailable', {diagnostics: {reason: 'OFFLINE'}});
+    if (Number(channel.RESULT) === -6) throw Park.error('LOGIN_REQUIRED', 'This room requires verification or a subscription on the original site');
+    if (Number(channel.RESULT) < 0) throw Park.error('UNSUPPORTED', 'No playable live stream is available');
+    if (Number(channel.RESULT) !== 1) throw Park.error('PARSE', 'Invalid live data');
+    if (channel.BPWD === 'Y') throw Park.error('AUTH', 'This room requires a password');
     return channel;
   },
   async channel(value) {
@@ -194,14 +94,14 @@ Park.register({
     const data = await this.json(this.BASE + '/afreeca/player_live_api.php', {form: {bid}}, true);
     const channel = this.checkChannel(data?.CHANNEL);
     if (String(channel.BNO) !== bno || String(channel.BJID) !== bid || channel.BSTATUS !== 'BROADING') {
-      throw Park.error('NOT_FOUND', '直播间不存在或已下线', {diagnostics: {reason: 'OFFLINE'}});
+      throw Park.error('NOT_FOUND', 'Live room is offline or unavailable', {diagnostics: {reason: 'OFFLINE'}});
     }
-    if (!this.matchesFocus(channel)) throw Park.error('UNSUPPORTED', '直播内容不符合本站点范围');
+    if (!this.matchesFocus(channel)) throw Park.error('UNSUPPORTED', 'This stream is outside the source content scope');
     return channel;
   },
   async detail(value) {
     const id = this.validId(value), channel = await this.channel(id);
-    if (!channel.TITLE) throw Park.error('PARSE', '直播数据无效');
+    if (!channel.TITLE) throw Park.error('PARSE', 'Invalid live data');
     return {id, title: String(channel.TITLE), cover: this.cover('https://liveimg.sooplive.com/m/' + channel.BNO),
       coverAspect: 16 / 9, url: this.PLAY + id, authors: channel.BJNICK ? [String(channel.BJNICK)] : [], uploader: String(channel.BJID),
       tags: this.tags(channel.HASH_TAGS), mediaKind: 'video', chapters: null};
@@ -212,13 +112,13 @@ Park.register({
   },
   async liveChat(value) {
     const id = this.validId(value), channel = await this.channel(id);
-    if (Number(channel.GRADE) > 0) throw Park.error('LOGIN_REQUIRED', '直播间需要原站认证或订阅');
+    if (Number(channel.GRADE) > 0) throw Park.error('LOGIN_REQUIRED', 'This room requires verification or a subscription on the original site');
     const host = String(channel.CHDOMAIN || '').toLowerCase(), room = String(channel.CHATNO || '');
     const ticket = String(channel.FTK || ''), port = Number(channel.CHPT);
     // The original site assigns nodes per room dynamically; authorization only covers fixed ports on single-level subdomains, and the business layer further constrains node names.
     if (!/^chat-[0-9a-f]{8}\.sooplive\.com$/.test(host) || ![8000, 8040].includes(port) ||
         !/^[1-9]\d{0,14}$/.test(room) || ticket.length > 16384 || /[\x00-\x1f\x7f]/.test(ticket)) {
-      throw Park.error('PARSE', '直播数据无效');
+      throw Park.error('PARSE', 'Invalid live data');
     }
     // The site reports the plain port; its secure one is the next number. It moved from 8040 to 8000 (HP-171).
     return {transport: 'websocket', url: 'wss://' + host + ':' + (port + 1) + '/Websocket/' + id.split('/')[0],
@@ -272,7 +172,7 @@ Park.register({
     }}, true);
     const token = this.checkChannel(data?.CHANNEL);
     if (typeof token.AID !== 'string' || !token.AID || typeof channel.CDN !== 'string' || !channel.CDN) {
-      throw Park.error('UNSUPPORTED', '直播间暂无可用播放地址');
+      throw Park.error('UNSUPPORTED', 'No playable live stream is available');
     }
     const assigned = await this.json('https://livestream-manager.sooplive.com/broad_stream_assign.html', {params: {
       return_type: channel.CDN, broad_key: channel.BNO + '-common-master-hls',
@@ -281,9 +181,9 @@ Park.register({
     let url = null;
     try { const u = new URL(String(assigned?.view_url || ''), this.PLAY); url = Park.url.parse(u.href, this.PLAY, [u.hostname]); } catch (_) {}
     if (!url || !/\.m3u8$/i.test(url.pathname)) {
-      throw Park.error('UNSUPPORTED', '直播间暂无可用播放地址');
+      throw Park.error('UNSUPPORTED', 'No playable live stream is available');
     }
     url.searchParams.set('aid', token.AID);
-    return [{url: url.href, format: 'hls', label: '直播', preferred: true, headers: {Referer: this.PLAY}}];
+    return [{url: url.href, format: 'hls', label: 'Live', preferred: true, headers: {Referer: this.PLAY}}];
   },
 });

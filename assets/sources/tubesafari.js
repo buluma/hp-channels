@@ -1,27 +1,18 @@
 /* Aggregator index: verified upstreams use native media; the rest keep isolated web playback. */
 Park.register({
-  i18n: {
-    "zh-Hant": {"综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放": "綜合成人影片搜尋，常見來源優先原生播放，其他來源使用網頁播放", "高清": "高清", "标清": "標清"},
-    "ja": {"综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放": "成人動画検索。対応する主な配信元はネイティブ再生を優先し、その他はウェブ再生", "高清": "高画質", "标清": "標準画質"},
-    "ko": {"综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放": "성인 동영상 검색. 지원되는 주요 출처는 네이티브 재생을 우선하고 나머지는 웹 재생", "高清": "고화질", "标清": "표준 화질"},
-    "en": {"综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放": "Adult video search; native playback for supported popular providers, web playback for others", "高清": "High quality", "标清": "Standard quality"},
-    "es": {"综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放": "Búsqueda de vídeos para adultos; reproducción nativa de proveedores populares compatibles y web para los demás", "高清": "Alta calidad", "标清": "Calidad estándar"},
-    "ru": {"综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放": "Поиск видео для взрослых: нативное воспроизведение популярных поддерживаемых источников, веб-плеер для остальных", "高清": "Высокое качество", "标清": "Стандартное качество"},
-    "ar": {"综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放": "بحث فيديوهات للبالغين؛ تشغيل أصلي للمصادر الشائعة المدعومة وتشغيل ويب للمصادر الأخرى", "高清": "جودة عالية", "标清": "جودة قياسية"},
-  },
-  key: 'tubesafari', name: 'TubeSafari', version: '0.0.13', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#21B7B5',
-  description: '综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放', homepage: 'https://tubesafari.com', language: 'en',
+  key: 'tubesafari', name: 'TubeSafari', version: '0.0.14', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#21B7B5',
+  description: 'Adult video search; native playback for supported popular providers, web playback for others', homepage: 'https://tubesafari.com', language: 'en',
   domains: ['tubesafari.com', 'xhcdn.com', 'nv7s.com', 'others-cdn.com', 'txxx.tube', 'phncdn.com'],
   network: {mode: 'native', vpnHint: true}, imageHeaders: {Referer: 'https://tubesafari.com/'},
   media: {mode: 'native', scope: 'session', origin: 'https://tubesafari.com', referrerDomains: ['pornhub.com', 'txxx.me', 'pornl.com']},
   linkPatterns: ['tubesafari\\.com/video\\?(?:[^#\\s]*&)?id=([a-zA-Z0-9_-]+)(?:[&#]|$)'],
   idPattern: '^([a-zA-Z0-9_-]{1,128})$',
-  defaultFeed: 'popular', feeds: [{key: 'popular', label: '热门'}, {key: 'categories', label: '分类', options: [
-    {key: 'category', label: '分类', default: '', dynamic: true, values: []},
-  ]}], searchHint: '搜索作品名或标签',
+  defaultFeed: 'popular', feeds: [{key: 'popular', label: 'Popular'}, {key: 'categories', label: 'Categories', options: [
+    {key: 'category', label: 'Categories', default: '', dynamic: true, values: []},
+  ]}], searchHint: 'Search titles or tags',
   BASE: 'https://tubesafari.com',
   validId(id) {
-    if (!/^[a-zA-Z0-9_-]{1,128}$/.test(String(id))) throw Park.error('NOT_FOUND', '影片编号无效');
+    if (!/^[a-zA-Z0-9_-]{1,128}$/.test(String(id))) throw Park.error('NOT_FOUND', 'Invalid video code');
     return String(id);
   },
   coverUrl(value) { return !!this.mediaLink(value); },
@@ -40,10 +31,10 @@ Park.register({
   },
   async getPage(url) {
     const r = await this.siteGet(url, {timeout: 30000});
-    if (r.status === 404) throw Park.error('NOT_FOUND', '影片不存在');
-    if (!r.ok) throw Park.error('HTTP', '成人视频请求失败');
+    if (r.status === 404) throw Park.error('NOT_FOUND', 'Video not found');
+    if (!r.ok) throw Park.error('HTTP', 'Adult video request failed');
     const final = new URL(r.url || url);
-    if (r.body.length > 4 * 1024 * 1024) throw Park.error('PARSE', '影片页面过大');
+    if (r.body.length > 4 * 1024 * 1024) throw Park.error('PARSE', 'The video page is too large');
     return {body: r.body, doc: Park.html.parse(r.body)};
   },
   cards(doc) {
@@ -65,21 +56,21 @@ Park.register({
     return items;
   },
   async filterOptions(req) {
-    if (req.scope !== 'feed' || req.feed !== 'categories' || req.filter !== 'category') throw Park.error('CONFIG', '筛选参数无效');
-    const {doc} = await this.getPage(this.BASE + '/categories'), values = new Map([['', '全部']]);
+    if (req.scope !== 'feed' || req.feed !== 'categories' || req.filter !== 'category') throw Park.error('CONFIG', 'Invalid filter parameters');
+    const {doc} = await this.getPage(this.BASE + '/categories'), values = new Map([['', 'All']]);
     for (const a of doc.querySelectorAll('a.vid[href]')) {
       let u; try { u = new URL(a.getAttribute('href'), this.BASE); } catch (_) { continue; }
       const m = u.origin === this.BASE && /^\/search\/([a-z0-9-]+)$/.exec(u.pathname), label = Park.html.text(a);
       if (m && label) values.set(m[1], label);
     }
-    if (values.size < 2) throw Park.error('PARSE', '分类列表解析失败');
+    if (values.size < 2) throw Park.error('PARSE', 'Failed to parse category list');
     return [...values].map(([value,label]) => ({value,label}));
   },
   async listing(keyword, req, feed = false, category = '') {
     const page = Math.max(1, Math.floor(Number(req.page) || 1));
-    if (!Number.isSafeInteger(page) || page > 100000) throw Park.error('CONFIG', '视频列表地址无效');
+    if (!Number.isSafeInteger(page) || page > 100000) throw Park.error('CONFIG', 'Invalid video list URL');
     const sort = String(req.filters?.sort || 'best');
-    if (!["best", "new"].includes(sort)) throw Park.error('CONFIG', '筛选参数无效');
+    if (!["best", "new"].includes(sort)) throw Park.error('CONFIG', 'Invalid filter parameters');
     if (page === 1 && !feed) {
       const {doc} = await this.getPage(this.BASE + (category ? '/search/' + category : '/search?query=' + encodeURIComponent(keyword) + '&sort=' + sort));
       const items = this.cards(doc), hasNext = !!doc.querySelector('.more_videos') && items.length > 0;
@@ -88,21 +79,21 @@ Park.register({
     const params = new URLSearchParams({method: 'search', query: keyword, sort, page: String(page - 1)});
     const {body} = await this.getPage(this.BASE + '/api?' + params);
     let data;
-    try { data = JSON.parse(body); } catch (_) { throw Park.error('PARSE', '成人视频详情解析失败'); }
-    if (typeof data.html !== 'string' || !Number.isFinite(Number(data.results_remaining))) throw Park.error('PARSE', '成人视频详情解析失败');
+    try { data = JSON.parse(body); } catch (_) { throw Park.error('PARSE', 'Could not parse adult video details'); }
+    if (typeof data.html !== 'string' || !Number.isFinite(Number(data.results_remaining))) throw Park.error('PARSE', 'Could not parse adult video details');
     const items = this.cards(Park.html.parse(data.html));
     return {items, page, hasNext: Number(data.results_remaining) > 0 && items.length > 0};
   },
   async feed(key, req) {
     if (key === 'categories') {
       const category = String(req.options?.category || '');
-      if (category && !/^[a-z0-9-]{1,100}$/.test(category)) throw Park.error('CONFIG', '筛选参数无效');
+      if (category && !/^[a-z0-9-]{1,100}$/.test(category)) throw Park.error('CONFIG', 'Invalid filter parameters');
       return this.listing(category.replace(/-/g, ' '), req, !category, category);
     }
-    if (key !== 'popular') throw Park.error('CONFIG', '未知视频列表');
+    if (key !== 'popular') throw Park.error('CONFIG', 'Unknown video list');
     return this.listing('', req, true);
   },
-  searchFilters: [{key: 'sort', label: '排序', default: 'best', values: [{value: 'best', label: '相关度'}, {value: 'new', label: '最新'}]}],
+  searchFilters: [{key: 'sort', label: 'Sort', default: 'best', values: [{value: 'best', label: 'Relevance'}, {value: 'new', label: 'Latest'}]}],
   async search(req) {
     const keyword = String(req.keyword || '').trim();
     if (!keyword) return {items: [], page: 1, hasNext: false};
@@ -139,42 +130,42 @@ Park.register({
     const seen = new Set();
     for (let hop = 0; hop < 5; hop++) {
       url = this.upstreamUrl(url, domains);
-      if (!url || seen.has(url)) throw Park.error('BLOCKED', '播放器地址无效');
+      if (!url || seen.has(url)) throw Park.error('BLOCKED', 'Invalid player address');
       seen.add(url);
       const r = await this.http.get(url, {mode: 'native', followRedirects: false, timeout: 30000});
       if ([301, 302, 303, 307, 308].includes(r.status)) {
         url = this.upstreamUrl(this.responseHeader(r, 'location'), null, url);
         continue;
       }
-      if (r.status === 404 || r.status === 410) throw Park.error('NOT_FOUND', '影片不存在');
-      if (!r.ok) throw Park.error('HTTP', '成人视频请求失败', {status: r.status});
-      if (r.body.length > 4 * 1024 * 1024) throw Park.error('PARSE', '影片页面过大');
+      if (r.status === 404 || r.status === 410) throw Park.error('NOT_FOUND', 'Video not found');
+      if (!r.ok) throw Park.error('HTTP', 'Adult video request failed', {status: r.status});
+      if (r.body.length > 4 * 1024 * 1024) throw Park.error('PARSE', 'The video page is too large');
       return {body: r.body, url};
     }
-    throw Park.error('BLOCKED', '播放器地址无效');
+    throw Park.error('BLOCKED', 'Invalid player address');
   },
   // Resolve media redirects with HEAD only so the plugin never reads the whole video; every hop is revalidated.
   async resolveUpstreamMedia(value, headers) {
     let url = this.upstreamUrl(value, null), seen = new Set();
     if (!url) return null;
     for (let hop = 0; hop < 5; hop++) {
-      if (seen.has(url)) throw Park.error('BLOCKED', '播放器地址无效');
+      if (seen.has(url)) throw Park.error('BLOCKED', 'Invalid player address');
       seen.add(url);
       const r = await this.http.request({url, method: 'HEAD', headers, mode: 'native', followRedirects: false, timeout: 20000});
       if ([301, 302, 303, 307, 308].includes(r.status)) {
         // Verified CDNs may return an HTTP Location; only visit its HTTPS endpoint.
         url = this.upstreamUrl(this.responseHeader(r, 'location'), null, url, true);
-        if (!url) throw Park.error('BLOCKED', '播放器地址无效');
+        if (!url) throw Park.error('BLOCKED', 'Invalid player address');
         continue;
       }
-      if (!r.ok) throw Park.error('HTTP', '成人视频请求失败', {status: r.status});
+      if (!r.ok) throw Park.error('HTTP', 'Adult video request failed', {status: r.status});
       const type = this.responseHeader(r, 'content-type').split(';')[0].trim().toLowerCase();
       if (['application/vnd.apple.mpegurl', 'application/x-mpegurl', 'audio/mpegurl', 'audio/x-mpegurl'].includes(type)) return {url, format: 'hls'};
       if (type === 'video/mp4') return {url, format: 'mp4'};
       // Login pages, ad pages and preview images cannot count as the main video media.
       return null;
     }
-    throw Park.error('BLOCKED', '播放器地址无效');
+    throw Park.error('BLOCKED', 'Invalid player address');
   },
   async upstreamVariants(candidates, headers) {
     const out = [], seen = new Set();
@@ -222,12 +213,12 @@ Park.register({
   async videoFileVariants(base, id, encoded) {
     let data;
     if (encoded) {
-      try { data = JSON.parse(this.decodeVideoFile(encoded)); } catch (_) { throw Park.error('PARSE', '成人视频详情解析失败'); }
+      try { data = JSON.parse(this.decodeVideoFile(encoded)); } catch (_) { throw Park.error('PARSE', 'Could not parse adult video details'); }
     } else {
       const r = await this.upstreamPage(base + '/api/videofile.php?video_id=' + encodeURIComponent(id) + '&lifetime=8640000', [new URL(base).hostname]);
-      try { data = JSON.parse(r.body); } catch (_) { throw Park.error('PARSE', '成人视频详情解析失败'); }
+      try { data = JSON.parse(r.body); } catch (_) { throw Park.error('PARSE', 'Could not parse adult video details'); }
     }
-    if (!Array.isArray(data)) throw Park.error('PARSE', '成人视频详情解析失败');
+    if (!Array.isArray(data)) throw Park.error('PARSE', 'Could not parse adult video details');
     const candidates = [];
     for (const entry of data.slice(0, 16)) {
       const url = this.mediaLink(this.decodeVideoFile(entry?.video_url), base);
@@ -235,7 +226,7 @@ Park.register({
       if (!url || !['.mp4', '_hq.mp4', '_sd.mp4', '_lq.mp4'].includes(format)) continue;
       // The API's hq/sd/lq are tier names, not verified pixel heights.
       const rank = format === '_hq.mp4' ? 3 : format === '.mp4' ? 2 : 1;
-      candidates.push({url, quality: 0, rank, label: format === '_hq.mp4' ? '高清' : format === '.mp4' ? 'MP4' : '标清'});
+      candidates.push({url, quality: 0, rank, label: format === '_hq.mp4' ? 'High quality' : format === '.mp4' ? 'MP4' : 'Standard quality'});
     }
     candidates.sort((a, b) => b.rank - a.rank);
     return this.upstreamVariants(candidates.map(({rank, ...entry}) => entry), {Referer: base + '/'});
@@ -326,7 +317,7 @@ Park.register({
     const xhDomains = ['xh.partners', 'xh.video', 'xhamster.com', 'xhsocial.com'];
     if (this.upstreamUrl(u.href, xhDomains)) {
       const out = await this.xhVariants(await this.upstreamPage(u.href, xhDomains), xhDomains);
-      if (!out.length) throw Park.error('PARSE', '此影片暂无可用播放地址');
+      if (!out.length) throw Park.error('PARSE', 'No playable URL is available for this video');
       out.sort((a, b) => b.quality - a.quality); out[0].preferred = true;
       return out;
     }
@@ -337,24 +328,24 @@ Park.register({
     const family = files.find(f => this.upstreamUrl(u.href, f.pages));
     if (family) {
       const videoId = /^\/(?:embed|videos?)\/(\d+)(?:\/|$)/.exec(u.pathname)?.[1];
-      if (!videoId) throw Park.error('UNSUPPORTED', '此影片暂无可用播放地址');
+      if (!videoId) throw Park.error('UNSUPPORTED', 'No playable URL is available for this video');
       const out = await this.videoFileVariants(family.base, videoId);
-      if (!out.length) throw Park.error('PARSE', '此影片暂无可用播放地址');
+      if (!out.length) throw Park.error('PARSE', 'No playable URL is available for this video');
       out.sort((a, b) => b.quality - a.quality); out[0].preferred = true;
       return out;
     }
     const xvideos = /^(?:www\.)?xvideos\.com$/.test(u.hostname) && /^\/embedframe\/[a-z0-9]+$/.test(u.pathname);
     const pornhub = /^(?:www\.)?pornhub\.com$/.test(u.hostname) && /^\/embed\/[a-z0-9]+$/.test(u.pathname);
-    if (!xvideos && !pornhub) throw Park.error('UNSUPPORTED', '此影片暂无可用播放地址');
+    if (!xvideos && !pornhub) throw Park.error('UNSUPPORTED', 'No playable URL is available for this video');
     // External sites do not use the index site's browser session or follow undeclared player redirects.
     const response = await this.http.get(u.href, {mode: 'native', followRedirects: false, timeout: 30000});
-    if (response.status === 404) throw Park.error('NOT_FOUND', '影片不存在');
-    if (!response.ok) throw Park.error('HTTP', '成人视频请求失败', {status: response.status});
+    if (response.status === 404) throw Park.error('NOT_FOUND', 'Video not found');
+    if (!response.ok) throw Park.error('HTTP', 'Adult video request failed', {status: response.status});
     const html = response.body;
-    if (html.length > 4 * 1024 * 1024) throw Park.error('PARSE', '影片页面过大');
+    if (html.length > 4 * 1024 * 1024) throw Park.error('PARSE', 'The video page is too large');
     const out = [];
     if (xvideos) {
-      for (const [method, label] of [['setVideoUrlHigh', '高清'], ['setVideoUrlLow', '标清']]) {
+      for (const [method, label] of [['setVideoUrlHigh', 'High quality'], ['setVideoUrlLow', 'Standard quality']]) {
         const m = new RegExp('html5player\\.' + method + '\\([\'"]([^\'"\\s]+)[\'"]\\)').exec(html);
         const url = m && this.mediaUrl(m[1].replace(/\\\//g, '/'));
         if (url && !out.some(x => x.url === url)) out.push({url, quality: 0, label, format: 'mp4'});
@@ -368,7 +359,7 @@ Park.register({
       }
       out.sort((a, b) => b.quality - a.quality);
     }
-    if (!out.length) throw Park.error('UNSUPPORTED', '此影片暂无可用播放地址');
+    if (!out.length) throw Park.error('UNSUPPORTED', 'No playable URL is available for this video');
     out[0].preferred = true;
     return out;
   },
@@ -376,16 +367,16 @@ Park.register({
     id = this.validId(id);
     const pageUrl = this.BASE + '/video?id=' + encodeURIComponent(id);
     const response = await this.siteGet(pageUrl, {timeout: 30000, followRedirects: false});
-    if (response.status === 404) throw Park.error('NOT_FOUND', '影片不存在');
+    if (response.status === 404) throw Park.error('NOT_FOUND', 'Video not found');
     let target;
     if ([301, 302, 303, 307, 308].includes(response.status)) {
       target = Object.entries(response.headers).find(([key]) => key.toLowerCase() === 'location')?.[1];
     } else {
-      if (!response.ok) throw Park.error('HTTP', '成人视频请求失败');
-      if (response.body.length > 4 * 1024 * 1024) throw Park.error('PARSE', '影片页面过大');
+      if (!response.ok) throw Park.error('HTTP', 'Adult video request failed');
+      if (response.body.length > 4 * 1024 * 1024) throw Park.error('PARSE', 'The video page is too large');
       target = Park.html.parse(response.body).querySelector('iframe#video2[src][allowfullscreen]')?.getAttribute('src');
     }
-    if (!target) throw Park.error('PARSE', '播放器地址暂不可用');
+    if (!target) throw Park.error('PARSE', 'The player address is currently unavailable');
     let url;
     try {
       url = new URL(target, this.BASE);
@@ -394,7 +385,7 @@ Park.register({
           /(?:^|\.)(?:localhost|local|internal|test|invalid)$/.test(url.hostname)) {
         throw new Error('unsafe');
       }
-    } catch (_) { throw Park.error('PARSE', '播放器地址无效'); }
+    } catch (_) { throw Park.error('PARSE', 'Invalid player address'); }
     // Cross-origin player redirects observed in testing; this does not widen the source's HTTP or cookie permissions.
     const redirects = {
       'xh.partners': ['xhamster.com', 'xhsocial.com'],
@@ -408,4 +399,4 @@ Park.register({
 });
 
 // This plugin declares its own update subscription dimensions and keeps the existing browse entries.
-Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"}]});
+Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"Search keyword","hint":"Enter a work, author or topic keyword"},{"key":"filter","label":"Tag or author filter","hint":"Add from the detail page tag menu"}]});

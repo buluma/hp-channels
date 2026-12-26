@@ -1,26 +1,26 @@
 Park.register({
-  key: 'catalog-javmenu', name: 'JavMenu', version: '0.0.8', minAppVersion: '0.10.8',
+  key: 'catalog-javmenu', name: 'JavMenu', version: '0.0.9', minAppVersion: '0.10.8',
   type: 'video', category: 'jav', metadataOnly: true,
-  description: '排行榜与作品资料', homepage: 'https://javmenu.com/',
+  description: 'Rankings and work information', homepage: 'https://javmenu.com/',
   domains: ['javmenu.com'], network: { vpnHint: true },
   defaultFeed: 'censored',
-  feeds: [['censored', '有码'], ['uncensored', '无码'], ['western', '欧美'], ['fc2', 'FC2']].map(([key, label]) => ({key, label,
+  feeds: [['censored', 'Censored'], ['uncensored', 'Uncensored'], ['western', 'Western'], ['fc2', 'FC2']].map(([key, label]) => ({key, label,
     options: [
-      {key: 'genre', label: '分类', dynamic: true, default: ''},
-      {key: 'order', label: '排序', dynamic: true, default: 'update'},
-      {key: 'sort', label: '类型', dynamic: true, default: 'all'},
+      {key: 'genre', label: 'Categories', dynamic: true, default: ''},
+      {key: 'order', label: 'Sort', dynamic: true, default: 'update'},
+      {key: 'sort', label: 'Type', dynamic: true, default: 'all'},
     ]})),
   searchFilters: [
-    {key:'order',label:'排序',dynamic:true,default:'update'},
-    {key:'sort',label:'类型',dynamic:true,default:'all'},
+    {key:'order',label:'Sort',dynamic:true,default:'update'},
+    {key:'sort',label:'Type',dynamic:true,default:'all'},
   ],
   async filterOptions(req) {
     if (req.scope==='search') req={...req,feed:'censored'};
-    if (!['censored', 'uncensored', 'western', 'fc2'].includes(req.feed)) throw Park.error('CONFIG', '未知列表');
+    if (!['censored', 'uncensored', 'western', 'fc2'].includes(req.feed)) throw Park.error('CONFIG', 'Unknown list');
     const doc = Park.html.parse(await this.http.text(`${this.homepage}zh/${req.feed}/filter`));
     const values = new Map();
     if (req.filter === 'genre') {
-      values.set('', {value: '', label: '全部'});
+      values.set('', {value: '', label: 'All'});
       for (const el of doc.querySelectorAll('[onclick]')) {
         const match = el.getAttribute('onclick').match(/^addFilterParam\('c'\s*,\s*(\d+)\)$/);
         const label = Park.html.text(el);
@@ -28,7 +28,7 @@ Park.register({
         if (values.size >= 500) break;
       }
     } else {
-      if (!['sort', 'order'].includes(req.filter)) throw Park.error('CONFIG', '筛选参数无效');
+      if (!['sort', 'order'].includes(req.filter)) throw Park.error('CONFIG', 'Invalid filter parameters');
       for (const el of doc.querySelectorAll('[onclick]')) {
         const match = el.getAttribute('onclick').match(/^addParam\('(sort|order)'\s*,\s*'([a-z]+)'\)$/);
         const label = Park.html.text(el);
@@ -36,7 +36,7 @@ Park.register({
         if (values.size >= 500) break;
       }
     }
-    if (values.size < 2) throw Park.error('PARSE', '动态筛选选项无效');
+    if (values.size < 2) throw Park.error('PARSE', 'Invalid dynamic filter options');
     return [...values.values()];
   },
   async browse(url, page) {
@@ -50,7 +50,7 @@ Park.register({
       return {id, code: id, workCode: id, title: text?.getAttribute('title') || Park.html.text(text) || id,
         cover: img?.getAttribute('data-src') || img?.getAttribute('src') || '', url: link.href};
     }).filter(Boolean);
-    if (!items.length && !/没有找到|無搜尋結果|没有搜索|未找到|找不到|沒有找到/.test(Park.html.text(doc.body))) throw Park.error('PARSE', '作品资料无效');
+    if (!items.length && !/没有找到|無搜尋結果|没有搜索|未找到|找不到|沒有找到/.test(Park.html.text(doc.body))) throw Park.error('PARSE', 'Invalid work information');
     const target = new URL(url);
     const hasNext = [...doc.querySelectorAll('.pagination a[href]')].some(a => {
       const next = Park.url.parse(a.getAttribute('href'), this.homepage, this.domains);
@@ -59,7 +59,7 @@ Park.register({
     return {items, page, hasNext};
   },
   async feed(key, req) {
-    if (!['censored', 'uncensored', 'western', 'fc2'].includes(key)) throw Park.error('CONFIG', '未知列表');
+    if (!['censored', 'uncensored', 'western', 'fc2'].includes(key)) throw Park.error('CONFIG', 'Unknown list');
     const page = Math.max(1, Number(req.page) || 1), opts = req.options || {};
     const url = new URL(`zh/${key}/filter`, this.homepage);
     url.searchParams.set('page', page);
@@ -79,21 +79,21 @@ Park.register({
     return {...result,items:matches,hasNext:matches.length>0 && result.hasNext};
   },
   async metadataSearch(keyword) { return (await this.search({keyword, page: 1})).items; },
-  rankings: [{ key: 'censored', label: 'JAV', section: 'site', category: 'jav', metric: '站内热门',
-    options: [{ key: 'period', label: '周期', default: 'week', values: [
-      { value: 'day', label: '日榜' }, { value: 'week', label: '周榜' }, { value: 'month', label: '月榜' },
+  rankings: [{ key: 'censored', label: 'JAV', section: 'site', category: 'jav', metric: 'Trending on site',
+    options: [{ key: 'period', label: 'Period', default: 'week', values: [
+      { value: 'day', label: 'Daily' }, { value: 'week', label: 'Weekly' }, { value: 'month', label: 'Monthly' },
     ] }],
   }],
 
   async metadataDetail(value, context = {}) {
     const id = String(value);
-    if (!/^[A-Za-z0-9_-]{2,100}$/.test(id)) throw Park.error('NOT_FOUND', '作品编号无效');
+    if (!/^[A-Za-z0-9_-]{2,100}$/.test(id)) throw Park.error('NOT_FOUND', 'Invalid work ID');
     let url = `${this.homepage}zh/${id}`;
     if (context.url) {
       const supplied = Park.url.parse(context.url, this.homepage, this.domains);
       const expected = new URL(url);
       if (!supplied || !supplied.pathname.includes(id) ||
-          supplied.pathname !== expected.pathname) throw Park.error('CONFIG', '作品编号无效');
+          supplied.pathname !== expected.pathname) throw Park.error('CONFIG', 'Invalid work ID');
       url = supplied.href;
     }
     const response = await this.http.get(url, {});
@@ -104,7 +104,7 @@ Park.register({
     const title = text("h1.display-5").replace(/\s*免费AV在线看\s*$/, '');
     if (!title) {
       if (/age[_-]?(?:check|verify)|年齢認証|年齢確認/i.test(response.url + response.body.slice(0, 20000))) {
-        throw Park.error('CONFIRM_REQUIRED', '站点验证暂未完成', { url });
+        throw Park.error('CONFIRM_REQUIRED', 'Site verification is still pending', { url });
       }
       // Some item addresses show only recommendation cards. Use basic info only from a unique match in the site's code search.
       const canonical = Park.url.parse(doc.querySelector('link[rel="canonical"]')?.getAttribute('href'), this.homepage, this.domains);
@@ -114,7 +114,7 @@ Park.register({
           item.id === id && item.url === expected && item.title.trim() && item.title !== id);
         if (matches.length === 1) return matches[0];
       }
-      throw Park.error('PARSE', '作品资料无效');
+      throw Park.error('PARSE', 'Invalid work information');
     }
     const image = value => {
       if (!value) return '';
@@ -150,7 +150,7 @@ Park.register({
       return { id, rank, keyword: id, title: title?.getAttribute('title') || Park.html.text(title) || id,
         subtitle: id, cover: image?.getAttribute('data-src') || '', url: `${this.homepage}zh/${match[1]}` };
     }).filter(Boolean);
-    if (!items.length) throw Park.error('PARSE', '排行榜解析失败');
+    if (!items.length) throw Park.error('PARSE', 'Could not parse the ranking');
     return { items, page: 1, hasNext: false };
   },
 });

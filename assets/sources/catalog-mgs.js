@@ -1,46 +1,37 @@
 Park.register({
-  i18n: {
-    "zh-Hant": {"频道": "頻道"},
-    ja: {"频道": "チャンネル"},
-    ko: {"频道": "채널"},
-    en: {"频道": "Channel"},
-    es: {"频道": "Canal"},
-    ru: {"频道": "Канал"},
-    ar: {"频道": "القناة"},
-  },
-  key: 'catalog-mgs', name: 'MGStage', version: '0.0.9', minAppVersion: '0.11.0',
+  key: 'catalog-mgs', name: 'MGStage', version: '0.0.10', minAppVersion: '0.11.0',
   type: 'video', category: 'jav', metadataOnly: true,
-  description: '排行榜与作品资料', homepage: 'https://www.mgstage.com/',
+  description: 'Rankings and work information', homepage: 'https://www.mgstage.com/',
   domains: ['mgstage.com'],
   network: { mode: 'browser', origin: 'https://www.mgstage.com', vpnHint: true,
     confirmation: { selector: '#entry_column:has(#AC), body#entry:has(a[href="javascript:goSite();"])',
       readySelector: '#center_column, .detail_data, #header_nav', requiredCookies: ['adc'],
-      auto: { clickSelector: '#entry_column #AC, body#entry a[href="javascript:goSite();"]' }, message: '站点年龄确认未自动完成，请重试' },
+      auto: { clickSelector: '#entry_column #AC, body#entry a[href="javascript:goSite();"]' }, message: 'Automatic age confirmation did not complete. Please try again.' },
   },
   defaultFeed: 'catalog',
-  feeds: [{key: 'catalog', label: '全部', options: [
-    {key: 'sort', label: '排序', dynamic: true, default: 'popular'},
-    {key: 'genre', label: '分类', dynamic: true, default: ''},
-    {key: 'maker', label: '制作商', dynamic: true, default: ''},
+  feeds: [{key: 'catalog', label: 'All', options: [
+    {key: 'sort', label: 'Sort', dynamic: true, default: 'popular'},
+    {key: 'genre', label: 'Categories', dynamic: true, default: ''},
+    {key: 'maker', label: 'Studio', dynamic: true, default: ''},
   ]}],
   searchFilters: [
-    {key: 'sort', label: '排序', dynamic: true, default: 'popular'},
-    {key: 'genre', label: '分类', dynamic: true, default: ''},
-    {key: 'maker', label: '制作商', dynamic: true, default: ''},
+    {key: 'sort', label: 'Sort', dynamic: true, default: 'popular'},
+    {key: 'genre', label: 'Categories', dynamic: true, default: ''},
+    {key: 'maker', label: 'Studio', dynamic: true, default: ''},
   ],
   async siteResponse(url) {
     const response = await this.http.get(url);
-    if (response.status === 403) throw Park.error('BLOCKED', '访问受限', {status: 403});
+    if (response.status === 403) throw Park.error('BLOCKED', 'Access restricted', {status: 403});
     this.http.ensureOk(response);
     if (/^\s*</.test(response.body)) {
       const doc = Park.html.parse(response.body);
       if (doc.querySelector(this.network.confirmation.selector)) {
-        throw Park.error('CONFIRM_REQUIRED', '站点验证暂未完成', {url: response.url || url});
+        throw Park.error('CONFIRM_REQUIRED', 'Site verification is still pending', {url: response.url || url});
       }
       // Some WebViews expose the error document with a successful navigation status.
       const heading = Park.html.text(doc.querySelector('title')) + ' ' + Park.html.text(doc.querySelector('h1'));
       if (/\b403\b/i.test(heading) && /forbidden|access denied|request could not be satisfied|error/i.test(heading)) {
-        throw Park.error('BLOCKED', '访问受限', {status: 403});
+        throw Park.error('BLOCKED', 'Access restricted', {status: 403});
       }
     }
     return response;
@@ -49,14 +40,14 @@ Park.register({
     const base = 'https://sp.mgstage.com/api/n/search/';
     if (req.filter === 'sort') {
       const data = (await this.siteResponse(base + 'search_parts.php?type=top')).json();
-      if (!Array.isArray(data.sort_list) || !data.sort_list.length) throw Park.error('PARSE', '动态筛选选项无效');
+      if (!Array.isArray(data.sort_list) || !data.sort_list.length) throw Park.error('PARSE', 'Invalid dynamic filter options');
       return data.sort_list.map(row => ({value: row.value, label: row.name}));
     }
-    if (!['genre', 'maker'].includes(req.filter)) throw Park.error('CONFIG', '筛选参数无效');
+    if (!['genre', 'maker'].includes(req.filter)) throw Park.error('CONFIG', 'Invalid filter parameters');
     const data = (await this.siteResponse(base + 'facet/?type=top&facet_key=' + req.filter)).json();
     const rows = data.facet?.[req.filter]?.word;
-    if (!Array.isArray(rows) || !rows.length) throw Park.error('PARSE', '动态筛选选项无效');
-    return [{value: '', label: '全部'}, ...rows.map(row => ({value: String(row.id), label: row.name}))];
+    if (!Array.isArray(rows) || !rows.length) throw Park.error('PARSE', 'Invalid dynamic filter options');
+    return [{value: '', label: 'All'}, ...rows.map(row => ({value: String(row.id), label: row.name}))];
   },
   async browse(keyword, req = {}) {
     const page = Math.max(1, Number(req.page) || 1), options = req.filters || req.options || {};
@@ -64,10 +55,10 @@ Park.register({
     if (keyword) query.set('search_word', keyword);
     for (const key of ['genre', 'maker']) if (options[key]) query.set(key, options[key]);
     const data = (await this.siteResponse('https://sp.mgstage.com/api/n/search/index.php?' + query)).json();
-    if (!Array.isArray(data.search_result) || !Number.isFinite(Number(data.all_pages_count))) throw Park.error('PARSE', '作品资料无效');
+    if (!Array.isArray(data.search_result) || !Number.isFinite(Number(data.all_pages_count))) throw Park.error('PARSE', 'Invalid work information');
     const items = data.search_result.map(row => {
       const id = String(row.sku || '');
-      if (!/^[A-Za-z0-9_-]{2,40}$/.test(id) || !row.name) throw Park.error('PARSE', '作品资料无效');
+      if (!/^[A-Za-z0-9_-]{2,40}$/.test(id) || !row.name) throw Park.error('PARSE', 'Invalid work information');
       return {id, code: id, workCode: id, title: row.name, cover: row.image_path ? new URL(row.image_path, 'https://image.mgstage.com').href : '',
         url: `${this.homepage}product/product_detail/${id}/`};
     });
@@ -76,11 +67,11 @@ Park.register({
   async feed(_, req) { return this.browse('', req); },
   async search(req) { return this.browse(req.keyword, req); },
   async metadataSearch(keyword) { return (await this.browse(keyword, {page: 1})).items; },
-  rankings: [{ key: 'sales', label: 'MGStage', category: 'jav', section: 'market', metric: '官方销量榜',
-    options: [{ key: 'period', label: '周期', default: 'week', values: [
-      { value: 'day', label: '日榜' }, { value: 'week', label: '周榜' }, { value: 'month', label: '月榜' },
-    ] }, { key: 'channel', label: '频道', default: '', values: [
-      { value: '', label: '全部' }, { value: 'mgs_', label: 'MGS' },
+  rankings: [{ key: 'sales', label: 'MGStage', category: 'jav', section: 'market', metric: 'Official sales ranking',
+    options: [{ key: 'period', label: 'Period', default: 'week', values: [
+      { value: 'day', label: 'Daily' }, { value: 'week', label: 'Weekly' }, { value: 'month', label: 'Monthly' },
+    ] }, { key: 'channel', label: 'Channel', default: '', values: [
+      { value: '', label: 'All' }, { value: 'mgs_', label: 'MGS' },
       { value: 'shiroutotv_', label: 'シロウトTV' }, { value: 'nanpatv_', label: 'ナンパTV' },
       { value: 'luxutv_', label: 'ラグジュTV' },
     ] }],
@@ -88,13 +79,13 @@ Park.register({
 
   async metadataDetail(value, context = {}) {
     const id = String(value);
-    if (!/^[A-Za-z0-9_-]{2,40}$/.test(id)) throw Park.error('NOT_FOUND', '作品编号无效');
+    if (!/^[A-Za-z0-9_-]{2,40}$/.test(id)) throw Park.error('NOT_FOUND', 'Invalid work ID');
     let url = `${this.homepage}product/product_detail/${id}/`;
     if (context.url) {
       const supplied = Park.url.parse(context.url, this.homepage, this.domains);
       const expected = new URL(url);
       if (!supplied || !supplied.pathname.includes(id) ||
-          (supplied.pathname !== expected.pathname && !/^\/monthly\/(?:shiroutotv|nanpatv|luxutv)\/video\//.test(supplied.pathname))) throw Park.error('CONFIG', '作品编号无效');
+          (supplied.pathname !== expected.pathname && !/^\/monthly\/(?:shiroutotv|nanpatv|luxutv)\/video\//.test(supplied.pathname))) throw Park.error('CONFIG', 'Invalid work ID');
       url = supplied.href;
     }
     const response = await this.siteResponse(url);
@@ -104,9 +95,9 @@ Park.register({
     const title = text("h1.tag, #content h1");
     if (!title) {
       if (/age[_-]?(?:check|verify)|年齢認証|年齢確認/i.test(response.url + response.body.slice(0, 20000))) {
-        throw Park.error('CONFIRM_REQUIRED', '站点验证暂未完成', { url });
+        throw Park.error('CONFIRM_REQUIRED', 'Site verification is still pending', { url });
       }
-      throw Park.error('PARSE', '作品资料无效');
+      throw Park.error('PARSE', 'Invalid work information');
     }
     const image = value => {
       if (!value) return '';
@@ -150,7 +141,7 @@ Park.register({
         cover: row.querySelector('h6 img, .ranking-content-l img')?.getAttribute('src') || '',
         url: new URL(path, this.homepage).href };
     }).filter(Boolean);
-    if (!items.length) throw Park.error('PARSE', '排行榜解析失败');
+    if (!items.length) throw Park.error('PARSE', 'Could not parse the ranking');
     return { items, page: 1, hasNext: false };
   },
 });

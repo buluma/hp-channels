@@ -1,25 +1,16 @@
 /*
- * 黄果短剧: listings use the site's current category API and server-rendered pages.
+ * Huangguo: listings use the site's current category API and server-rendered pages.
  * The episode list comes from real data-ep-id links; epPlaySrcs only preloads adjacent episodes and is not the full list.
  * Playback URLs carry time-limited signatures; each playback re-reads the given episode page and media URLs are not cached.
  */
 Park.register({
-  i18n: {
-    "zh-Hant": {"AI 换脸": "AI 換臉", "黄果短剧": "黃果短劇", "黄果短剧作品不存在": "黃果短劇作品不存在", "黄果短剧作品或分集不存在": "黃果短劇作品或分集不存在", "黄果短剧分类无效": "黃果短劇分類無效", "黄果短剧分集不存在": "黃果短劇分集不存在", "黄果短剧列表无效": "黃果短劇清單無效", "黄果短剧列表解析失败": "黃果短劇清單解析失敗", "黄果短剧列表请求失败": "黃果短劇清單請求失敗", "黄果短剧播放地址无效": "黃果短劇播放網址無效", "黄果短剧榜单无效": "黃果短劇榜單無效", "黄果短剧访问受限": "黃果短劇存取受限", "黄果短剧该分集使用暂不支持的播放方式": "黃果短劇此分集使用暫不支援的播放方式", "黄果短剧该分集暂无可用播放地址": "黃果短劇此分集暫無可用播放網址", "黄果短剧详情解析失败": "黃果短劇詳情解析失敗", "黄果短剧请求失败": "黃果短劇請求失敗", "黄果短剧需要登录后访问": "黃果短劇需要登入後存取"},
-    "ja": {"AI 换脸": "AI顔交換", "黄果短剧": "黄果ショートドラマ", "黄果短剧作品不存在": "黄果ショートドラマの作品が見つかりません", "黄果短剧作品或分集不存在": "黄果ショートドラマの作品またはエピソードが見つかりません", "黄果短剧分类无效": "黄果ショートドラマのカテゴリが無効です", "黄果短剧分集不存在": "黄果ショートドラマのエピソードが見つかりません", "黄果短剧列表无效": "黄果ショートドラマの一覧が無効です", "黄果短剧列表解析失败": "黄果ショートドラマの一覧を解析できませんでした", "黄果短剧列表请求失败": "黄果ショートドラマの一覧を取得できませんでした", "黄果短剧播放地址无效": "黄果ショートドラマの再生URLが無効です", "黄果短剧榜单无效": "黄果ショートドラマのランキングが無効です", "黄果短剧访问受限": "黄果ショートドラマへのアクセスが制限されています", "黄果短剧该分集使用暂不支持的播放方式": "この黄果ショートドラマのエピソードの再生方式には現在対応していません", "黄果短剧该分集暂无可用播放地址": "この黄果ショートドラマのエピソードには再生可能なURLがありません", "黄果短剧详情解析失败": "黄果ショートドラマの詳細を解析できませんでした", "黄果短剧请求失败": "黄果ショートドラマへのリクエストに失敗しました", "黄果短剧需要登录后访问": "黄果ショートドラマにアクセスするにはログインが必要です"},
-    "ko": {"AI 换脸": "AI 얼굴 교체", "黄果短剧": "황궈 숏드라마", "黄果短剧作品不存在": "황궈 숏폼 드라마 작품을 찾을 수 없습니다", "黄果短剧作品或分集不存在": "황궈 숏폼 드라마 작품 또는 회차를 찾을 수 없습니다", "黄果短剧分类无效": "황궈 숏폼 드라마 카테고리가 올바르지 않습니다", "黄果短剧分集不存在": "황궈 숏폼 드라마 회차를 찾을 수 없습니다", "黄果短剧列表无效": "황궈 숏폼 드라마 목록이 올바르지 않습니다", "黄果短剧列表解析失败": "황궈 숏폼 드라마 목록을 분석하지 못했습니다", "黄果短剧列表请求失败": "황궈 숏폼 드라마 목록 요청에 실패했습니다", "黄果短剧播放地址无效": "황궈 숏폼 드라마 재생 주소가 올바르지 않습니다", "黄果短剧榜单无效": "황궈 숏폼 드라마 순위가 올바르지 않습니다", "黄果短剧访问受限": "황궈 숏폼 드라마 접속이 제한되었습니다", "黄果短剧该分集使用暂不支持的播放方式": "이 황궈 숏폼 드라마 회차의 재생 방식은 아직 지원되지 않습니다", "黄果短剧该分集暂无可用播放地址": "이 황궈 숏폼 드라마 회차에는 재생 가능한 주소가 없습니다", "黄果短剧详情解析失败": "황궈 숏폼 드라마 상세 정보를 분석하지 못했습니다", "黄果短剧请求失败": "황궈 숏폼 드라마 요청에 실패했습니다", "黄果短剧需要登录后访问": "황궈 숏폼 드라마에 접속하려면 로그인해야 합니다"},
-    "en": {"AI 换脸": "AI face swaps", "黄果短剧": "Huangguo Shorts", "黄果短剧作品不存在": "Huangguo work not found", "黄果短剧作品或分集不存在": "Huangguo work or episode not found", "黄果短剧分类无效": "Invalid Huangguo category", "黄果短剧分集不存在": "Huangguo episode not found", "黄果短剧列表无效": "Invalid Huangguo list", "黄果短剧列表解析失败": "Could not parse the Huangguo list", "黄果短剧列表请求失败": "Could not fetch the Huangguo list", "黄果短剧播放地址无效": "Invalid Huangguo playback URL", "黄果短剧榜单无效": "Invalid Huangguo chart", "黄果短剧访问受限": "Access to Huangguo Shorts is restricted", "黄果短剧该分集使用暂不支持的播放方式": "This Huangguo episode uses an unsupported playback method", "黄果短剧该分集暂无可用播放地址": "No playable URL is currently available for this Huangguo episode", "黄果短剧详情解析失败": "Could not parse Huangguo details", "黄果短剧请求失败": "Huangguo request failed", "黄果短剧需要登录后访问": "Sign in to access Huangguo Shorts"},
-    "es": {"AI 换脸": "Intercambio de rostros con IA", "黄果短剧": "Series cortas Huangguo", "黄果短剧作品不存在": "No se encontró la obra de Huangguo", "黄果短剧作品或分集不存在": "No se encontró la obra o el episodio de Huangguo", "黄果短剧分类无效": "Categoría de Huangguo no válida", "黄果短剧分集不存在": "No se encontró el episodio de Huangguo", "黄果短剧列表无效": "Lista de Huangguo no válida", "黄果短剧列表解析失败": "No se pudo interpretar la lista de Huangguo", "黄果短剧列表请求失败": "No se pudo obtener la lista de Huangguo", "黄果短剧播放地址无效": "URL de reproducción de Huangguo no válida", "黄果短剧榜单无效": "Clasificación de Huangguo no válida", "黄果短剧访问受限": "El acceso a Huangguo está restringido", "黄果短剧该分集使用暂不支持的播放方式": "Este episodio de Huangguo utiliza un método de reproducción no compatible", "黄果短剧该分集暂无可用播放地址": "No hay una URL de reproducción disponible para este episodio de Huangguo", "黄果短剧详情解析失败": "No se pudieron interpretar los detalles de Huangguo", "黄果短剧请求失败": "La solicitud a Huangguo falló", "黄果短剧需要登录后访问": "Inicia sesión para acceder a Huangguo"},
-    "ru": {"AI 换脸": "Замена лиц с помощью ИИ", "黄果短剧": "Короткие сериалы Huangguo", "黄果短剧作品不存在": "Произведение Huangguo не найдено", "黄果短剧作品或分集不存在": "Произведение или серия Huangguo не найдены", "黄果短剧分类无效": "Недопустимая категория Huangguo", "黄果短剧分集不存在": "Серия Huangguo не найдена", "黄果短剧列表无效": "Недопустимый список Huangguo", "黄果短剧列表解析失败": "Не удалось разобрать список Huangguo", "黄果短剧列表请求失败": "Не удалось загрузить список Huangguo", "黄果短剧播放地址无效": "Недопустимая ссылка на видео Huangguo", "黄果短剧榜单无效": "Недопустимый рейтинг Huangguo", "黄果短剧访问受限": "Доступ к Huangguo ограничен", "黄果短剧该分集使用暂不支持的播放方式": "Эта серия Huangguo использует неподдерживаемый способ воспроизведения", "黄果短剧该分集暂无可用播放地址": "Для этой серии Huangguo пока нет доступной ссылки на видео", "黄果短剧详情解析失败": "Не удалось разобрать сведения Huangguo", "黄果短剧请求失败": "Ошибка запроса к Huangguo", "黄果短剧需要登录后访问": "Войдите, чтобы получить доступ к Huangguo"},
-    "ar": {"AI 换脸": "تبديل الوجوه بالذكاء الاصطناعي", "黄果短剧": "مسلسلات Huangguo القصيرة", "黄果短剧作品不存在": "لم يُعثر على العمل في هوانغو", "黄果短剧作品或分集不存在": "لم يُعثر على العمل أو الحلقة في هوانغو", "黄果短剧分类无效": "تصنيف هوانغو غير صالح", "黄果短剧分集不存在": "لم يُعثر على الحلقة في هوانغو", "黄果短剧列表无效": "قائمة هوانغو غير صالحة", "黄果短剧列表解析失败": "تعذّر تحليل قائمة هوانغو", "黄果短剧列表请求失败": "تعذّر جلب قائمة هوانغو", "黄果短剧播放地址无效": "رابط تشغيل هوانغو غير صالح", "黄果短剧榜单无效": "قائمة ترتيب هوانغو غير صالحة", "黄果短剧访问受限": "الوصول إلى هوانغو مقيّد", "黄果短剧该分集使用暂不支持的播放方式": "تستخدم هذه الحلقة من هوانغو طريقة تشغيل غير مدعومة حاليًا", "黄果短剧该分集暂无可用播放地址": "لا يتوفر حاليًا رابط تشغيل لهذه الحلقة من هوانغو", "黄果短剧详情解析失败": "تعذّر تحليل تفاصيل هوانغو", "黄果短剧请求失败": "فشل الطلب إلى هوانغو", "黄果短剧需要登录后访问": "سجّل الدخول للوصول إلى هوانغو"},
-  },
   key: 'huangguo',
-  name: '黄果短剧',
-  version: '0.0.17', minAppVersion: '0.13.6',
+  name: 'Huangguo Shorts',
+  version: '0.0.18', minAppVersion: '0.13.6',
   type: 'video',
   category: 'aiDrama',
   color: '#F2AD24',
-  description: 'AI短剧与漫剧，支持分类、排行、搜索和分集播放',
+  description: 'AI short dramas and motion comics with categories, rankings, search, and episode playback',
   homepage: 'https://huangguoai.com',
   domains: ['huangguoai.com'],
   language: 'zh',
@@ -34,35 +25,35 @@ Park.register({
     requestHeaders: {'x-cdn-auth': {scope: 'playback-origin'}, 'x-cdn-app': {scope: 'playback-origin'}}},
   defaultFeed: 'recommend',
   feeds: [
-    { key: 'recommend', label: '推荐' },
-    { key: 'latest', label: '最新' },
+    { key: 'recommend', label: 'Recommended' },
+    { key: 'latest', label: 'Latest' },
     {
-      key: 'category', label: '分类', options: [
+      key: 'category', label: 'Categories', options: [
         {
-          key: 'category', label: '类型', type: 'select', default: 'ai-duanju',
+          key: 'category', label: 'Type', type: 'select', default: 'ai-duanju',
           values: [
-            { value: 'ai-duanju', label: 'AI短剧' },
-            { value: 'ai-manju', label: 'AI 漫剧' },
-            { value: 'ai-huanlian', label: 'AI 换脸' },
-            { value: 'ai-mogai', label: 'AI 魔改' },
+            { value: 'ai-duanju', label: 'AI short dramas' },
+            { value: 'ai-manju', label: 'AI motion comics' },
+            { value: 'ai-huanlian', label: 'AI face swaps' },
+            { value: 'ai-mogai', label: 'AI remixes' },
           ],
         },
       ],
     },
     {
-      key: 'ranking', label: '排行榜', options: [
+      key: 'ranking', label: 'Rankings', options: [
         {
-          key: 'ranking', label: '榜单', type: 'select', default: 'hot',
+          key: 'ranking', label: 'Chart', type: 'select', default: 'hot',
           values: [
-            { value: 'hot', label: '热门榜' },
-            { value: 'recommend', label: '推荐榜' },
-            { value: 'potential', label: '潜力榜' },
+            { value: 'hot', label: 'Popular chart' },
+            { value: 'recommend', label: 'Recommended chart' },
+            { value: 'potential', label: 'Rising chart' },
           ],
         },
       ],
     },
   ],
-  searchHint: '搜索作品名、标签或作者',
+  searchHint: 'Search titles, tags or authors',
 
   BASE: 'https://huangguoai.com',
   COVER_ASPECT: 374 / 420,
@@ -91,7 +82,7 @@ Park.register({
 
   workId(value) {
     const id = String(value || '');
-    if (!/^[1-9]\d*$/.test(id)) throw Park.error('NOT_FOUND', '黄果短剧作品不存在');
+    if (!/^[1-9]\d*$/.test(id)) throw Park.error('NOT_FOUND', 'Huangguo work not found');
     return id;
   },
 
@@ -99,10 +90,10 @@ Park.register({
     const res = await this.http.get(this.BASE + path, {
       params, headers: { Referer: this.BASE + '/', 'Cache-Control': 'no-cache' },
     });
-    if (res.status === 401) throw Park.error('LOGIN_REQUIRED', '黄果短剧需要登录后访问');
-    if (res.status === 403) throw Park.error('BLOCKED', '黄果短剧访问受限');
-    if (res.status === 404) throw Park.error('NOT_FOUND', '黄果短剧作品或分集不存在');
-    if (!res.ok) throw Park.error('HTTP', '黄果短剧请求失败', { status: res.status });
+    if (res.status === 401) throw Park.error('LOGIN_REQUIRED', 'Sign in to access Huangguo Shorts');
+    if (res.status === 403) throw Park.error('BLOCKED', 'Access to Huangguo Shorts is restricted');
+    if (res.status === 404) throw Park.error('NOT_FOUND', 'Huangguo work or episode not found');
+    if (!res.ok) throw Park.error('HTTP', 'Huangguo request failed', { status: res.status });
     return res;
   },
 
@@ -142,7 +133,7 @@ Park.register({
     // The header's search suggestions also contain cards; scope to the main content so an empty search does not return recommended works.
     const main = doc.querySelector('main');
     if (!main || !main.querySelector('.hg-list-page, .hg-card-grid, .hg-rank-list')) {
-      throw Park.error('PARSE', '黄果短剧列表解析失败');
+      throw Park.error('PARSE', 'Could not parse the Huangguo list');
     }
     const items = this.parseCards(main, ranking);
     let totalPages = page;
@@ -162,22 +153,22 @@ Park.register({
 
   async categoryPage(category, page) {
     if (!['ai-duanju', 'ai-manju', 'ai-huanlian', 'ai-mogai'].includes(category)) {
-      throw Park.error('CONFIG', '黄果短剧分类无效');
+      throw Park.error('CONFIG', 'Invalid Huangguo category');
     }
     const res = await this.request('/api/videos/category/' + category, { sort: 'hot', page, size: 20 });
     let payload;
     try { payload = JSON.parse(res.body); } catch (_) {
-      throw Park.error('PARSE', '黄果短剧列表解析失败');
+      throw Park.error('PARSE', 'Could not parse the Huangguo list');
     }
     if (Number(payload.status) !== 1) {
       const message = String(payload.msg || '');
-      if (/登录|登入|login|unauthorized/i.test(message)) throw Park.error('LOGIN_REQUIRED', '黄果短剧需要登录后访问');
-      if (/权限|会员|付费|受限|forbidden/i.test(message)) throw Park.error('BLOCKED', '黄果短剧访问受限');
-      throw Park.error('PARSE', '黄果短剧列表请求失败');
+      if (/登录|登入|login|unauthorized/i.test(message)) throw Park.error('LOGIN_REQUIRED', 'Sign in to access Huangguo Shorts');
+      if (/权限|会员|付费|受限|forbidden/i.test(message)) throw Park.error('BLOCKED', 'Access to Huangguo Shorts is restricted');
+      throw Park.error('PARSE', 'Could not fetch the Huangguo list');
     }
     const data = payload.data;
     if (!data || !Array.isArray(data.items) || !data.pagination || Number(data.pagination.page) !== page) {
-      throw Park.error('PARSE', '黄果短剧列表解析失败');
+      throw Park.error('PARSE', 'Could not parse the Huangguo list');
     }
     const items = data.items.filter(it => it && /^\d+$/.test(String(it.id)) && it.title).map(it => ({
       id: String(it.id), title: String(it.title), cover: this.absolute(it.cover),
@@ -199,11 +190,11 @@ Park.register({
       // The site's current rankings are a fixed set with no next page; do not keep returning the first page as the next page.
       if (page > 1) return { items: [], page, totalPages: 1, hasNext: false };
       const ranking = options.ranking || 'hot';
-      if (!['hot', 'recommend', 'potential'].includes(ranking)) throw Park.error('CONFIG', '黄果短剧榜单无效');
+      if (!['hot', 'recommend', 'potential'].includes(ranking)) throw Park.error('CONFIG', 'Invalid Huangguo chart');
       return this.parseList(await this.document('/ranks/' + ranking + '/'), page, true);
     }
     const route = { recommend: 'recommend', latest: 'newest' }[key];
-    if (!route) throw Park.error('CONFIG', '黄果短剧列表无效');
+    if (!route) throw Park.error('CONFIG', 'Invalid Huangguo list');
     return this.parseList(await this.document('/' + route + (page > 1 ? '/' + page : '') + '/'), page);
   },
 
@@ -216,12 +207,12 @@ Park.register({
 
   initialData(doc, id) {
     const node = doc.querySelector('#videoInitialData');
-    if (!node) throw Park.error('PARSE', '黄果短剧详情解析失败');
+    if (!node) throw Park.error('PARSE', 'Could not parse Huangguo details');
     let data;
     try { data = JSON.parse(node.textContent || ''); } catch (_) {
-      throw Park.error('PARSE', '黄果短剧详情解析失败');
+      throw Park.error('PARSE', 'Could not parse Huangguo details');
     }
-    if (!data || String(data.id) !== id || !data.title) throw Park.error('NOT_FOUND', '黄果短剧作品不存在');
+    if (!data || String(data.id) !== id || !data.title) throw Park.error('NOT_FOUND', 'Huangguo work not found');
     return data;
   },
 
@@ -233,10 +224,10 @@ Park.register({
       const match = /\/video\/(\d+)\/(?:ep-(\d+)\/?)?(?:[?#].*)?$/.exec(a.getAttribute('href') || '');
       if (!/^[1-9]\d*$/.test(ep) || !match || match[1] !== id || (match[2] || '1') !== ep || seen.has(ep)) continue;
       seen.add(ep);
-      chapters.push({ id: ep, title: '第' + ep + '集' });
+      chapters.push({ id: ep, title: 'Episode ' + ep });
     }
     if (!chapters.length && doc.querySelector('[data-ep-id]')) {
-      throw Park.error('PARSE', '黄果短剧详情解析失败');
+      throw Park.error('PARSE', 'Could not parse Huangguo details');
     }
     return chapters.length ? chapters : null;
   },
@@ -245,27 +236,27 @@ Park.register({
     const work = this.workId(value), parent = req.parentId == null ? null : String(req.parentId);
     const episode = req.context?.episodeId;
     const ep = episode == null || episode === '_' ? 1 : Number(episode);
-    if (!Number.isSafeInteger(ep) || ep < 1 || (parent && !/^[1-9]\d*$/.test(parent))) throw Park.error('CONFIG', '评论参数无效');
-    if (req.sort && req.sort !== 'default') throw Park.error('UNSUPPORTED', '评论暂不支持此操作');
+    if (!Number.isSafeInteger(ep) || ep < 1 || (parent && !/^[1-9]\d*$/.test(parent))) throw Park.error('CONFIG', 'Invalid comment parameters');
+    if (req.sort && req.sort !== 'default') throw Park.error('UNSUPPORTED', 'This comment operation is unavailable');
     let page = this.pageNumber(req.page), previous = [], revision = '';
     if (req.cursor) {
       let state; try { state = JSON.parse(req.cursor); } catch (_) {}
-      if (!state || state.work !== work || state.ep !== ep || state.parent !== parent || state.page !== page || !Array.isArray(state.ids) || typeof state.revision !== 'string') throw Park.error('CONFIG', '评论参数无效');
+      if (!state || state.work !== work || state.ep !== ep || state.parent !== parent || state.page !== page || !Array.isArray(state.ids) || typeof state.revision !== 'string') throw Park.error('CONFIG', 'Invalid comment parameters');
       previous = state.ids; revision = state.revision;
     }
     const path = '/api/videos/' + work + '/comments' + (parent ? '/' + parent + '/replies' : '');
     const read = async () => {
       const response = await this.request(path, {page, size: 12, ...(parent ? {} : {ep}), ...(revision ? {revision} : {})});
-      let payload; try { payload = response.json(); } catch (_) { throw Park.error('PARSE', '评论数据无效'); }
+      let payload; try { payload = response.json(); } catch (_) { throw Park.error('PARSE', 'Invalid comment data'); }
       const data = payload?.data;
-      if (Number(payload?.status) !== 1 || !Array.isArray(data?.items) || !data.pagination || (!parent && Number(data.ep) !== ep)) throw Park.error('PARSE', '评论数据无效');
+      if (Number(payload?.status) !== 1 || !Array.isArray(data?.items) || !data.pagination || (!parent && Number(data.ep) !== ep)) throw Park.error('PARSE', 'Invalid comment data');
       return data;
     };
     let data = await read(), reset = false;
     if (page > 1 && (data.reset === true || (revision && data.revision !== revision))) {
       page = 1; previous = []; revision = ''; reset = true; data = await read();
     }
-    if (Number(data.pagination.page) !== page || typeof data.revision !== 'string') throw Park.error('PARSE', '评论数据无效');
+    if (Number(data.pagination.page) !== page || typeof data.revision !== 'string') throw Park.error('PARSE', 'Invalid comment data');
     const map = (row, parentId) => {
       const id = String(row?.id || ''), body = Park.comments.text(String(row?.content || row?.text || ''));
       if (!/^[1-9]\d*$/.test(id) || !body.length) return null;
@@ -275,7 +266,7 @@ Park.register({
     };
     const seen = new Set(previous), items = [];
     for (const row of data.items) { const item = map(row, parent); if (item && !seen.has(item.id)) {seen.add(item.id); items.push(item);} }
-    if (data.items.length && !items.length && !data.items.every(row => previous.includes(String(row.id)))) throw Park.error('PARSE', '评论数据无效');
+    if (data.items.length && !items.length && !data.items.every(row => previous.includes(String(row.id)))) throw Park.error('PARSE', 'Invalid comment data');
     const hasNext = items.length > 0 && page < Number(data.pagination.pages);
     return {items, page, reset, total: Number(data.pagination.total) || 0, hasNext,
       cursor: hasNext ? JSON.stringify({work, ep, parent, page: page + 1, revision: data.revision, ids: [...seen]}) : null};
@@ -295,7 +286,7 @@ Park.register({
       views: Park.utils.parseCount(data.views || ''),
       likes: Number(data.likesNum) || null,
       uploaded: data.time || '',
-      tags: tags.length ? [{ namespace: 'tag', label: '标签', tags }] : [],
+      tags: tags.length ? [{ namespace: 'tag', label: 'Tags', tags }] : [],
       chapters: this.episodes(doc, id),
       related: this.parseCards(doc.querySelector('#related-grid, .hg-play__related')).filter(it => it.id !== id),
     };
@@ -304,28 +295,28 @@ Park.register({
   async videos(value, episodeId = '_') {
     const id = this.workId(value), numericId = id;
     const ep = episodeId === '_' ? '1' : String(episodeId);
-    if (!/^[1-9]\d*$/.test(ep)) throw Park.error('NOT_FOUND', 'AI短剧作品或分集不存在');
+    if (!/^[1-9]\d*$/.test(ep)) throw Park.error('NOT_FOUND', 'AI short drama or episode not found');
     const response = await this.http.post(this.BASE + '/api/videos/' + numericId + '/episodes/' + ep + '/playback', {
       json: {}, readOnly: true, headers: {Referer: this.BASE + '/', Origin: this.BASE},
     });
     if (!response.ok) throw Park.error('HTTP', 'HTTP {status}', {status: response.status, params: {status: response.status}});
     const result = response.json(), data = result?.data;
-    if (result?.status !== 1 || !data) throw Park.error('NOT_FOUND', 'AI短剧该分集暂无可用播放地址');
-    if (String(data.id) !== numericId || String(data.n ?? data.ep) !== ep || data.manifest_method !== 'GET') throw Park.error('PARSE', '媒体数据无效');
+    if (result?.status !== 1 || !data) throw Park.error('NOT_FOUND', 'No playable URL is available for this AI short drama episode');
+    if (String(data.id) !== numericId || String(data.n ?? data.ep) !== ep || data.manifest_method !== 'GET') throw Park.error('PARSE', 'Invalid media data');
     const raw = data.streams?.main;
     let target;
     try { target = new URL(raw); } catch (_) {}
-    if (!target) throw Park.error('PARSE', '媒体数据无效');
+    if (!target) throw Park.error('PARSE', 'Invalid media data');
     const headers = {Referer: this.BASE + '/'};
     if (data.cdn?.m3u8Enabled) {
       if (data.cdn.authKey !== 'x-cdn-auth' || typeof data.cdn.authValue !== 'string' || !data.cdn.authValue ||
-          !/^[0-9]{1,12}$/.test(String(data.cdn.app))) throw Park.error('PARSE', '媒体数据无效');
+          !/^[0-9]{1,12}$/.test(String(data.cdn.app))) throw Park.error('PARSE', 'Invalid media data');
       headers['x-cdn-auth'] = data.cdn.authValue;
       headers['x-cdn-app'] = String(data.cdn.app);
     }
-    return [{quality: 0, label: '原画', url: target.href, headers, preferred: true, format: 'hls', fallbackHosts: {'mts.hhjd.mobi': ['ts.zhixunkeji.xyz', 'tx.doudou520.online']}}];
+    return [{quality: 0, label: 'Original quality', url: target.href, headers, preferred: true, format: 'hls', fallbackHosts: {'mts.hhjd.mobi': ['ts.zhixunkeji.xyz', 'tx.doudou520.online']}}];
   },
 });
 
 // This plugin declares its own update subscription dimensions and keeps the existing browse entries.
-Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"},{"key":"work","label":"作品连载","hint":"作品编号或详情链接"}]});
+Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"Search keyword","hint":"Enter a work, author or topic keyword"},{"key":"filter","label":"Tag or author filter","hint":"Add from the detail page tag menu"},{"key":"work","label":"Serial work","hint":"Work ID or detail link"}]});

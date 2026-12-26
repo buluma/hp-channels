@@ -1,52 +1,43 @@
 /* The WordPress ID entry parses the current page; the playback signature is re-fetched every time. */
 Park.register({
-  i18n: {
-    "zh-Hant": {"竖屏短视频，支持连续播放和搜索": "直式短影片，支援連續播放和搜尋"},
-    "ja": {"竖屏短视频，支持连续播放和搜索": "連続再生と検索に対応する縦型動画"},
-    "ko": {"竖屏短视频，支持连续播放和搜索": "연속 재생과 검색을 지원하는 세로 동영상"},
-    "en": {"竖屏短视频，支持连续播放和搜索": "Vertical videos with continuous playback and search"},
-    "es": {"竖屏短视频，支持连续播放和搜索": "Vídeos verticales con reproducción continua y búsqueda"},
-    "ru": {"竖屏短视频，支持连续播放和搜索": "Вертикальные видео с непрерывным просмотром и поиском"},
-    "ar": {"竖屏短视频，支持连续播放和搜索": "مقاطع عمودية تدعم التشغيل المتواصل والبحث"},
-  },
-  key: 'fyptt', name: 'Fyptt', version: '0.0.9', minAppVersion: '0.13.6', type: 'video', category: 'shortvideo',
-  color: '#F34468', description: '竖屏短视频，支持连续播放和搜索', language: 'en',
+  key: 'fyptt', name: 'Fyptt', version: '0.0.10', minAppVersion: '0.13.6', type: 'video', category: 'shortvideo',
+  color: '#F34468', description: 'Vertical videos with continuous playback and search', language: 'en',
   homepage: 'https://fyptt.to/', domains: ['fyptt.to'], network: {mode: 'native', vpnHint: true},
   imageHeaders: {Referer: 'https://fyptt.to/'},
   media: {mode: 'native', scope: 'session', origin: 'https://fyptt.to'},
   idPattern: '^[1-9]\\d{0,11}$', linkPatterns: ['fyptt\\.to/([1-9]\\d{0,11})/'],
-  defaultFeed: 'latest', feeds: [{key: 'latest', label: '最新'}, {key: 'categories', label: '分类', options: [{key: 'category', label: '分类', default: '', dynamic: true, values: []}]}], searchHint: '搜索作品名或标签',
+  defaultFeed: 'latest', feeds: [{key: 'latest', label: 'Latest'}, {key: 'categories', label: 'Categories', options: [{key: 'category', label: 'Categories', default: '', dynamic: true, values: []}]}], searchHint: 'Search titles or tags',
   BASE: 'https://fyptt.to',
   async filterOptions(req) {
     if (req.scope !== 'feed' || req.feed !== 'categories' || req.filter !== 'category') return [];
-    const {doc} = await this.document(this.BASE + '/'), values = [{value: '', label: '全部'}], seen = new Set();
+    const {doc} = await this.document(this.BASE + '/'), values = [{value: '', label: 'All'}], seen = new Set();
     for (const a of doc.querySelectorAll('nav a[href],#menu-menu-1 a[href]')) {
       const u = Park.url.site(this, a.getAttribute('href')), label = Park.html.text(a);
       if (!u || !/^\/(?:tiktok-[a-z-]+|instagram-porn|nsfw-tiktok|sexy-tiktok)\/$/.test(u.pathname) || !label || seen.has(u.pathname)) continue;
       seen.add(u.pathname); values.push({value: u.pathname, label});
     }
-    if (!seen.size) throw Park.error('PARSE', '未找到分类'); return values;
+    if (!seen.size) throw Park.error('PARSE', 'No categories found'); return values;
   },
   validId(value) {
     const id = String(value);
-    if (!/^[1-9]\d{0,11}$/.test(id)) throw Park.error('NOT_FOUND', '影片编号无效');
+    if (!/^[1-9]\d{0,11}$/.test(id)) throw Park.error('NOT_FOUND', 'Invalid video code');
     return id;
   },
   siteUrl(value) { return !!Park.url.site(this, value); },
   listUrl(value, keyword = '', category = '') {
     let u;
-    try { u = new URL(value, this.BASE); } catch (_) { throw Park.error('CONFIG', '短视频分页数据无效'); }
+    try { u = new URL(value, this.BASE); } catch (_) { throw Park.error('CONFIG', 'Invalid short video pagination'); }
     const path = category || '/';
     if (!this.siteUrl(u) || !(u.pathname === path || u.pathname.startsWith(path + 'page/') && /^[1-9]\d*\/$/.test(u.pathname.slice((path + 'page/').length)))
-      || (u.searchParams.get('s') || '') !== keyword) throw Park.error('CONFIG', '短视频分页数据无效');
+      || (u.searchParams.get('s') || '') !== keyword) throw Park.error('CONFIG', 'Invalid short video pagination');
     return u.href;
   },
   async document(url) {
     const r = await this.http.get(url, {headers: {Referer: this.BASE + '/'}, timeout: 30000});
-    if (r.status === 404) throw Park.error('NOT_FOUND', '影片不存在');
-    if (!r.ok) throw Park.error('HTTP', '短视频请求失败');
+    if (r.status === 404) throw Park.error('NOT_FOUND', 'Video not found');
+    if (!r.ok) throw Park.error('HTTP', 'Short video request failed');
     const finalUrl = Park.url.response(this, r, url);
-    if (r.body.length > 4 * 1024 * 1024) throw Park.error('PARSE', '短视频数据解析失败');
+    if (r.body.length > 4 * 1024 * 1024) throw Park.error('PARSE', 'Could not parse short video data');
     return {doc: Park.html.parse(r.body), url: finalUrl.href};
   },
   cards(doc) {
@@ -71,16 +62,16 @@ Park.register({
     const {doc} = await this.document(url), next = doc.querySelector('a.page-numbers.next');
     const cursor = next ? this.listUrl(next.getAttribute('href'), keyword, category) : undefined;
     const items = this.cards(doc);
-    if (!items.length && !doc.querySelector('.fl-post-grid, .fl-post-grid-empty')) throw Park.error('PARSE', '短视频数据解析失败');
+    if (!items.length && !doc.querySelector('.fl-post-grid, .fl-post-grid-empty')) throw Park.error('PARSE', 'Could not parse short video data');
     return {items, page, hasNext: !!cursor, cursor};
   },
   async feed(key, req = {}) {
     if (key === 'categories') {
       const category = String(req.options?.category || '');
-      if (category && !/^\/(?:tiktok-[a-z-]+|instagram-porn|nsfw-tiktok|sexy-tiktok)\/$/.test(category)) throw Park.error('CONFIG', '分类无效');
+      if (category && !/^\/(?:tiktok-[a-z-]+|instagram-porn|nsfw-tiktok|sexy-tiktok)\/$/.test(category)) throw Park.error('CONFIG', 'Invalid category');
       return this.listing(req, '', category);
     }
-    if (key !== 'latest') throw Park.error('CONFIG', '未知视频列表');
+    if (key !== 'latest') throw Park.error('CONFIG', 'Unknown video list');
     return this.listing(req);
   },
   async search(req = {}) {
@@ -90,7 +81,7 @@ Park.register({
   async detailDocument(id) {
     id = this.validId(id);
     const result = await this.document(this.BASE + '/?p=' + id), u = new URL(result.url);
-    if (!(u.pathname.startsWith('/' + id + '/') || u.pathname === '/' && u.searchParams.get('p') === id)) throw Park.error('NOT_FOUND', '影片不存在');
+    if (!(u.pathname.startsWith('/' + id + '/') || u.pathname === '/' && u.searchParams.get('p') === id)) throw Park.error('NOT_FOUND', 'Video not found');
     return result;
   },
   async detail(id) {
@@ -98,7 +89,7 @@ Park.register({
     const {doc, url} = await this.detailDocument(id);
     const title = Park.html.text(doc.querySelector('h1.fl-post-title, h1.entry-title')) || doc.querySelector('meta[property="og:title"]')?.getAttribute('content');
     const cover = doc.querySelector('meta[property="og:image"]')?.getAttribute('content');
-    if (!title || !cover) throw Park.error('PARSE', '短视频数据解析失败');
+    if (!title || !cover) throw Park.error('PARSE', 'Could not parse short video data');
     return {id, title, cover, coverAspect: 9/16, url, tags: [], chapters: null};
   },
   mediaUrl(value) {
@@ -115,18 +106,18 @@ Park.register({
       const u = new URL(node.getAttribute('src'), this.BASE);
       if (this.siteUrl(u) && ['/fypttstr.php', '/fypttjwstrhls.php'].includes(u.pathname)) { embed = u.href; break; }
     }
-    if (!embed) throw Park.error('UNSUPPORTED', '此影片暂无可用播放地址');
+    if (!embed) throw Park.error('UNSUPPORTED', 'No playable URL is available for this video');
     const {doc: player} = await this.document(embed), videos = [];
     for (const s of player.querySelectorAll('video source[src], video-js source[src]')) {
       const url = this.mediaUrl(s.getAttribute('src'));
-      if (url && !videos.some(v => v.url === url)) videos.push({url, quality: 0, label: '原画',
+      if (url && !videos.some(v => v.url === url)) videos.push({url, quality: 0, label: 'Original quality',
         format: /\.m3u8$/i.test(new URL(url).pathname) ? 'hls' : 'mp4', headers: {Referer: embed}});
     }
-    if (!videos.length) throw Park.error('UNSUPPORTED', '此影片暂无可用播放地址');
+    if (!videos.length) throw Park.error('UNSUPPORTED', 'No playable URL is available for this video');
     videos[0].preferred = true;
     return videos;
   },
 });
 
 // This plugin declares its own update subscription dimensions and keeps the existing browse entries.
-Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"}]});
+Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"Search keyword","hint":"Enter a work, author or topic keyword"},{"key":"filter","label":"Tag or author filter","hint":"Add from the detail page tag menu"}]});

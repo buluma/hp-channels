@@ -1,7 +1,7 @@
 Park.register({
-  key: 'metadata-javbus', name: 'JavBus', version: '0.0.6', minAppVersion: '0.11.0',
+  key: 'metadata-javbus', name: 'JavBus', version: '0.0.7', minAppVersion: '0.11.0',
   type: 'video', category: 'jav', metadataOnly: true,
-  description: '作品资料与磁链', homepage: 'https://www.javbus.com/',
+  description: 'Work information and magnet links', homepage: 'https://www.javbus.com/',
   domains: ['javbus.com'], network: {
     mode: 'browser', origin: 'https://www.javbus.com', vpnHint: true,
     confirmation: {
@@ -95,49 +95,40 @@ Park.register({
           ],
         },
       },
-      message: '站点年龄确认未自动完成，请重试',
+      message: 'Automatic age confirmation did not complete. Please try again.',
     },
   },
   imageHeaders: { Referer: 'https://www.javbus.com/' },
-  i18n: {
-    'zh-Hant': { '作品资料与磁链': '作品資料與磁鏈' },
-    ja: { '作品资料与磁链': '作品情報とマグネットリンク' },
-    ko: { '作品资料与磁链': '작품 정보 및 마그넷 링크' },
-    en: { '作品资料与磁链': 'Work information and magnet links' },
-    es: { '作品资料与磁链': 'Información de obras y enlaces magnet' },
-    ru: { '作品资料与磁链': 'Сведения о произведениях и magnet-ссылки' },
-    ar: { '作品资料与磁链': 'معلومات الأعمال وروابط ماغنت' },
-  },
 
   defaultFeed: 'censored',
   feeds: ['censored', 'uncensored'].map(key => ({ key,
-    label: key === 'censored' ? '有码' : '无码',
+    label: key === 'censored' ? 'Censored' : 'Uncensored',
     options: [
-      { key: 'genre', label: '分类', dynamic: true, default: '' },
-      { key: 'magnet', label: '磁链资源', default: 'all', values: [
-        { value: 'all', label: '全部' }, { value: 'yes', label: '含磁链' },
+      { key: 'genre', label: 'Categories', dynamic: true, default: '' },
+      { key: 'magnet', label: 'Magnet resources', default: 'all', values: [
+        { value: 'all', label: 'All' }, { value: 'yes', label: 'With magnets' },
       ] },
     ],
   })),
   searchFilters: [
-    { key: 'scope', label: '分类', default: 'censored', values: [
-      { value: 'censored', label: '有码' }, { value: 'uncensored', label: '无码' },
+    { key: 'scope', label: 'Categories', default: 'censored', values: [
+      { value: 'censored', label: 'Censored' }, { value: 'uncensored', label: 'Uncensored' },
     ] },
-    { key: 'magnet', label: '磁链资源', default: 'all', values: [
-      { value: 'all', label: '全部' }, { value: 'yes', label: '含磁链' },
+    { key: 'magnet', label: 'Magnet resources', default: 'all', values: [
+      { value: 'all', label: 'All' }, { value: 'yes', label: 'With magnets' },
     ] },
   ],
   async filterOptions(req) {
     const base = req.feed === 'uncensored' ? 'uncensored/' : '';
     const {doc} = await this.page(`${this.homepage}${base}genre`);
-    const values = new Map([['', {value: '', label: '全部'}]]);
+    const values = new Map([['', {value: '', label: 'All'}]]);
     for (const row of doc.querySelectorAll(`a[href*="/${base}genre/"]`)) {
       const url = Park.url.parse(row.getAttribute('href'), this.homepage, this.domains);
       const match = url?.pathname.match(/^\/(?:uncensored\/)?genre\/([a-z0-9_-]+)\/?$/i);
       const label = Park.html.text(row);
       if (match && label) values.set(match[1], {value: match[1], label});
     }
-    if (values.size < 2) throw Park.error('PARSE', '动态筛选选项无效');
+    if (values.size < 2) throw Park.error('PARSE', 'Invalid dynamic filter options');
     return [...values.values()];
   },
   listItems(doc) {
@@ -157,14 +148,14 @@ Park.register({
     const page = await this.page(url, {empty404: true});
     if (!page) return {items: [], hasNext: false};
     const items = this.listItems(page.doc);
-    if (!items.length && !page.doc.querySelector('#waterfall, .alert, .not-found')) throw Park.error('PARSE', '作品资料无效');
+    if (!items.length && !page.doc.querySelector('#waterfall, .alert, .not-found')) throw Park.error('PARSE', 'Invalid work information');
     return {items, hasNext: !!page.doc.querySelector('#next, a[name="nextpage"], .pagination li.active + li a')};
   },
   async feed(key, req = {}) {
     const page = Math.max(1, Math.floor(Number(req.page) || 1));
     const base = key === 'uncensored' ? 'uncensored/' : '';
     const genre = String(req.options?.genre || '');
-    if (genre && !/^[a-z0-9_-]+$/i.test(genre)) throw Park.error('CONFIG', '筛选条件无效');
+    if (genre && !/^[a-z0-9_-]+$/i.test(genre)) throw Park.error('CONFIG', 'Invalid filter conditions');
     // The canonical path of section front pages has no trailing slash, so filters are not lost on redirect.
     const path = genre ? `${base}genre/${encodeURIComponent(genre)}${page > 1 ? `/${page}` : ''}`
       : page > 1 ? `${base}page/${page}` : base.replace(/\/$/, '');
@@ -174,7 +165,7 @@ Park.register({
   },
   async search(req = {}) {
     const keyword = String(req.keyword || '').trim();
-    if (!keyword || keyword.length > 256) throw Park.error('CONFIG', '请输入关键词');
+    if (!keyword || keyword.length > 256) throw Park.error('CONFIG', 'Enter a keyword');
     const page = Math.max(1, Math.floor(Number(req.page) || 1));
     const base = req.filters?.scope === 'uncensored' ? 'uncensored/' : '';
     const url = new URL(`${base}search/${encodeURIComponent(keyword)}${page > 1 ? `/${page}` : ''}`, this.homepage);
@@ -192,7 +183,7 @@ Park.register({
   },
   identity(value) {
     const id = String(value || '').trim();
-    if (!/^[a-z0-9][a-z0-9_-]{1,100}$/i.test(id)) throw Park.error('NOT_FOUND', '作品编号无效');
+    if (!/^[a-z0-9][a-z0-9_-]{1,100}$/i.test(id)) throw Park.error('NOT_FOUND', 'Invalid work ID');
     return id;
   },
   async page(url, { empty404 = false, headers = {} } = {}) {
@@ -203,18 +194,18 @@ Park.register({
     if (doc.querySelector('#ageVerify, input[name^="userAnswers"]') ||
         /\/doc\/driver-verify/.test(response.url || '') ||
         /Age Verification JavBus/i.test(Park.html.text(doc.querySelector('title')))) {
-      throw Park.error('CONFIRM_REQUIRED', '站点验证暂未完成', { url: response.url || url });
+      throw Park.error('CONFIRM_REQUIRED', 'Site verification is still pending', { url: response.url || url });
     }
     return { doc, body: response.body };
   },
   async metadataSearch(value) {
     const keyword = String(value || '').trim();
-    if (!keyword || keyword.length > 256) throw Park.error('CONFIG', '请输入关键词');
+    if (!keyword || keyword.length > 256) throw Park.error('CONFIG', 'Enter a keyword');
     const page = await this.page(`${this.homepage}search/${encodeURIComponent(keyword)}`, { empty404: true });
     if (!page) return [];
     const items = this.listItems(page.doc);
     if (!items.length && !page.doc.querySelector('#waterfall, .alert, .not-found')) {
-      throw Park.error('PARSE', '作品资料无效');
+      throw Park.error('PARSE', 'Invalid work information');
     }
     return items.slice(0, 100);
   },
@@ -223,7 +214,7 @@ Park.register({
     const { doc, body } = await this.page(url);
     const title = Park.html.text(doc.querySelector('.container h3'));
     const cover = this.image(doc.querySelector('a.bigImage')?.getAttribute('href'));
-    if (!title || !doc.querySelector('.info') || !cover) throw Park.error('PARSE', '作品资料无效');
+    if (!title || !doc.querySelector('.info') || !cover) throw Park.error('PARSE', 'Invalid work information');
     const fields = {};
     for (const row of doc.querySelectorAll('.info p')) {
       const header = row.querySelector('.header');
@@ -246,7 +237,7 @@ Park.register({
     this.magnetPages.set(id, { vars, body });
     while (this.magnetPages.size > 10) this.magnetPages.delete(this.magnetPages.keys().next().value);
     const code = fields['識別碼'] || fields['识别码'];
-    if (!code) throw Park.error('PARSE', '作品资料无效');
+    if (!code) throw Park.error('PARSE', 'Invalid work information');
     return { id, code, title, cover, url,
       releaseDate: fields['發行日期'] || fields['发行日期'] || '',
       duration: fields['長度'] || fields['长度'] || '',
@@ -274,11 +265,11 @@ Park.register({
       const quality = [name, ...labels, ...[...row.querySelectorAll('[title]')].map(e => e.getAttribute('title'))].join(' ');
       if (/\b(?:8k|4320p)\b/i.test(quality)) labels.push('8K');
       if (/\b(?:4k|2160p|uhd)\b/i.test(quality)) labels.push('4K');
-      if (/超清/.test(quality)) labels.push('超清');
+      if (/超清/.test(quality)) labels.push('Full HD');
       if (/\b1080[pi]?\b|full\s*hd|fhd/i.test(quality)) labels.push('1080p');
       if (/\b720p?\b/i.test(quality)) labels.push('720p');
-      if (/高清|高[畫画]質|\bhd\b/i.test(quality)) labels.push('高清');
-      if (/字幕|中字|中文|\b(?:chs|cht)\b/i.test(quality)) labels.push('字幕');
+      if (/高清|高[畫画]質|\bhd\b/i.test(quality)) labels.push('HD');
+      if (/字幕|中字|中文|\b(?:chs|cht)\b/i.test(quality)) labels.push('Subtitles');
       if (unique.has(key)) labels.push(...unique.get(key).tags);
       unique.set(key, { url: url.href, name, size: Park.html.text(cells[1]), date: Park.html.text(cells[2]), tags: [...new Set(labels)] });
     }
@@ -290,7 +281,7 @@ Park.register({
     const { vars, body } = this.magnetPages.get(id), initial = this.parseMagnets(body);
     if (!/^\d{1,18}$/.test(vars.gid || '') || !vars.img || !/^[01]$/.test(vars.uc || '0')) {
       if (initial.length) return initial;
-      throw Park.error('PARSE', '作品资料无效');
+      throw Park.error('PARSE', 'Invalid work information');
     }
     const url = new URL('ajax/uncledatoolsbyajax.php', this.homepage);
     for (const [key, value] of Object.entries({ gid: vars.gid, lang: 'zh', img: vars.img, uc: vars.uc || '0', floor: '1' })) {
@@ -298,7 +289,7 @@ Park.register({
     }
     const page = await this.page(url.href, { headers: { Referer: this.homepage + encodeURIComponent(id), 'X-Requested-With': 'XMLHttpRequest' } });
     if (!/<tr\b/i.test(page.body) && !/暫時沒有|暂时没有|No\s+(?:magnet|data|result)/i.test(page.body)) {
-      throw Park.error('PARSE', '作品资料无效');
+      throw Park.error('PARSE', 'Invalid work information');
     }
     const results = new Map([...initial, ...this.parseMagnets(page.body)].map(row => [new URL(row.url).searchParams.get('xt').toUpperCase(), row]));
     return [...results.values()].slice(0, 500);

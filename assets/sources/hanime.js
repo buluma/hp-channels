@@ -1,33 +1,24 @@
 /* Hanime.tv: public catalog search and in-app HLS playback. */
 Park.register({
-  i18n: {
-    "zh-Hant": {"已编辑": "已編輯", "已删除": "已刪除", "影片列表解析失败":"影片列表解析失敗","里番目录、排行与搜索；支持应用内多清晰度播放":"裏番目錄、排行與搜尋；支援應用內多畫質播放","视频解析失败":"影片解析失敗"},
-    "ja": {"已编辑": "編集済み", "已删除": "削除済み", "影片列表解析失败":"動画一覧の解析に失敗しました","里番目录、排行与搜索；支持应用内多清晰度播放":"アニメのカタログ・ランキング・検索。アプリ内の複数画質再生に対応","视频解析失败":"動画の解析に失敗しました"},
-    "ko": {"已编辑": "수정됨", "已删除": "삭제됨", "影片列表解析失败":"동영상 목록 분석 실패","里番目录、排行与搜索；支持应用内多清晰度播放":"애니메이션 목록, 순위 및 검색; 앱 내 다중 화질 재생 지원","视频解析失败":"동영상 분석 실패"},
-    "en": {"已编辑": "Edited", "已删除": "Deleted", "影片列表解析失败":"Failed to parse video list","里番目录、排行与搜索；支持应用内多清晰度播放":"Anime catalog, rankings and search; supports in-app playback with multiple qualities","视频解析失败":"Failed to resolve video"},
-    "es": {"已编辑": "Editado", "已删除": "Eliminado", "影片列表解析失败":"No se pudo analizar la lista de vídeos","里番目录、排行与搜索；支持应用内多清晰度播放":"Catálogo de anime, clasificación y búsqueda; reproducción en la aplicación con varias calidades","视频解析失败":"No se pudo resolver el vídeo"},
-    "ru": {"已编辑": "Изменено", "已删除": "Удалено", "影片列表解析失败":"Не удалось разобрать список видео","里番目录、排行与搜索；支持应用内多清晰度播放":"Каталог аниме, рейтинг и поиск; воспроизведение в приложении с выбором качества","视频解析失败":"Не удалось получить видео"},
-    "ar": {"已编辑": "معدّل", "已删除": "محذوف", "影片列表解析失败":"تعذر تحليل قائمة الفيديو","里番目录、排行与搜索；支持应用内多清晰度播放":"دليل الأنمي والترتيب والبحث؛ تشغيل داخل التطبيق بجودات متعددة","视频解析失败":"تعذر تحليل الفيديو"},
-  },
-  key: 'hanime', name: 'Hanime.tv', version: '0.0.12', minAppVersion: '0.13.6', type: 'video', category: 'anime',
+  key: 'hanime', name: 'Hanime.tv', version: '0.0.13', minAppVersion: '0.13.6', type: 'video', category: 'anime',
   language: 'en', color: '#EC407A', homepage: 'https://hanime.tv',
-  description: '里番目录、排行与搜索；支持应用内多清晰度播放',
+  description: 'Anime catalog, rankings and search; supports in-app playback with multiple qualities',
   domains: ['hanime.tv', 'hanime-cdn.com', 'guest.freeanimehentai.net'],
   network: {mode: 'native', vpnHint: true},
   media: {mode: 'native', origin: 'https://hanime.tv', scope: 'session'},
   imageHeaders: {Referer: 'https://hanime.tv/'},
-  defaultFeed: 'rank', feeds: [{key: 'rank', label: '排行', options: [
-    {key: 'tag', label: '标签', default: '', dynamic: true, values: []},
-    {key: 'brand', label: '作者', default: '', dynamic: true, dependsOn: ['tag'], values: []},
-  ]}, {key: 'trending', label: '热门'}],
+  defaultFeed: 'rank', feeds: [{key: 'rank', label: 'Ranking', options: [
+    {key: 'tag', label: 'Tags', default: '', dynamic: true, values: []},
+    {key: 'brand', label: 'Author', default: '', dynamic: true, dependsOn: ['tag'], values: []},
+  ]}, {key: 'trending', label: 'Popular'}],
   searchFilters: [
-    {key: 'tag', label: '标签', default: '', dynamic: true, values: []},
-    {key: 'brand', label: '作者', default: '', dynamic: true, dependsOn: ['tag'], values: []},
+    {key: 'tag', label: 'Tags', default: '', dynamic: true, values: []},
+    {key: 'brand', label: 'Author', default: '', dynamic: true, dependsOn: ['tag'], values: []},
   ],
   linkPatterns: ['hanime\\.tv/videos/hentai/([a-z0-9-]+)'], idPattern: '^[a-z0-9-]{1,220}$',
   BASE: 'https://hanime.tv', database: null, databaseAt: 0, pendingDatabase: null,
   idValue(value) {
-    if (!/^[a-z0-9][a-z0-9-]{0,219}$/.test(String(value))) throw Park.error('NOT_FOUND', '影片编号无效');
+    if (!/^[a-z0-9][a-z0-9-]{0,219}$/.test(String(value))) throw Park.error('NOT_FOUND', 'Invalid video code');
     return String(value);
   },
   cover(value) {
@@ -46,9 +37,9 @@ Park.register({
     if (this.database && Date.now() - this.databaseAt < 15 * 60 * 1000) return this.database;
     if (!this.pendingDatabase) this.pendingDatabase = (async () => {
       const r = this.http.ensureOk(await this.http.get('https://guest.freeanimehentai.net/api/v11/search_hvs'));
-      if (r.body.length > 12 * 1024 * 1024) throw Park.error('PARSE', '影片列表解析失败');
+      if (r.body.length > 12 * 1024 * 1024) throw Park.error('PARSE', 'Failed to parse video list');
       const data = r.json(), rows = Array.isArray(data) ? data : data.data;
-      if (!Array.isArray(rows)) throw Park.error('PARSE', '影片列表解析失败');
+      if (!Array.isArray(rows)) throw Park.error('PARSE', 'Failed to parse video list');
       this.database = rows.filter(x => x && typeof x.slug === 'string' && typeof x.name === 'string');
       this.databaseAt = Date.now(); return this.database;
     })().finally(() => { this.pendingDatabase = null; });
@@ -56,10 +47,10 @@ Park.register({
   },
   tags(row) { return (Array.isArray(row.tags) ? row.tags : []).map(t => typeof t === 'string' ? t : t?.name || '').filter(Boolean); },
   async filterOptions(req) {
-    if (req.scope === 'feed' && req.feed !== 'rank' || !['tag', 'brand'].includes(req.filter)) throw Park.error('CONFIG', '筛选参数无效');
+    if (req.scope === 'feed' && req.feed !== 'rank' || !['tag', 'brand'].includes(req.filter)) throw Park.error('CONFIG', 'Invalid filter parameters');
     const rows = await this.records(), tag = String(req.values?.tag || '');
     const names = req.filter === 'tag' ? rows.flatMap(r => this.tags(r)) : rows.filter(r => !tag || this.tags(r).includes(tag)).map(r => r.brand).filter(Boolean);
-    return [{value: '', label: '全部'}, ...[...new Set(names)].sort((a,b) => a.localeCompare(b)).map(value => ({value, label: value}))];
+    return [{value: '', label: 'All'}, ...[...new Set(names)].sort((a,b) => a.localeCompare(b)).map(value => ({value, label: value}))];
   },
   searchData(data, req, rank = false) {
     const page = Math.max(1, Math.floor(Number(req.page) || 1)), words = String(req.keyword || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -88,7 +79,7 @@ Park.register({
   },
   async feed(key, req) {
     if (key === 'rank') return this.searchData(await this.records(), {...req, keyword: ''}, true);
-    if (key !== 'trending') throw Park.error('CONFIG', '未知列表');
+    if (key !== 'trending') throw Park.error('CONFIG', 'Unknown list');
     if (Number(req.page) > 1) return {items: [], page: Number(req.page), hasNext: false};
     return {items: this.cards(await this.page('/browse/trending')), page: 1, hasNext: false};
   },
@@ -102,23 +93,23 @@ Park.register({
     for (const script of doc.querySelectorAll('script[type="application/ld+json"]')) {
       try { const x = JSON.parse(script.textContent); if (x['@type'] === 'VideoObject') { meta = x; break; } } catch (_) {}
     }
-    if (!meta?.name) throw Park.error('NOT_FOUND', '影片不存在');
+    if (!meta?.name) throw Park.error('NOT_FOUND', 'Video not found');
     const tags = [...doc.querySelectorAll('main a[href*="/browse/tags/"]')].map(a => ({name: Park.html.text(a), keyword: Park.html.text(a)})).filter(x => x.name);
     return {id, title: meta.name, cover: this.cover(meta.thumbnailUrl), url, description: meta.description || '', duration: meta.duration || '', chapters: null, tags, authors: [], related: this.cards(doc).filter(x => x.id !== id)};
   },
   commentItem(row, type, parentId) {
     if (!row || row.type !== type || !/^\d+$/.test(String(row.id)) || typeof row.text !== 'string') {
-      throw Park.error('PARSE', '评论数据无效');
+      throw Park.error('PARSE', 'Invalid comment data');
     }
     const body = Park.comments.text(row.text), target = row.reply_to_author;
     if (target?.name && !row.is_deleted) {
       const url = Park.comments.url(target.channel_url, this.BASE);
       body.unshift(url ? {type: 'link', text: '@' + target.name, url} : {type: 'text', text: '@' + target.name}, {type: 'text', text: ' '});
     }
-    if (!body.length) throw Park.error('PARSE', '评论数据无效');
+    if (!body.length) throw Park.error('PARSE', 'Invalid comment data');
     const author = row.author || {}, badges = [];
-    if (row.is_deleted) badges.push('已删除');
-    else if (row.is_edited) badges.push('已编辑');
+    if (row.is_deleted) badges.push('Deleted');
+    else if (row.is_edited) badges.push('Edited');
     const time = Number(row.created_at_unix);
     // Top-level comments, replies and nested replies are numbered separately, so the numeric ID alone cannot deduplicate them.
     return {id: type + ':' + row.id, parentId, body,
@@ -131,21 +122,21 @@ Park.register({
   async comments(value, req = {}) {
     const id = this.idValue(value), sort = req.sort && req.sort !== 'default' ? String(req.sort) : 'new';
     const parent = req.parentId == null ? null : String(req.parentId);
-    if (!['new', 'top'].includes(sort)) throw Park.error('UNSUPPORTED', '评论暂不支持此操作');
-    if (parent && !/^thread:\d+$/.test(parent)) throw Park.error('CONFIG', '评论参数无效');
-    if (req.cursor != null && !/^[1-9]\d{0,8}$/.test(String(req.cursor))) throw Park.error('CONFIG', '评论参数无效');
+    if (!['new', 'top'].includes(sort)) throw Park.error('UNSUPPORTED', 'This comment operation is unavailable');
+    if (parent && !/^thread:\d+$/.test(parent)) throw Park.error('CONFIG', 'Invalid comment parameters');
+    if (req.cursor != null && !/^[1-9]\d{0,8}$/.test(String(req.cursor))) throw Park.error('CONFIG', 'Invalid comment parameters');
     const page = req.cursor == null ? Math.max(1, Math.floor(Number(req.page) || 1)) : Number(req.cursor);
-    if (!Number.isSafeInteger(page) || page > 100000000) throw Park.error('CONFIG', '评论参数无效');
+    if (!Number.isSafeInteger(page) || page > 100000000) throw Park.error('CONFIG', 'Invalid comment parameters');
     const url = this.BASE + '/videos/hentai/' + id, headers = await this.playerHeaders(url, '');
     delete headers['x-csrf-token'];
     const suffix = parent ? '/' + parent.slice(7) + '/replies' : '';
     const response = this.http.ensureOk(await this.http.get('https://guest.freeanimehentai.net/api/v11/videos/' + encodeURIComponent(id) + '/comments' + suffix,
       {headers, params: {page, page_size: parent ? 30 : 20, sort}}));
-    let payload; try { payload = response.json(); } catch (_) { throw Park.error('PARSE', '评论数据无效'); }
+    let payload; try { payload = response.json(); } catch (_) { throw Park.error('PARSE', 'Invalid comment data'); }
     const data = payload?.data ?? payload, rows = parent ? data?.replies : data?.comments;
     if (!Array.isArray(rows) || rows.some(row => !row || typeof row !== 'object') || Number(data.page) !== page ||
         (parent && (!Array.isArray(data.reply_replies) || data.reply_replies.some(row => !row || typeof row !== 'object')))) {
-      throw Park.error('PARSE', '评论数据无效');
+      throw Park.error('PARSE', 'Invalid comment data');
     }
     const items = [], seen = new Set();
     for (const row of rows) {
@@ -164,11 +155,11 @@ Park.register({
       items.push(item);
     }
     const next = Number(data.next_page);
-    if (data.next_page != null && (!Number.isSafeInteger(next) || next < 1 || next > 100000000)) throw Park.error('PARSE', '评论数据无效');
+    if (data.next_page != null && (!Number.isSafeInteger(next) || next < 1 || next > 100000000)) throw Park.error('PARSE', 'Invalid comment data');
     const hasNext = Number.isSafeInteger(next) && next > page;
     return {items, page, hasNext, cursor: hasNext ? String(next) : null,
       total: !parent && Number.isFinite(Number(data.total_threads)) ? Math.max(0, Number(data.total_threads)) : undefined,
-      sorts: [{value: 'new', label: '最新'}, {value: 'top', label: '热门'}]};
+      sorts: [{value: 'new', label: 'Latest'}, {value: 'top', label: 'Popular'}]};
   },
   hex(bytes) {
     return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
@@ -178,7 +169,7 @@ Park.register({
   },
   decode(value) {
     if (typeof value !== 'string' || value.length > 12000 || !/^[A-Za-z0-9_-]+$/.test(value)) {
-      throw Park.error('PARSE', '视频解析失败');
+      throw Park.error('PARSE', 'Failed to resolve video');
     }
     return Array.from(atob(value.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(value.length / 4) * 4, '=')), c => c.charCodeAt(0));
   },
@@ -201,7 +192,7 @@ Park.register({
     let response;
     for (let attempt = 0; attempt < 2; attempt++) {
       const csrf = this.http.ensureOk(await this.http.get('https://ct.hanime.tv/csrf-token')).json();
-      if (typeof csrf.csrf_token !== 'string' || !csrf.csrf_token) throw Park.error('PARSE', '视频解析失败');
+      if (typeof csrf.csrf_token !== 'string' || !csrf.csrf_token) throw Park.error('PARSE', 'Failed to resolve video');
       const iv = await Park.crypto.randomBytes(12);
       const payload = JSON.stringify({timestamp_unix: Math.floor(Date.now() / 1000), directive: 'htv_player_handshake', slug: id});
       const encrypted = await Park.crypto.aesGcmEncrypt(this.hex(Array.from(payload, c => c.charCodeAt(0))), key, this.hex(iv), aad);
@@ -216,14 +207,14 @@ Park.register({
     }
     let envelope;
     try { envelope = JSON.parse(String.fromCharCode(...this.decode(response.headers['x-token']))); }
-    catch (_) { throw Park.error('PARSE', '视频解析失败'); }
-    if (envelope.v !== 1 || envelope.alg !== 'AES-256-GCM') throw Park.error('PARSE', '视频解析失败');
+    catch (_) { throw Park.error('PARSE', 'Failed to resolve video'); }
+    if (envelope.v !== 1 || envelope.alg !== 'AES-256-GCM') throw Park.error('PARSE', 'Failed to resolve video');
     const ciphertext = [...this.decode(envelope.data), ...this.decode(envelope.tag)];
     let data;
     try {
       const plaintext = await Park.crypto.aesGcmDecrypt(this.hex(ciphertext), key, this.hex(this.decode(envelope.iv)), aad);
       data = JSON.parse(decodeURIComponent(escape(String.fromCharCode(...plaintext))));
-    } catch (_) { throw Park.error('PARSE', '视频解析失败'); }
+    } catch (_) { throw Park.error('PARSE', 'Failed to resolve video'); }
     const streams = [], seen = new Set();
     for (const source of Array.isArray(data.sources) ? data.sources : []) {
       // promotion is a membership upgrade entry and cannot be treated as a playable quality.
@@ -234,11 +225,11 @@ Park.register({
       seen.add(source.src);
       streams.push({quality, label: quality + 'P', url: this.BASE + source.src, format: 'hls', headers: {Referer: url, Origin: this.BASE}});
     }
-    if (!streams.length) throw Park.error('PARSE', '视频解析失败');
+    if (!streams.length) throw Park.error('PARSE', 'Failed to resolve video');
     return streams.sort((a, b) => b.quality - a.quality);
   },
 });
 
 Park.enableUpdateSubscriptions(Park.__pending, {dimensions: [
-  {key: 'search', label: '搜索关键词', hint: '输入作品、作者或标签关键词'},
+  {key: 'search', label: 'Search keyword', hint: 'Enter a work, author or tag keyword'},
 ]});

@@ -1,21 +1,12 @@
 /* Statically decode the verified percent-encoded string of the media element; no remote scripts are executed. */
 Park.register({
-  i18n: {
-    "zh-Hant": {"91视频":"91視頻","成人视频社区，支持推荐、搜索和原画播放": "成人影片社群，支援推薦、搜尋和原畫播放"},
-    "ja": {"91视频":"91porn","成人视频社区，支持推荐、搜索和原画播放": "おすすめ・検索・元画質再生に対応した成人向け動画コミュニティ"},
-    "ko": {"91视频":"91porn","成人视频社区，支持推荐、搜索和原画播放": "추천, 검색 및 원본 화질 재생을 지원하는 성인 동영상 커뮤니티"},
-    "en": {"91视频":"91porn","成人视频社区，支持推荐、搜索和原画播放": "Adult video community with recommendations, search and original-quality playback"},
-    "es": {"91视频":"91porn","成人视频社区，支持推荐、搜索和原画播放": "Comunidad de vídeos para adultos con recomendaciones, búsqueda y calidad original"},
-    "ru": {"91视频":"91porn","成人视频社区，支持推荐、搜索和原画播放": "Сообщество видео для взрослых с рекомендациями, поиском и оригинальным качеством"},
-    "ar": {"91视频":"91porn","成人视频社区，支持推荐、搜索和原画播放": "مجتمع فيديوهات للبالغين مع توصيات وبحث وتشغيل بالجودة الأصلية"},
-  },
-  key: 'porn91', name: '91视频', version: '0.0.17', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#D81B60',
-  description: '成人视频社区，支持推荐、搜索和原画播放', homepage: 'https://91porn.com', domains: ['91porn.com'], language: 'zh',
+  key: 'porn91', name: '91porn', version: '0.0.18', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#D81B60',
+  description: 'Adult video community with recommendations, search and original-quality playback', homepage: 'https://91porn.com', domains: ['91porn.com'], language: 'zh',
   network: {mode: 'auto', vpnHint: true}, imageHeaders: {Referer: 'https://91porn.com/'},
   media: {mode: 'native', scope: 'session', origin: 'https://91porn.com'},
   linkPatterns: ['91porn\\.com/view_video\\.php\\?(?:[^#]*&)?viewkey=([a-zA-Z0-9]{5,64})(?:&|#|$)'],
   idPattern: '^[a-zA-Z0-9]{5,64}$', idExample: '402751768',
-  defaultFeed: 'recommend', feeds: [{key: 'recommend', label: '推荐'}, {key: 'categories', label: '分类', options: [{key: 'category', label: '分类', default: 'category=rf&viewtype=basic', dynamic: true, values: []}]}], searchHint: '搜索作品名或标签', BASE: 'https://91porn.com',
+  defaultFeed: 'recommend', feeds: [{key: 'recommend', label: 'Recommended'}, {key: 'categories', label: 'Categories', options: [{key: 'category', label: 'Categories', default: 'category=rf&viewtype=basic', dynamic: true, values: []}]}], searchHint: 'Search titles or tags', BASE: 'https://91porn.com',
   async filterOptions(req) {
     if (req.scope !== 'feed' || req.feed !== 'categories' || req.filter !== 'category') return [];
     const {doc} = await this.getPage(this.BASE + '/v.php?category=rf&viewtype=basic'), seen = new Set(), values = [];
@@ -26,17 +17,17 @@ Park.register({
       if (u.searchParams.get('m') === '-1') params.set('m', '-1');
       const value = params.toString(); if (!seen.has(value)) {seen.add(value); values.push({value, label});}
     }
-    if (!values.length) throw Park.error('PARSE', '未找到分类'); return values;
+    if (!values.length) throw Park.error('PARSE', 'No categories found'); return values;
   },
   validId(id) {
     const value = String(id);
-    if (!/^[a-zA-Z0-9]{5,64}$/.test(value)) throw Park.error('NOT_FOUND', '影片编号无效');
+    if (!/^[a-zA-Z0-9]{5,64}$/.test(value)) throw Park.error('NOT_FOUND', 'Invalid video code');
     return value;
   },
   siteUrl(u) { return u.protocol === 'https:' && u.hostname === '91porn.com' && !u.port && !u.username && !u.password && !u.hash; },
   pageUrl(value, kind) {
     let u;
-    try { u = new URL(value, this.BASE); } catch (_) { throw Park.error('CONFIG', '视频列表地址无效'); }
+    try { u = new URL(value, this.BASE); } catch (_) { throw Park.error('CONFIG', 'Invalid video list URL'); }
     return u.href;
   },
   mediaUrl(value) {
@@ -48,12 +39,12 @@ Park.register({
   },
   async getPage(url) {
     const r = await this.http.get(url, {timeout: 30000});
-    if (r.status === 404) throw Park.error('NOT_FOUND', '影片不存在');
-    if (!r.ok) throw Park.error('HTTP', '成人视频请求失败');
-    if (!this.siteUrl(new URL(r.url || url))) throw Park.error('BLOCKED', '站点需要在浏览器中确认后访问');
-    if (r.body.length > 4 * 1024 * 1024) throw Park.error('PARSE', '影片页面过大');
+    if (r.status === 404) throw Park.error('NOT_FOUND', 'Video not found');
+    if (!r.ok) throw Park.error('HTTP', 'Adult video request failed');
+    if (!this.siteUrl(new URL(r.url || url))) throw Park.error('BLOCKED', 'Confirm access in the browser before visiting this site');
+    if (r.body.length > 4 * 1024 * 1024) throw Park.error('PARSE', 'The video page is too large');
     const doc = Park.html.parse(r.body);
-    if (/at least 18 years/.test(r.body) && !doc.querySelector('a[href*="view_video.php"], #videodetails')) throw Park.error('BLOCKED', '站点需要在浏览器中确认后访问');
+    if (/at least 18 years/.test(r.body) && !doc.querySelector('a[href*="view_video.php"], #videodetails')) throw Park.error('BLOCKED', 'Confirm access in the browser before visiting this site');
     return {html: r.body, doc, url: r.url || url};
   },
   cards(doc) {
@@ -75,7 +66,7 @@ Park.register({
     const page = Math.max(1, Math.floor(Number(req.page) || 1));
     if (req.cursor && kind === 'feed') {
       const a = new URL(url), b = new URL(this.pageUrl(req.cursor, kind));
-      for (const key of ['category', 'm']) if (a.searchParams.get(key) !== b.searchParams.get(key)) throw Park.error('CONFIG', '分页链接无效');
+      for (const key of ['category', 'm']) if (a.searchParams.get(key) !== b.searchParams.get(key)) throw Park.error('CONFIG', 'Invalid pagination link');
     }
     url = this.pageUrl(req.cursor || url, kind);
     if (!req.cursor && page > 1) { const u = new URL(url); u.searchParams.set('page', page); url = u.href; }
@@ -90,10 +81,10 @@ Park.register({
   async feed(key, req) {
     if (key === 'categories') {
       const value = String(req.options?.category || 'category=rf&viewtype=basic');
-      if (!/^category=(?:ori|hot|top|long|longer|tf|rf|hd|md|mf)&viewtype=basic(?:&m=-1)?$/.test(value)) throw Park.error('CONFIG', '分类无效');
+      if (!/^category=(?:ori|hot|top|long|longer|tf|rf|hd|md|mf)&viewtype=basic(?:&m=-1)?$/.test(value)) throw Park.error('CONFIG', 'Invalid category');
       return this.listing(this.BASE + '/v.php?' + value, req, 'feed');
     }
-    if (key !== 'recommend') throw Park.error('CONFIG', '未知视频列表');
+    if (key !== 'recommend') throw Park.error('CONFIG', 'Unknown video list');
     return this.listing(this.BASE + '/v.php?category=rf&viewtype=basic', req, 'feed');
   },
   async search(req) {
@@ -103,11 +94,11 @@ Park.register({
   },
   async comments(value, req = {}) {
     const work = this.validId(value), page = Math.max(1, Math.floor(Number(req.page) || 1));
-    if (req.parentId || (req.sort && req.sort !== 'default')) throw Park.error('UNSUPPORTED', '评论暂不支持此操作');
+    if (req.parentId || (req.sort && req.sort !== 'default')) throw Park.error('UNSUPPORTED', 'This comment operation is unavailable');
     const url = this.BASE + '/view_video.php?viewkey=' + work, detail = await this.getPage(url);
     const vid = /show_comments2\.php\?VID=(\d+)/.exec(detail.html)?.[1] || [...detail.doc.querySelectorAll('[id="VID"]')].map(n => Park.html.text(n)).find(v => /^\d+$/.test(v));
     const maxPage = Number(/max_page\s*:\s*(\d+)/.exec(detail.html)?.[1]);
-    if (!vid) throw Park.error('PARSE', '评论数据无效');
+    if (!vid) throw Park.error('PARSE', 'Invalid comment data');
     const response = this.http.ensureOk(await this.http.get(this.BASE + '/show_comments2.php', {params: {VID: vid, start: page, comment_per_page: 20}, headers: {Referer: url}}));
     const doc = Park.html.parse(response.body), items = [], seen = new Set();
     for (const row of doc.querySelectorAll('.comment-divider')) {
@@ -127,10 +118,10 @@ Park.register({
       const author = row.querySelector('td > a'); seen.add(id);
       items.push({id, author: {name: Park.html.text(author), url: Park.comments.url(author?.getAttribute('href'), url)}, body});
     }
-    if (doc.querySelector('.comment-body') && !items.length) throw Park.error('PARSE', '评论数据无效');
-    if (!items.length && !(Number.isFinite(maxPage) && page > maxPage)) throw Park.error('PARSE', '评论数据无效');
+    if (doc.querySelector('.comment-body') && !items.length) throw Park.error('PARSE', 'Invalid comment data');
+    if (!items.length && !(Number.isFinite(maxPage) && page > maxPage)) throw Park.error('PARSE', 'Invalid comment data');
     let previous = [];
-    if (req.cursor) {let state; try {state = JSON.parse(req.cursor);} catch (_) {} if (!state || state.work !== work || state.page !== page || !Array.isArray(state.ids)) throw Park.error('CONFIG', '评论参数无效'); previous = state.ids;}
+    if (req.cursor) {let state; try {state = JSON.parse(req.cursor);} catch (_) {} if (!state || state.work !== work || state.page !== page || !Array.isArray(state.ids)) throw Park.error('CONFIG', 'Invalid comment parameters'); previous = state.ids;}
     const fresh = items.filter(item => !previous.includes(item.id)), hasNext = fresh.length > 0 && Number.isFinite(maxPage) && page < maxPage;
     return {items: fresh, page, hasNext, cursor: hasNext ? JSON.stringify({work, page: page + 1, ids: [...previous, ...fresh.map(x => x.id)]}) : null};
   },
@@ -154,7 +145,7 @@ Park.register({
     }
     const cover = doc.querySelector('video[poster]')?.getAttribute('poster') ||
       (doc.querySelector('#videodetails') && meta('image')) || thumbnail;
-    if (!title || !cover) throw Park.error('PARSE', '成人视频详情解析失败');
+    if (!title || !cover) throw Park.error('PARSE', 'Could not parse adult video details');
     return {id, title, cover, coverAspect: 16/9, url, description: Park.html.text(doc.querySelector('#v_desc')),
       authors: [Park.html.text(doc.querySelector('#videodetails-content a[href*="UID="] .title'))].filter(Boolean),
       tags: [], related: this.cards(doc).filter(i => i.id !== id)};
@@ -162,13 +153,13 @@ Park.register({
   async videos(id) {
     const referer = this.BASE + '/view_video.php?viewkey=' + this.validId(id), {html} = await this.getPage(referer);
     const block = /document\.write\(\s*strencode2\(\s*["']((?:%[0-9a-f]{2})+)["']\s*\)\s*\)/i.exec(html);
-    if (!block || block[1].length > 16384) throw Park.error('UNSUPPORTED', '此影片没有可用的 MP4 清晰度');
+    if (!block || block[1].length > 16384) throw Park.error('UNSUPPORTED', 'No MP4 quality is available for this video');
     const doc = Park.html.parse(block[1].replace(/%([0-9a-f]{2})/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16))));
     const url = this.mediaUrl(doc.querySelector('source[src]')?.getAttribute('src'));
-    if (!url) throw Park.error('UNSUPPORTED', '此影片没有可用的 MP4 清晰度');
-    return [{quality: 0, label: '原画', url, preferred: true, headers: {Referer: referer}}];
+    if (!url) throw Park.error('UNSUPPORTED', 'No MP4 quality is available for this video');
+    return [{quality: 0, label: 'Original quality', url, preferred: true, headers: {Referer: referer}}];
   },
 });
 
 // This plugin declares its own update subscription dimensions and keeps the existing browse entries.
-Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"}]});
+Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"Search keyword","hint":"Enter a work, author or topic keyword"},{"key":"filter","label":"Tag or author filter","hint":"Add from the detail page tag menu"}]});

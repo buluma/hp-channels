@@ -4,7 +4,7 @@
     BOARD = HOME + '/bbs4/index.php';
   function idValue(id) {
     if (!/^[1-9]\d{0,12}$/.test(String(id)))
-      throw Park.error('NOT_FOUND', '作品编号无效');
+      throw Park.error('NOT_FOUND', 'Invalid work ID');
     return String(id);
   }
   function thread(id) {
@@ -97,34 +97,25 @@
       );
     const search = params.act === 'threadsearch';
     // A "下一页" link remains after search results run out. Decide from the raw list, keeping intermediate pages that contain only short posts or replies.
-    if (search && !d.querySelector('.thread-list')) throw Park.error('PARSE', '站点返回了无效结果');
+    if (search && !d.querySelector('.thread-list')) throw Park.error('PARSE', 'The site returned an invalid result');
     const hasRows = !search || !!d.querySelector('.thread-list a[href*="threadview"]');
     return { items: entries(d, search), page, hasNext: hasRows && !!next };
   }
   Park.register({
-    i18n: {
-      "zh-Hant": {"禁忌书屋":"禁忌書屋","小说不存在或受限": "小說不存在或受限", "禁忌书屋小说版，支持精华、热帖、搜索与正文阅读": "禁忌書屋小說版，支援精華、熱門文章、搜尋與正文閱讀", "精华": "精華"},
-      "ja": {"禁忌书屋":"禁忌書屋","小说不存在或受限": "小説が存在しないか制限されています", "禁忌书屋小说版，支持精华、热帖、搜索与正文阅读": "禁忌書屋の小説掲示板。厳選作品、人気投稿、検索、本文の閲覧に対応", "精华": "厳選"},
-      "ko": {"禁忌书屋":"Cool18","小说不存在或受限": "소설이 없거나 제한됩니다", "禁忌书屋小说版，支持精华、热帖、搜索与正文阅读": "금기서옥 소설 게시판. 엄선 작품, 인기 글, 검색 및 본문 읽기 지원", "精华": "엄선"},
-      "en": {"禁忌书屋":"Cool18","小说不存在或受限": "Novel not found or restricted", "禁忌书屋小说版，支持精华、热帖、搜索与正文阅读": "Cool18 fiction board with curated posts, popular posts, search and text reading", "精华": "Featured"},
-      "es": {"禁忌书屋":"Cool18","小说不存在或受限": "Novela no encontrada o restringida", "禁忌书屋小说版，支持精华、热帖、搜索与正文阅读": "Foro de ficción de Cool18 con selección, publicaciones populares, búsqueda y lectura", "精华": "Destacados"},
-      "ru": {"禁忌书屋":"Cool18","小说不存在或受限": "Роман не найден или доступ ограничен", "禁忌书屋小说版，支持精华、热帖、搜索与正文阅读": "Раздел прозы Cool18: избранные и популярные публикации, поиск и чтение", "精华": "Избранное"},
-      "ar": {"禁忌书屋":"Cool18","小说不存在或受限": "الرواية غير موجودة أو مقيدة", "禁忌书屋小说版，支持精华、热帖、搜索与正文阅读": "منتدى روايات Cool18 مع مشاركات مختارة وشائعة وبحث وقراءة النص", "精华": "مختارات"},
-    },
     key: 'cool18',
-    name: '禁忌书屋',
-    version: '0.0.14', minAppVersion: '0.9.2',
+    name: 'Cool18',
+    version: '0.0.15', minAppVersion: '0.9.2',
     type: 'novel',
     category: 'novel',
     language: 'zh',
     color: '#A83E40',
     homepage: BOARD,
     domains: ['www.cool18.com'],
-    description: '禁忌书屋小说版，支持精华、热帖、搜索与正文阅读',
+    description: 'Cool18 fiction board with curated posts, popular posts, search and text reading',
     network: { mode: 'native', vpnHint: true },
     account: {
       type: 'cookies',
-      title: '站点账号',
+      title: 'Site account',
       required: false,
       loginUrl: BOARD,
       cookieUrl: HOME + '/',
@@ -132,40 +123,40 @@
     },
     linkPatterns: ['cool18\\.com/bbs4/index\\.php\\?[^\\s#]*?tid=([0-9]+)'],
     idPattern: '^[1-9]\\d+$',
-    rankings: [{ key: 'popular', label: '热门', category: 'novel', metric: '站内热门' }],
+    rankings: [{ key: 'popular', label: 'Popular', category: 'novel', metric: 'Trending on site' }],
     defaultFeed: 'recommend',
     feeds: [
-      { key: 'recommend', label: '精华' },
-      { key: 'popular', label: '热门' },
-      {key: 'categories', label: '分类', options: [{key: 'category', label: '分类', type: 'select', default: '', dynamic: true, values: []}]},
+      { key: 'recommend', label: 'Featured' },
+      { key: 'popular', label: 'Popular' },
+      {key: 'categories', label: 'Categories', options: [{key: 'category', label: 'Categories', type: 'select', default: '', dynamic: true, values: []}]},
     ],
     async filterOptions(req) {
       if (req.scope !== 'feed' || req.feed !== 'categories' || req.filter !== 'category') return [];
-      const d = await doc(this, BOARD), options = [{value: '', label: '全部'}], seen = new Set();
+      const d = await doc(this, BOARD), options = [{value: '', label: 'All'}], seen = new Set();
       for (const a of d.querySelectorAll('a[href]')) {
         const u = new URL(a.getAttribute('href'), BOARD), value = u.searchParams.get('type');
         if (u.origin !== HOME || u.pathname !== '/bbs4/index.php' || u.searchParams.get('act') !== 'threadsearch' || !value || value.length > 20 || seen.has(value)) continue;
         seen.add(value); options.push({value, label: Park.html.text(a) || value});
       }
-      if (!seen.size) throw Park.error('PARSE', '未找到分类');
+      if (!seen.size) throw Park.error('PARSE', 'No categories found');
       return options;
     },
     async feed(key, req) {
       if (key === 'categories') {
         const category = String(req.options?.category || '');
         if (!category) return list(this, req, {app: 'forum', act: 'gold'});
-        if (!/^[\u3400-\u9fff]{1,20}$/.test(category)) throw Park.error('CONFIG', '分类无效');
-        return list(this, req, {action: 'search', act: 'threadsearch', app: 'forum', type: category, submit: '查询'});
+        if (!/^[\u3400-\u9fff]{1,20}$/.test(category)) throw Park.error('CONFIG', 'Invalid category');
+        return list(this, req, {action: 'search', act: 'threadsearch', app: 'forum', type: category, submit: 'Search'});
       }
       if (!['recommend', 'popular'].includes(key))
-        throw Park.error('CONFIG', '未知列表');
+        throw Park.error('CONFIG', 'Unknown list');
       return list(this, req, {
         app: 'forum',
         act: key === 'recommend' ? 'gold' : 'hot',
       });
     },
     async ranking(board, req) {
-      if (board !== 'popular') throw Park.error('CONFIG', '未知列表');
+      if (board !== 'popular') throw Park.error('CONFIG', 'Unknown list');
       if (Number(req.page) > 1) return { items: [], hasNext: false };
       const d = await doc(this, BOARD + '?app=forum&act=hot'), ranks = new Map();
       // Pinned posts sit above the chart and can be in it too, so keep only rows the site numbers and order by its own positions.
@@ -177,7 +168,7 @@
       const items = entries(d, false).filter(item => ranks.has(item.id))
         .map(item => ({ ...item, workId: item.id, rank: ranks.get(item.id) }))
         .sort((a, b) => a.rank - b.rank);
-      if (!items.length) throw Park.error('PARSE', '站点返回了无效结果');
+      if (!items.length) throw Park.error('PARSE', 'The site returned an invalid result');
       return { items, hasNext: false };
     },
     async search(req) {
@@ -187,7 +178,7 @@
         act: 'threadsearch',
         app: 'forum',
         keywords: String(req.keyword || ''),
-        submit: '查询',
+        submit: 'Search',
       });
     },
     async comments(value, req = {}) {
@@ -195,24 +186,24 @@
       const page = Math.max(1, Math.floor(Number(req.page) || 1)), size = 20;
       const response = this.http.ensureOk(await this.http.get(BOARD, {params: {app: 'forum', act: 'achildlist', tid: id}}));
       let rows;
-      try { rows = response.json(); } catch (_) { throw Park.error('PARSE', '评论数据无效'); }
-      if (!Array.isArray(rows)) throw Park.error('PARSE', '评论数据无效');
+      try { rows = response.json(); } catch (_) { throw Park.error('PARSE', 'Invalid comment data'); }
+      if (!Array.isArray(rows)) throw Park.error('PARSE', 'Invalid comment data');
       const index = new Map();
       for (const row of rows) {
         if (!row || !/^[1-9]\d{0,12}$/.test(String(row.tid || '')) ||
             String(row.rootid) !== id || !/^[1-9]\d{0,12}$/.test(String(row.uptid || '')) ||
-            typeof row.subject !== 'string') throw Park.error('PARSE', '评论数据无效');
+            typeof row.subject !== 'string') throw Park.error('PARSE', 'Invalid comment data');
         if (String(row.tid) !== id) index.set(String(row.tid), row);
       }
-      if (parentId !== id && !index.has(parentId)) throw Park.error('NOT_FOUND', '内容不存在');
+      if (parentId !== id && !index.has(parentId)) throw Park.error('NOT_FOUND', 'Content not found');
       const children = new Map();
       for (const row of index.values()) {
         const parent = String(row.uptid);
-        if (parent === String(row.tid) || parent !== id && !index.has(parent)) throw Park.error('PARSE', '评论数据无效');
+        if (parent === String(row.tid) || parent !== id && !index.has(parent)) throw Park.error('PARSE', 'Invalid comment data');
         const visited = new Set([String(row.tid)]);
         let ancestor = parent;
         while (ancestor !== id) {
-          if (visited.has(ancestor) || !index.has(ancestor)) throw Park.error('PARSE', '评论数据无效');
+          if (visited.has(ancestor) || !index.has(ancestor)) throw Park.error('PARSE', 'Invalid comment data');
           visited.add(ancestor);
           ancestor = String(index.get(ancestor).uptid);
         }
@@ -225,11 +216,11 @@
         if (Number(row.size) > 0) {
           const d = await doc(this, url), content = d.querySelector('#content-section > pre');
           if (!content) {
-            if (/登录后|login to|购买/.test(Park.html.text(d.querySelector('.post-content')))) throw Park.error('LOGIN_REQUIRED', '访问受限，请在原站检查权限');
-            throw Park.error('PARSE', '评论数据无效');
+            if (/登录后|login to|购买/.test(Park.html.text(d.querySelector('.post-content')))) throw Park.error('LOGIN_REQUIRED', 'Access restricted; check permissions on the site');
+            throw Park.error('PARSE', 'Invalid comment data');
           }
           const full = Park.comments.html(content.innerHTML, url);
-          if (!full.length) throw Park.error('PARSE', '评论数据无效');
+          if (!full.length) throw Park.error('PARSE', 'Invalid comment data');
           body.push({type: 'text', text: '\n'}, ...full);
         }
         const replyCount = children.get(cid)?.length || 0, seconds = Number(row.dateline);
@@ -245,7 +236,7 @@
         url = thread(id),
         d = await doc(this, url),
         title = Park.html.text(d.querySelector('.main-title'));
-      if (!title) throw Park.error('NOT_FOUND', '小说不存在或受限');
+      if (!title) throw Park.error('NOT_FOUND', 'Novel not found or restricted');
       return {
         id,
         ...titleInfo(title),
@@ -260,7 +251,7 @@
     async textChapter(value, chapterId) {
       const id = idValue(value);
       if (chapterId && chapterId !== '_' && idValue(chapterId) !== id)
-        throw Park.error('NOT_FOUND', '章节编号无效');
+        throw Park.error('NOT_FOUND', 'Invalid chapter ID');
       const d = await doc(this, thread(id)),
         body = d.querySelector('#content-section'),
         paragraphs = Park.html.paragraphs(body);
@@ -270,8 +261,8 @@
             Park.html.text(d.querySelector('.post-content')),
           )
         )
-          throw Park.error('LOGIN_REQUIRED', '小说正文需要账号或站点权限');
-        throw Park.error('PARSE', '小说正文为空或受限');
+          throw Park.error('LOGIN_REQUIRED', 'Reading requires a site account or permission');
+        throw Park.error('PARSE', 'Novel text is empty or restricted');
       }
       return {
         title: titleInfo(Park.html.text(d.querySelector('.main-title'))).title,
@@ -282,4 +273,4 @@
 })();
 
 // This plugin declares its own update subscription dimensions and keeps the existing browse entries.
-Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"搜索关键词","hint":"输入作品、作者或话题关键词"},{"key":"filter","label":"标签或作者筛选","hint":"从详情页标签菜单添加"}]});
+Park.enableUpdateSubscriptions(Park.__pending, {"dimensions":[{"key":"search","label":"Search keyword","hint":"Enter a work, author or topic keyword"},{"key":"filter","label":"Tag or author filter","hint":"Add from the detail page tag menu"}]});
