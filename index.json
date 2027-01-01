@@ -11,7 +11,7 @@
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": true,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/catalog-dlsite.js",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/0b8246a66bf7775095fe8a475245ccdd8e427c86/assets/sources/catalog-dlsite.js",
       "sha256": "a3b3ef072d1105a55d59328159006b20477fe394b5c91170b85667e591ed0b9c",
       "apiVersion": 2,
       "minAppVersion": "0.11.0"
@@ -25,7 +25,7 @@
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": true,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/catalog-toranoana.js",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/0b8246a66bf7775095fe8a475245ccdd8e427c86/assets/sources/catalog-toranoana.js",
       "sha256": "f01c40fee717d80c15b63a23c5b57cd8eab905c50995abd22664b97593883654",
       "apiVersion": 2,
       "minAppVersion": "0.10.8"
@@ -39,7 +39,7 @@
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": true,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/catalog-fanza.js",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/0b8246a66bf7775095fe8a475245ccdd8e427c86/assets/sources/catalog-fanza.js",
       "sha256": "67748bb2993ca94f2c9e1c6671cf6c2d0b9891e8e67348d16bd289d4c9c652a6",
       "apiVersion": 2,
       "minAppVersion": "0.11.0"
@@ -53,7 +53,7 @@
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": true,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/catalog-mgs.js",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/0b8246a66bf7775095fe8a475245ccdd8e427c86/assets/sources/catalog-mgs.js",
       "sha256": "ed69078859c11b2cbef7604de8b0d25e3fac29ffd7c487c9540b9871b4d4d0ed",
       "apiVersion": 2,
       "minAppVersion": "0.11.0"
@@ -67,7 +67,7 @@
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": true,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/catalog-fc2.js",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/0b8246a66bf7775095fe8a475245ccdd8e427c86/assets/sources/catalog-fc2.js",
       "sha256": "a70e26f0c8d31ce465289daffd5cd6a2d8098be2a47b792b8681152ce04b400b",
       "apiVersion": 2,
       "minAppVersion": "0.11.0"
@@ -81,7 +81,7 @@
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": true,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/catalog-studios.js",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/0b8246a66bf7775095fe8a475245ccdd8e427c86/assets/sources/catalog-studios.js",
       "sha256": "6ffe276374587e2a767b2ed4a5bdd7a23d16006cee29aa31c08df6022d294b6d",
       "apiVersion": 2,
       "minAppVersion": "0.13.6"
@@ -95,7 +95,7 @@
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": true,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/catalog-javmenu.js",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/0b8246a66bf7775095fe8a475245ccdd8e427c86/assets/sources/catalog-javmenu.js",
       "sha256": "3bb39bbb14347ce2549013982acf5de381f5a3b63c4c286a47adb4b38247b426",
       "apiVersion": 2,
       "minAppVersion": "0.10.8"
@@ -109,7 +109,7 @@
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": true,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/metadata-javbus.js",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/0b8246a66bf7775095fe8a475245ccdd8e427c86/assets/sources/metadata-javbus.js",
       "sha256": "016aa42573fbca75734df096c496115eb24077fd8ff709298582ca8a5398af9a",
       "apiVersion": 2,
       "minAppVersion": "0.11.0"
@@ -123,7 +123,7 @@
       "rankingOnly": false,
       "reverseSearchOnly": false,
       "metadataOnly": true,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/metadata-javdb.js",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/0b8246a66bf7775095fe8a475245ccdd8e427c86/assets/sources/metadata-javdb.js",
       "sha256": "310913303ae9f464497684e676147e91eb1083dc95e4f36cef4ae91f65f4612e",
       "apiVersion": 2,
       "minAppVersion": "0.11.0"
