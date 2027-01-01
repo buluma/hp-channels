@@ -5,15 +5,15 @@
     {
       "key": "google_lens",
       "name": "Google Lens",
-      "version": "0.0.15",
+      "version": "0.0.16",
       "description": "General reverse image search; upload in the in-app browser and find exact sources",
       "category": "other",
       "reverseSearchCategory": "general",
       "rankingOnly": false,
       "reverseSearchOnly": true,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/google_lens.js",
-      "sha256": "2792cce3ce597f77a36f9c08e371493afe01c3868743e523680edf9d565acf99",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/0b8246a66bf7775095fe8a475245ccdd8e427c86/assets/sources/google_lens.js",
+      "sha256": "812d9265a1d99cac5558812488dac8a8221437f812aef53895cbf43e70eb9fbb",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
     },
@@ -27,7 +27,7 @@
       "rankingOnly": false,
       "reverseSearchOnly": true,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/yandex.js",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/0b8246a66bf7775095fe8a475245ccdd8e427c86/assets/sources/yandex.js",
       "sha256": "b94c41444912072dfe90473b1ed0694697bc62ac2384f89af6ef1aafb4b2f935",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
@@ -42,7 +42,7 @@
       "rankingOnly": false,
       "reverseSearchOnly": true,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/baidu.js",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/0b8246a66bf7775095fe8a475245ccdd8e427c86/assets/sources/baidu.js",
       "sha256": "96e139105ea15a3a714320301a2884b862308a1b7a121f4d2f438361d8de3aed",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
@@ -57,7 +57,7 @@
       "rankingOnly": false,
       "reverseSearchOnly": true,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/trace_moe.js",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/0b8246a66bf7775095fe8a475245ccdd8e427c86/assets/sources/trace_moe.js",
       "sha256": "db170699f592ed9b98cc71a39e6fea9c2113d0f1a6989f15c9258ad033d0a4a4",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
@@ -72,7 +72,7 @@
       "rankingOnly": false,
       "reverseSearchOnly": true,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/anime_trace.js",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/0b8246a66bf7775095fe8a475245ccdd8e427c86/assets/sources/anime_trace.js",
       "sha256": "b85eade8ec3d0e6220c36ef4da42f617b21d79508f6d7a9ec243ecea5f85b1d2",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
@@ -87,7 +87,7 @@
       "rankingOnly": false,
       "reverseSearchOnly": true,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/iqdb.js",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/0b8246a66bf7775095fe8a475245ccdd8e427c86/assets/sources/iqdb.js",
       "sha256": "d2845bec3199de06ae799ec423655da8e004a2db9077e0797a4455ae82cd2f20",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
@@ -102,7 +102,7 @@
       "rankingOnly": false,
       "reverseSearchOnly": true,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/ehentai_reverse.js",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/0b8246a66bf7775095fe8a475245ccdd8e427c86/assets/sources/ehentai_reverse.js",
       "sha256": "601ba7151933dce7d56d2c31c922723d7da8f95a9f06263295b2b9d2e7fc5510",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
@@ -117,7 +117,7 @@
       "rankingOnly": false,
       "reverseSearchOnly": true,
       "metadataOnly": false,
-      "url": "https://raw.githubusercontent.com/buluma/hp-channels/fdeb52b0942af49aa3d51e0796871d53261cde11/assets/sources/avscan.js",
+      "url": "https://raw.githubusercontent.com/buluma/hp-channels/0b8246a66bf7775095fe8a475245ccdd8e427c86/assets/sources/avscan.js",
       "sha256": "9a090b7e3836fc7ef5879756daeec7e57a458867e8c8ee7dbe41e5e5ff9808c9",
       "apiVersion": 2,
       "minAppVersion": "0.9.2"
