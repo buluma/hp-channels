@@ -737,7 +737,7 @@
     {
       "key": "google_lens",
       "name": "Google Lens",
-      "version": "0.0.15",
+      "version": "0.0.16",
       "type": "comic",
       "category": "other",
       "reverseSearchCategory": "general",

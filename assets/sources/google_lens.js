@@ -1,5 +1,5 @@
 Park.register({
-  key: 'google_lens', name: 'Google Lens', version: '0.0.15', minAppVersion: '0.9.2', apiVersion: 2,
+  key: 'google_lens', name: 'Google Lens', version: '0.0.16', minAppVersion: '0.9.2', apiVersion: 2,
   type: 'comic', category: 'other', reverseSearchCategory: 'general', homepage: 'https://lens.google.com/',
   description: 'General reverse image search; upload in the in-app browser and find exact sources',
   domains: ['google.com'], network: { vpnHint: true },
@@ -103,6 +103,10 @@ Park.register({
                 candidate.redirect.length <= 4096 && /<script\b/i.test(response.body)) {
               url = candidate.redirect;
               indirect = true;
+            } else if ([200, 404, 410].includes(response.status)) {
+              // The page names no target or the link has expired. Leave out only this result (HP-265).
+              // With no usable result at all, the check at the end still reports an error.
+              continue;
             }
           }
           resolved[index] = { ...candidate, url, indirect };
@@ -115,10 +119,11 @@ Park.register({
     for (const candidate of resolved) {
       if (!candidate) continue;
       const url = candidate.url;
-      if (!/^https?:\/\/(?![^/]*@)[^/\s?#]+(?:[/?#]|$)/i.test(url) ||
-          (!candidate.indirect && /^https?:\/\/(?:[^/]+\.)?google\.com(?:[/:?#]|$)/i.test(url))) {
+      if (!/^https?:\/\/(?![^/]*@)[^/\s?#]+(?:[/?#]|$)/i.test(url)) {
         throw Park.error('PARSE', 'Reverse search service returned invalid data');
       }
+      // Like a direct link, a redirect to one of Google's own pages is not a source.
+      if (!candidate.indirect && /^https?:\/\/(?:[^/]+\.)?google\.com(?:[/:?#]|$)/i.test(url)) continue;
       const images = candidate.images.filter(image => /^(https?:\/\/|data:image\/(?:png|jpeg|webp|gif);base64,)/i.test(image)).map(url => ({ url }));
       if (urls.has(url)) {
         const existing = urls.get(url);
